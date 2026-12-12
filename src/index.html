@@ -1060,7 +1060,7 @@ if(!ok){m.wait=1;stuQshow();return}stuQ()}
 function stuQshow(){const m=bMG,c=m.cur;mgBox('<h3>'+(m.sub==='ko'?'한글 퀴즈':'수학 퀴즈')+' <small>'+LVN[S.lv]+' · '+m.n+' / '+SN+'</small></h3>'+m.fb+'<div class="qq">'+c.q+'</div><div class="row"><button class="main" data-m="snext">다음 문제</button></div>');m.fb='';speak('정답은 '+c.a.replace(/[^가-힣0-9 /.?!]/g,'')+'예요')}
 
 /* boosters & mini games */
-const BMAX=5,HUNG=[];let bMG=null,fedFx=null,poopFx=null;
+const BMAX=5,HUNG=['hypo','superhypo','supertang','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','patalb','snowecl','blazing','raptor','ssalb','totalecl','diablo','star','rainbow','cloud','heart','rudolph','santa','xtree','candy'];let bMG=null,fedFx=null,poopFx=null;
 function bstNow(){const B=S.B;if(!B.bst||B.bst.day!==rday())B.bst={day:rday(),n:0};return B.bst}
 const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function gname(){const g=S.B.geckos;return g.length?esc(g[RI(0,g.length-1)].name):'콩이'}

@@ -303,7 +303,7 @@ input{font:18px "Gowun Dodum",sans-serif;min-height:48px;border-radius:14px;bord
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="pwBtn">🔑 비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.13 00:16</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="pwBtn">🔑 비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.13 00:32</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -1063,7 +1063,7 @@ if(!ok){m.wait=1;stuQshow();return}stuQ()}
 function stuQshow(){const m=bMG,c=m.cur;mgBox('<h3>'+(m.sub==='ko'?'한글 퀴즈':'수학 퀴즈')+' <small>'+LVN[S.lv]+' · '+m.n+' / '+SN+'</small></h3>'+m.fb+'<div class="qq">'+c.q+'</div><div class="row"><button class="main" data-m="snext">다음 문제</button></div>');m.fb='';speak('정답은 '+c.a.replace(/[^가-힣0-9 /.?!]/g,'')+'예요')}
 
 /* boosters & mini games */
-const BMAX=5,HUNG=[];let bMG=null,fedFx=null,poopFx=null;
+const BMAX=5,HUNG=['hypo','superhypo','supertang','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','patalb','snowecl','blazing','raptor','ssalb','totalecl','diablo','star','rainbow','cloud','heart','rudolph','santa','xtree','candy'];let bMG=null,fedFx=null,poopFx=null;
 function bstNow(){const B=S.B;if(!B.bst||B.bst.day!==rday())B.bst={day:rday(),n:0};return B.bst}
 const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function gname(){const g=S.B.geckos;return g.length?esc(g[RI(0,g.length-1)].name):'콩이'}
@@ -1354,7 +1354,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.13 00:16';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.13 00:32';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
