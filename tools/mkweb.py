@@ -30,7 +30,7 @@ const lsg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catc
 function hookVis(){if(visHooked)return;visHooked=1;document.addEventListener('visibilitychange',()=>{if(!curL)return;if(document.visibilityState==='visible'){if(Date.now()-(lsg(LACT,0)||0)>IDLE)return autoOut();cloudCheck(0)}else{lss(LACT,lastAct);if(CL.ready)cloudWrite()}})}
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now();if(curL&&(!hookVis.t||lastAct-hookVis.t>15e3)){hookVis.t=lastAct;lss(LACT,lastAct)}},true));
 setInterval(()=>{if(curL&&Date.now()-lastAct>IDLE)autoOut()},30e3);
-async function startCloud(L){curL=L;CL.ref=fsRef(L.id);CL.who=L.name;outBtn();await cloudCheck(1);hookVis();if(inBook)cloudSt()}
+async function startCloud(L){curL=L;CL.ref=fsRef(L.id);CL.who=L.name;outBtn();await cloudCheck(1);hookVis();boardPush(L.id).catch(()=>{});if(inBook)cloudSt()}
 async function cloudInit(){const L=lsg(LK,null);if(!L||!L.id){loginShow();return}if(Date.now()-(lsg(LACT,0)||0)>IDLE){await leave(L,1);return}lastAct=Date.now();lss(LACT,lastAct);try{await startCloud(L)}catch(e){CL.status='err'}}
 function outBtn(){const b=$('outBtn');if(!b)return;b.classList.toggle('hide',!curL);$('rankBtn').classList.toggle('hide',!curL);b.textContent=curL?'나가기 · '+curL.name:'나가기'}
 function loginShow(){const o=$('loginOv');o.classList.remove('hide');$('lgMsg').textContent='';$('lgNew').classList.add('hide');$('lgGo').classList.remove('hide');$('lgPin').value='';
@@ -41,7 +41,7 @@ async function loginGo(){const name=($('lgName').value||'').trim().slice(0,10),p
 if(!name){m.textContent='아이디를 써 주세요.';return}if(!/^\d{4}$/.test(pin)){m.textContent='비밀번호는 숫자 4개예요.';return}
 m.textContent='찾는 중...';const id=await sha('geckohouse|'+name+'|'+pin),ref=fsRef(id),cache=lsg('geckohouse.c.'+id,null);let snap;
 try{snap=await ref.get()}catch(e){if(e&&e.st&&e.st!==429&&e.st<500){m.textContent='서버 설정에 문제가 있어요 (코드 '+e.st+'). 아빠에게 알려 주세요.';return}if(cache){loginDone({name,id});adopt(cache);toast('인터넷이 안 돼서 이 기기에 있던 기록으로 열었어요');return}m.textContent='인터넷 연결을 확인하고 다시 눌러 주세요.';return}
-if(snap.exists){let o=null;try{o=JSON.parse(snap.data().s)}catch(e){}if(cache&&(!o||(cache.savedAt||0)>(o.savedAt||0)))o=cache;loginDone({name,id});if(o)adopt(o);toast(name+', 어서 와요! 이어서 해요');return}
+if(snap.exists){let o=null;try{o=JSON.parse(snap.data().s)}catch(e){}if(cache&&(!o||(cache.savedAt||0)>(o.savedAt||0)))o=cache;loginDone({name,id});if(o)adopt(o);setTimeout(()=>boardPush(id).catch(()=>{}),300);toast(name+', 어서 와요! 이어서 해요');return}
 if(cache){loginDone({name,id});adopt(cache);cloudWrite();return}
 lgPend={name,id};m.textContent='"'+name+'" 아이디와 이 비밀번호로 된 기록이 없어요. 비밀번호를 잘못 눌렀다면 [다시 입력하기], 처음 왔다면 [새로 시작하기]를 눌러요. 비밀번호는 꼭 기억해 두세요!';$('lgGo').classList.add('hide');$('lgNew').classList.remove('hide')}
 function loginDone(L){lss(LK,L);const ids=lsg(IDS,[]).filter(n=>n!==L.name);ids.unshift(L.name);lss(IDS,ids.slice(0,8));lastAct=Date.now();lss(LACT,lastAct);$('loginOv').classList.add('hide');curL=L;CL.ref=fsRef(L.id);CL.who=L.name;CL.ready=1;CL.status='cloud';hookVis();outBtn()}

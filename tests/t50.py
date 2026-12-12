@@ -26,6 +26,11 @@ async def main():
         setupA="(()=>{const S=__gh.S();S.at='breed';S.step='done';S.B={geckos:[{},{},{}],dex:['normal','hypo','albino','raptor','star'],tankN:2,eggs:[],coins:5,cap:8};__gh.save()})()"
         setupB="(()=>{const S=__gh.S();S.at='breed';S.step='done';S.B={geckos:[{}],dex:['normal','snow','supersnow'],tankN:1,eggs:[],coins:5,cap:4};__gh.save()})()"
         c1,p1,e1=await user('봄이','1111',setupA)
+        # login-only check: re-login fresh ctx without actions
+        BD.clear()
+        ctx=await b.new_context(); await ctx.route('**/firestore.googleapis.com/**',handler); pg=await ctx.new_page(); await pg.goto(U); await pg.wait_for_timeout(300)
+        await pg.fill('#lgName','봄이'); await pg.fill('#lgPin','1111'); await pg.click('#lgGo'); await pg.wait_for_timeout(1200)
+        print('login-only board', [v['n']['stringValue']+':'+v['d']['integerValue'] for v in BD.values()])
         c2,p2,e2=await user('사랑이','2222',setupB)
         print('board docs',len(BD),[v['n']['stringValue']+':'+v['d']['integerValue'] for v in BD.values()])
         await p2.reload(); await p2.wait_for_timeout(600)
