@@ -1,0 +1,40 @@
+# 게코 하우스 개발 메모
+
+새 대화에서 이 저장소를 열고 이어서 작업할 때 읽는 문서예요.
+
+## 폴더 구조
+
+| 경로 | 내용 |
+|---|---|
+| `index.html` | **배포되는 웹판** (GitHub Pages). 직접 고치지 않고 `tools/mkweb.py`로 만든다 |
+| `src/index.html` | **원본 게임** (Claude 아티팩트용 단일 HTML). 모든 수정은 여기서 한다 |
+| `img/` | 그림 파일 (원본·웹판 공용) |
+| `tools/mkweb.py` | 원본 → 웹판 변환 (아이디+비밀번호 입장, Firebase 저장, 30분 자동 나가기) |
+| `tools/cut_*.py`, `tools/mk_star.py` | 제미나이 시트 그림 자르기·배경 지우기 |
+| `tests/t*.py` | Playwright 회귀 테스트 (경로는 예전 작업 폴더 기준이라 고쳐서 써야 함) |
+
+## 작업 순서 (아빠 확인 절차)
+
+1. `src/index.html` 수정
+2. Claude **작업용** 아티팩트에 올려서 확인 받기 (작업용 배지를 붙여서 올림)
+3. 확인 받으면
+   - Claude **아이용** 아티팩트에 반영
+   - `python3 tools/mkweb.py` → `index.html` 갱신 → 커밋·푸시 → 1~3분 뒤 Pages 반영
+
+## 주소·설정
+
+- 웹판: https://kipalang11.github.io/Gecko-house/
+- Claude 아이용 아티팩트 slug: `1eeeaae8-6181-4069-8b6c-e7b04e4f03e8`
+- Claude 작업용 아티팩트 slug: `86586c49-82a9-49df-a941-0496fff12cfb`
+- Firebase 프로젝트: `gecko-house-a59b6` (Firestore `(default)`, asia-northeast3, 컬렉션 `saves`)
+  - 문서 ID = SHA-256(`geckohouse|아이디|비밀번호`), 필드 `s`(게임 상태 JSON), `t`(저장 시각)
+  - 보안 규칙: get/create/update만 허용, list/delete 금지
+  - apiKey는 공개 식별자라 코드에 들어 있어도 괜찮다 (보안은 규칙이 담당)
+
+## 게임 핵심 메모
+
+- 7일 체험(튜토리얼) → 수료 → 브리더. 게코 하루 = 실제 1시간(낮 20분·밤 40분), 밤 11시~아침 7시 잠금
+- 사육장: 하나에 4마리, 어른 수컷은 사육장마다 1마리, 최대 6개
+- 모프 20종 + 상상 모프 4종(별빛·무지개·구름·하트, "진짜 게코에는 없어요" 표시)
+- 부스터: 산수·귀뚜라미 잡기·짝 맞추기 성공 시 하루 5개까지
+- 디버그: 주소 끝 `#fast`(60배), `#h=시각`, `window.__gh`
