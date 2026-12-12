@@ -2,6 +2,8 @@ import sys,re,shutil,os,glob
 import pathlib
 R=pathlib.Path(__file__).resolve().parent.parent
 src=open(R/'src'/'index.html').read()
+import time
+BUILD=time.strftime('%m.%d %H:%M',time.localtime())
 cfg=dict(apiKey=sys.argv[1] if len(sys.argv)>1 else 'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId=sys.argv[2] if len(sys.argv)>2 else 'gecko-house-a59b6')
 s=src
 def rep(a,b):
@@ -9,7 +11,13 @@ def rep(a,b):
     assert s.count(a)==1,a[:80]; s=s.replace(a,b)
 rep("async function cloudInit(){","async function cloudInitClaude(){")
 WEB=r"""
-const FB={apiKey:'%s',projectId:'%s'},LK='geckohouse.login';
+const FB={apiKey:'%s',projectId:'%s'},LK='geckohouse.login',BUILD='%s';
+let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
+const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
+if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
+d.querySelector('button').onclick=async()=>{d.querySelector('button').textContent='저장하는 중...';try{if(curL&&CL.ref)await Promise.race([cloudWrite(),sleep(2500)])}catch(e){}go()}}catch(e){}}
+verCheck(1);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck(0)});setInterval(()=>verCheck(0),10*60e3);
+
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function fsRef(id){const u='https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/saves/'+id+'?key='+FB.apiKey;
 return{get:async()=>{const r=await fetch(u,{cache:'no-store'});if(r.status===404)return{exists:false};if(!r.ok){const e=new Error('get '+r.status);e.st=r.status;throw e}const j=await r.json();const f=j.fields||{};return{exists:true,data:()=>({s:f.s&&f.s.stringValue,t:+((f.t&&f.t.integerValue)||0)})}},
@@ -49,23 +57,26 @@ function loginNew(){const L=lgPend;if(!L)return;S=fresh();S.player=L.name;try{lo
 async function leave(L,auto){if(L){lss('geckohouse.c.'+L.id,S)}if(L&&CL.ref&&!auto){try{await Promise.race([cloudWrite(),sleep(2500)])}catch(e){}}try{localStorage.removeItem(LK);localStorage.removeItem(K)}catch(e){}curL=null;CL.ref=null;CL.ready=0;CL.who=null;S=fresh();inBook=0;try{view()}catch(e){}outBtn();loginShow();if(auto)$('lgMsg').textContent='오랫동안 쉬어서 자동으로 나갔어요. 다시 입장해 주세요.'}
 async function autoOut(){if(!curL)return;const L=curL;try{if(CL.ref)await Promise.race([cloudWrite(),sleep(2500)])}catch(e){}leave(L,1)}
 function logout(){leave(curL,0)}
-"""%(cfg['apiKey'],cfg['projectId'])
+"""%(cfg['apiKey'],cfg['projectId'],BUILD)
 rep("async function cloudInitClaude(){", WEB+"async function cloudInitClaude(){")
 # cloud status text
 rep("function cloudSt(){$('cloudSt').textContent=CL.status==='cloud'?",
     "function cloudSt(){$('cloudSt').textContent=CL.who?(CL.status==='err'?'서버 저장이 잠시 안 되고 있어요. 이 기기에는 그대로 저장돼요.':'\"'+CL.who+'\" 이름으로 저장되고 있어요. 다른 기기에서도 같은 이름과 비밀번호로 입장하면 이어서 할 수 있어요.'):CL.status==='cloud'?")
 # logout button in save box
 rep('<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p></div>',
-    '<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="lgOut">나가기 (다른 사람으로 입장)</button></div></div>')
+    '<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 '+"BUILDV"+'</p></div>')
 # login overlay html after <body>
 m=re.search(r'<body[^>]*>',s); 
 LOGIN='''<div id="loginOv" class="lgov hide" role="dialog" aria-modal="true" aria-label="입장하기"><div class="lgbox"><img src="img/gecko_normal_happy.webp" alt=""><h2>게코 하우스</h2><p>내 아이디와 비밀번호(숫자 4개)를 넣고 입장해요.</p><div id="lgIds" class="lgids"></div>
 <label>아이디<input id="lgName" maxlength="10" autocomplete="off" placeholder="예: 봄이"></label><label>비밀번호<input id="lgPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="숫자 4개"></label>
 <p class="lgmsg" id="lgMsg" aria-live="polite"></p><button class="main" id="lgGo">입장하기</button><div class="row hide" id="lgNew"><button class="main" id="lgYes">새로 시작하기</button><button id="lgNo">다시 입력하기</button></div></div></div>'''
 s=s[:m.end()]+LOGIN+s[m.end():]
-s=s.replace("</style>",".lgov{position:fixed;inset:0;z-index:10000;background:var(--bg);display:grid;place-items:center;padding:16px;color-scheme:light;color:#3E2B1D;background:#FFF6EA}.lgov.hide{display:none}.lgbox{width:min(420px,100%);display:grid;gap:12px;text-align:center}.lgbox img{width:60%;margin:0 auto}.lgbox h2{font:40px Jua;margin:0;color:#8A4612}.lgbox p{margin:0;font-size:17px}.lgbox label{display:grid;gap:4px;text-align:left;font:18px Jua}.lgbox input{font-size:22px;padding:10px 14px;border-radius:14px;border:2px solid #D9C6AA;background:#fff;color:#3E2B1D}.lgmsg{min-height:24px;color:#B0442E}.lgbox .row{justify-content:center;flex-wrap:wrap}.rk{display:grid;gap:8px;margin:8px 0}.rkr{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:'n id b' 'n d b' 'n g b';align-items:center;text-align:left;padding:8px 12px;border-radius:14px;min-height:0;column-gap:10px}.rkr.me{border-color:#F28C28;background:#FFF1DC}.rkn{grid-area:n;font:26px Jua;text-align:center}.rkid{grid-area:id;font:20px Jua}.rkid i{font:12px Jua;font-style:normal;background:#F28C28;color:#fff;border-radius:999px;padding:1px 8px}.rkd{grid-area:d;font-size:15px}.rkg{grid-area:g;font-size:13px;color:#7A5E48}.rkb{grid-area:b;display:grid;justify-items:center;width:110px}.rkb img{width:100px}.rkb small{font:13px Jua;text-align:center}.rkdex{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:8px 0}.rkc{display:grid;justify-items:center;background:#fff;border-radius:12px;padding:4px}.rkc img{width:100%}.rkc small{font:12px Jua;text-align:center}.rkc.no img{filter:brightness(0) opacity(.2)}.rkc.no small{color:#aaa}.lgids p{font:16px Jua;color:#7A5E48}.lgid{font:20px Jua;padding:8px 18px;border-radius:999px;background:#fff;border:2px solid #F28C28;color:#8A4612}\n</style>",1)
+s=s.replace("</style>",".lgov{position:fixed;inset:0;z-index:10000;background:var(--bg);display:grid;place-items:center;padding:16px;color-scheme:light;color:#3E2B1D;background:#FFF6EA}.lgov.hide{display:none}.lgbox{width:min(420px,100%);display:grid;gap:12px;text-align:center}.lgbox img{width:60%;margin:0 auto}.lgbox h2{font:40px Jua;margin:0;color:#8A4612}.lgbox p{margin:0;font-size:17px}.lgbox label{display:grid;gap:4px;text-align:left;font:18px Jua}.lgbox input{font-size:22px;padding:10px 14px;border-radius:14px;border:2px solid #D9C6AA;background:#fff;color:#3E2B1D}.lgmsg{min-height:24px;color:#B0442E}.lgbox .row{justify-content:center;flex-wrap:wrap}.verbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10050;display:flex;gap:12px;align-items:center;background:#FFF6EA;color:#3E2B1D;border:3px solid #F28C28;border-radius:18px;padding:10px 14px;box-shadow:0 6px 16px #0004;font:18px Jua;white-space:nowrap}.rk{display:grid;gap:8px;margin:8px 0}.rkr{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:'n id b' 'n d b' 'n g b';align-items:center;text-align:left;padding:8px 12px;border-radius:14px;min-height:0;column-gap:10px}.rkr.me{border-color:#F28C28;background:#FFF1DC}.rkn{grid-area:n;font:26px Jua;text-align:center}.rkid{grid-area:id;font:20px Jua}.rkid i{font:12px Jua;font-style:normal;background:#F28C28;color:#fff;border-radius:999px;padding:1px 8px}.rkd{grid-area:d;font-size:15px}.rkg{grid-area:g;font-size:13px;color:#7A5E48}.rkb{grid-area:b;display:grid;justify-items:center;width:110px}.rkb img{width:100px}.rkb small{font:13px Jua;text-align:center}.rkdex{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:8px 0}.rkc{display:grid;justify-items:center;background:#fff;border-radius:12px;padding:4px}.rkc img{width:100%}.rkc small{font:12px Jua;text-align:center}.rkc.no img{filter:brightness(0) opacity(.2)}.rkc.no small{color:#aaa}.lgids p{font:16px Jua;color:#7A5E48}.lgid{font:20px Jua;padding:8px 18px;border-radius:999px;background:#fff;border:2px solid #F28C28;color:#8A4612}\n</style>",1)
 # wire buttons (before cloudInit(); call at end)
 rep('<button id="bookBtn">기록장</button>','<button id="bookBtn">기록장</button><button id="rankBtn" class="hide">🏆 랭킹</button><button id="outBtn" class="hide">나가기</button>')
 rep("$('homeSave').onclick=","$('lgGo').onclick=loginGo;$('lgYes').onclick=loginNew;$('lgNo').onclick=()=>{lgPend=null;loginShow();$('lgPin').value=''};$('lgPin').onkeydown=e=>{if(e.key==='Enter')loginGo()};$('lgOut').onclick=logout;$('outBtn').onclick=logout;$('rankBtn').onclick=rankOpen;\n$('homeSave').onclick=")
+s=s.replace('BUILDV',BUILD)
 open(R/'index.html','w').write(s)
+import json
+json.dump({'v':BUILD},open(R/'version.json','w'))
 print('built index.html (web) from src/index.html')
