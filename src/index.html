@@ -794,7 +794,7 @@ function addDex(k){const B=S.B;if(B.dex.includes(k))return 0;B.dex.push(k);{cons
 const INCP=[60,100,150],incCap=()=>4+2*Math.min(3,(S.B&&S.B.incUp)||0),free=()=>S.B.cap-S.B.geckos.length,incFree=()=>incCap()-S.B.eggs.length;
 const GB=id=>S.B.geckos.find(g=>g.id===id); const xmasOn=()=>window.__xmas!=null?!!window.__xmas:new Date().getMonth()===11;
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const SHOPP=[{g:{hc:62}},{g:{oc:52}},{g:{s:1}},{g:{b:2}},{g:{p:2}},{g:{e:2}},{g:{a:2}},{g:{a:1},kn:['a']},{g:{e:1},kn:['e']},{g:{b:1},kn:['b']},{g:{p:1},kn:['p']},{g:{hc:88}},{g:{oc:70}},{g:{oc:35}}];
+const SHOPP=[{g:{hc:62}},{g:{oc:52}},{g:{s:1}},{g:{b:2}},{g:{p:2}},{g:{e:2}},{g:{a:2}},{g:{a:1},kn:['a']},{g:{e:1},kn:['e']},{g:{b:1},kn:['b']},{g:{p:1},kn:['p']},{g:{hc:88}},{g:{oc:70}},{g:{oc:35}},{g:{a:2,b:1},kn:['b']},{g:{a:2,e:1},kn:['e']},{g:{a:2,p:1},kn:['p']},{g:{b:2,a:1},kn:['a']},{g:{e:2,a:1},kn:['a']},{g:{e:2,b:1},kn:['b']},{g:{s:1,a:1},kn:['a']},{g:{s:1,e:1},kn:['e']}];
 function shop(){const B=S.B;if(B.shop&&B.shop.day===ymd())return B.shop.list;const pool=SHOPP.slice().sort(()=>Math.random()-.5).slice(0,3);
 B.shop={day:ymd(),list:pool.map(o=>{const g=fix(o.g);g.oc=g.oc||Math.round(Math.random()*25);g.hc=g.hc||Math.round(Math.random()*25);return{g,kn:o.kn||[],sex:Math.random()<.5?'f':'m',price:PRICE[rk(g)]*2+(o.kn?20:0),sold:0}})};save();return B.shop.list}
 const EGG='<svg viewBox="0 0 56 70" aria-hidden="true"><ellipse cx="28" cy="38" rx="22" ry="29" fill="#FFF9EE" stroke="#B8A27A" stroke-width="2.5"/><g fill="#E8DCC2"><circle cx="20" cy="30" r="3"/><circle cx="34" cy="44" r="2.5"/><circle cx="30" cy="22" r="2"/><circle cx="22" cy="50" r="2"/></g></svg>';

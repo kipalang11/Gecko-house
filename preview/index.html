@@ -303,7 +303,7 @@ input{font:18px "Gowun Dodum",sans-serif;min-height:48px;border-radius:14px;bord
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="pwBtn">🔑 비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.13 01:44</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="pwBtn">🔑 비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.13 01:47</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -797,7 +797,7 @@ function addDex(k){const B=S.B;if(B.dex.includes(k))return 0;B.dex.push(k);{cons
 const INCP=[60,100,150],incCap=()=>4+2*Math.min(3,(S.B&&S.B.incUp)||0),free=()=>S.B.cap-S.B.geckos.length,incFree=()=>incCap()-S.B.eggs.length;
 const GB=id=>S.B.geckos.find(g=>g.id===id); const xmasOn=()=>window.__xmas!=null?!!window.__xmas:new Date().getMonth()===11;
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const SHOPP=[{g:{hc:62}},{g:{oc:52}},{g:{s:1}},{g:{b:2}},{g:{p:2}},{g:{e:2}},{g:{a:2}},{g:{a:1},kn:['a']},{g:{e:1},kn:['e']},{g:{b:1},kn:['b']},{g:{p:1},kn:['p']},{g:{hc:88}},{g:{oc:70}},{g:{oc:35}}];
+const SHOPP=[{g:{hc:62}},{g:{oc:52}},{g:{s:1}},{g:{b:2}},{g:{p:2}},{g:{e:2}},{g:{a:2}},{g:{a:1},kn:['a']},{g:{e:1},kn:['e']},{g:{b:1},kn:['b']},{g:{p:1},kn:['p']},{g:{hc:88}},{g:{oc:70}},{g:{oc:35}},{g:{a:2,b:1},kn:['b']},{g:{a:2,e:1},kn:['e']},{g:{a:2,p:1},kn:['p']},{g:{b:2,a:1},kn:['a']},{g:{e:2,a:1},kn:['a']},{g:{e:2,b:1},kn:['b']},{g:{s:1,a:1},kn:['a']},{g:{s:1,e:1},kn:['e']}];
 function shop(){const B=S.B;if(B.shop&&B.shop.day===ymd())return B.shop.list;const pool=SHOPP.slice().sort(()=>Math.random()-.5).slice(0,3);
 B.shop={day:ymd(),list:pool.map(o=>{const g=fix(o.g);g.oc=g.oc||Math.round(Math.random()*25);g.hc=g.hc||Math.round(Math.random()*25);return{g,kn:o.kn||[],sex:Math.random()<.5?'f':'m',price:PRICE[rk(g)]*2+(o.kn?20:0),sold:0}})};save();return B.shop.list}
 const EGG='<svg viewBox="0 0 56 70" aria-hidden="true"><ellipse cx="28" cy="38" rx="22" ry="29" fill="#FFF9EE" stroke="#B8A27A" stroke-width="2.5"/><g fill="#E8DCC2"><circle cx="20" cy="30" r="3"/><circle cx="34" cy="44" r="2.5"/><circle cx="30" cy="22" r="2"/><circle cx="22" cy="50" r="2"/></g></svg>';
@@ -1388,7 +1388,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.13 01:44';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.13 01:47';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
