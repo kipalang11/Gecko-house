@@ -33,12 +33,13 @@ MG.rk=v=>rankDet(+v);MG.rkback=()=>rankOpen();
 mgBox('<h3>🏆 랭킹 <small>도감을 많이 모은 순서</small></h3><div class="rk">'+(L.length?L.map((x,i)=>{const mo=MO[x.b];const mine=curL&&x.n===curL.name&&x.d===me.d&&x.k===me.k;return'<button class="rkr'+(mine?' me':'')+'" data-m="rk" data-v="'+i+'"><b class="rkn">'+(i<3?['🥇','🥈','🥉'][i]:(i+1))+'</b><span class="rkid">'+esc(x.n)+(mine?' <i>나</i>':'')+'</span><span class="rkd">도감 '+x.d+' / '+MK.length+'</span><span class="rkb">'+(mo?mimg(x.b)+'<small>'+mo.n+' '+badge(mo.r)+'</small>':'<small>아직 없음</small>')+'</span><span class="rkg">게코 '+x.g+' · 사육장 '+x.tk+'</span></button>'}).join(''):'<p>아직 아무도 없어요.</p>')+'</div><p class="mgnote">아이디를 누르면 모은 모프를 볼 수 있어요. 저장할 때 자동으로 바뀌어요.</p><button data-m="close">닫기</button>')}
 function rankDet(i){const x=rkData[i];if(!x)return;const has=new Set((x.k||'').split(',').filter(Boolean));mgBox('<h3>'+esc(x.n)+'의 모프 현황 <small>'+x.d+' / '+MK.length+'</small></h3><div class="rkdex">'+MK.map(k=>'<div class="rkc'+(has.has(k)?'':' no')+'">'+mimg(k)+'<small>'+(has.has(k)?MO[k].n:'???')+'</small></div>').join('')+'</div><div class="row"><button class="main" data-m="rkback">랭킹으로</button><button data-m="close">닫기</button></div>')}
 
+const ADMIN=['아빠'];window.__nolock=()=>!!(curL&&ADMIN.includes(curL.name));
 let visHooked=0;const IDS='geckohouse.ids',LACT='geckohouse.act',IDLE=30*60e3;let lastAct=Date.now(),curL=null;
 const lsg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 function hookVis(){if(visHooked)return;visHooked=1;document.addEventListener('visibilitychange',()=>{if(!curL)return;if(document.visibilityState==='visible'){if(Date.now()-(lsg(LACT,0)||0)>IDLE)return autoOut();cloudCheck(0)}else{lss(LACT,lastAct);if(CL.ready)cloudWrite()}})}
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now();if(curL&&(!hookVis.t||lastAct-hookVis.t>15e3)){hookVis.t=lastAct;lss(LACT,lastAct)}},true));
 setInterval(()=>{if(curL&&Date.now()-lastAct>IDLE)autoOut()},30e3);
-async function startCloud(L){curL=L;CL.ref=fsRef(L.id);CL.who=L.name;outBtn();await cloudCheck(1);hookVis();boardPush(L.id).catch(()=>{});if(inBook)cloudSt()}
+async function startCloud(L){curL=L;CL.ref=fsRef(L.id);CL.who=L.name;outBtn();try{view()}catch(e){}await cloudCheck(1);hookVis();boardPush(L.id).catch(()=>{});if(inBook)cloudSt()}
 async function cloudInit(){const L=lsg(LK,null);if(!L||!L.id){loginShow();return}if(Date.now()-(lsg(LACT,0)||0)>IDLE){await leave(L,1);return}lastAct=Date.now();lss(LACT,lastAct);try{await startCloud(L)}catch(e){CL.status='err'}}
 function outBtn(){const b=$('outBtn');if(!b)return;b.classList.toggle('hide',!curL);$('rankBtn').classList.toggle('hide',!curL);b.textContent=curL?'나가기 · '+curL.name:'나가기'}
 function loginShow(){const o=$('loginOv');o.classList.remove('hide');$('lgMsg').textContent='';$('lgNew').classList.add('hide');$('lgGo').classList.remove('hide');$('lgPin').value='';
@@ -51,8 +52,8 @@ m.textContent='찾는 중...';const id=await sha('geckohouse|'+name+'|'+pin),ref
 try{snap=await ref.get()}catch(e){if(e&&e.st&&e.st!==429&&e.st<500){m.textContent='서버 설정에 문제가 있어요 (코드 '+e.st+'). 아빠에게 알려 주세요.';return}if(cache){loginDone({name,id});adopt(cache);toast('인터넷이 안 돼서 이 기기에 있던 기록으로 열었어요');return}m.textContent='인터넷 연결을 확인하고 다시 눌러 주세요.';return}
 if(snap.exists){let o=null;try{o=JSON.parse(snap.data().s)}catch(e){}if(cache&&(!o||(cache.savedAt||0)>(o.savedAt||0)))o=cache;loginDone({name,id});if(o)adopt(o);setTimeout(()=>boardPush(id).catch(()=>{}),300);toast(name+', 어서 와요! 이어서 해요');return}
 if(cache){loginDone({name,id});adopt(cache);cloudWrite();return}
-lgPend={name,id};m.textContent='"'+name+'" 아이디와 이 비밀번호로 된 기록이 없어요. 비밀번호를 잘못 눌렀다면 [다시 입력하기], 처음 왔다면 [새로 시작하기]를 눌러요. 비밀번호는 꼭 기억해 두세요!';$('lgGo').classList.add('hide');$('lgNew').classList.remove('hide')}
-function loginDone(L){lss(LK,L);const ids=lsg(IDS,[]).filter(n=>n!==L.name);ids.unshift(L.name);lss(IDS,ids.slice(0,8));lastAct=Date.now();lss(LACT,lastAct);$('loginOv').classList.add('hide');curL=L;CL.ref=fsRef(L.id);CL.who=L.name;CL.ready=1;CL.status='cloud';hookVis();outBtn()}
+if(ADMIN.includes(name)){m.textContent='"'+name+'" 아이디는 새로 만들 수 없어요. 다른 아이디를 써 주세요.';return}lgPend={name,id};m.textContent='"'+name+'" 아이디와 이 비밀번호로 된 기록이 없어요. 비밀번호를 잘못 눌렀다면 [다시 입력하기], 처음 왔다면 [새로 시작하기]를 눌러요. 비밀번호는 꼭 기억해 두세요!';$('lgGo').classList.add('hide');$('lgNew').classList.remove('hide')}
+function loginDone(L){lss(LK,L);const ids=lsg(IDS,[]).filter(n=>n!==L.name);ids.unshift(L.name);lss(IDS,ids.slice(0,8));lastAct=Date.now();lss(LACT,lastAct);$('loginOv').classList.add('hide');curL=L;CL.ref=fsRef(L.id);CL.who=L.name;CL.ready=1;CL.status='cloud';hookVis();outBtn();try{view()}catch(e){}}
 function loginNew(){const L=lgPend;if(!L)return;S=fresh();S.player=L.name;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}loginDone(L);$('inPlayer').value=L.name;view();S.savedAt=Date.now();cloudWrite();toast(L.name+', 반가워요! 새로 시작해요')}
 async function leave(L,auto){if(L){lss('geckohouse.c.'+L.id,S)}if(L&&CL.ref&&!auto){try{await Promise.race([cloudWrite(),sleep(2500)])}catch(e){}}try{localStorage.removeItem(LK);localStorage.removeItem(K)}catch(e){}curL=null;CL.ref=null;CL.ready=0;CL.who=null;S=fresh();inBook=0;try{view()}catch(e){}outBtn();loginShow();if(auto)$('lgMsg').textContent='오랫동안 쉬어서 자동으로 나갔어요. 다시 입장해 주세요.'}
 async function autoOut(){if(!curL)return;const L=curL;try{if(CL.ref)await Promise.race([cloudWrite(),sleep(2500)])}catch(e){}leave(L,1)}
@@ -67,7 +68,7 @@ rep('<div class="row"><button id="ldCode">이 코드로 불러오기</button></d
     '<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 '+"BUILDV"+'</p></div>')
 # login overlay html after <body>
 m=re.search(r'<body[^>]*>',s); 
-LOGIN='''<div id="loginOv" class="lgov hide" role="dialog" aria-modal="true" aria-label="입장하기"><div class="lgbox"><img src="img/gecko_normal_happy.webp" alt=""><h2>게코 하우스</h2><p>내 아이디와 비밀번호(숫자 4개)를 넣고 입장해요.</p><div id="lgIds" class="lgids"></div>
+LOGIN='''<div id="loginOv" class="lgov hide" role="dialog" aria-modal="true" aria-label="입장하기"><div class="lgbox"><img src="img/gecko_normal_happy.webp" alt=""><h2>사랑 &amp; 봄이의<br>게코 하우스</h2><p>내 아이디와 비밀번호(숫자 4개)를 넣고 입장해요.</p><div id="lgIds" class="lgids"></div>
 <label>아이디<input id="lgName" maxlength="10" autocomplete="off" placeholder="예: 봄이"></label><label>비밀번호<input id="lgPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="숫자 4개"></label>
 <p class="lgmsg" id="lgMsg" aria-live="polite"></p><button class="main" id="lgGo">입장하기</button><div class="row hide" id="lgNew"><button class="main" id="lgYes">새로 시작하기</button><button id="lgNo">다시 입력하기</button></div></div></div>'''
 s=s[:m.end()]+LOGIN+s[m.end():]

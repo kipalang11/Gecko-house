@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>게코 하우스</title>
+<title>사랑 &amp; 봄이의 게코 하우스</title>
 <meta name="claude:search" content="아이를 위한 레오파드 게코 키우기 게임. 게코 이름을 짓고 사육장을 꾸민 뒤 7일 동안 낮과 밤 미션으로 물 갈기, 온도 맞추기, 먹이 주기, 탈피 돕기, 손 내밀기를 하며 지식 카드와 사진을 모으고 수료증을 받는다. 다마고치 같은 귀여운 육성 게임이다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@ input{font:18px "Gowun Dodum",sans-serif;min-height:48px;border-radius:14px;bord
 <body>
 <style>
 .top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:14px 16px 8px}
-.top h1{margin:0;font-size:34px;line-height:1.05;color:var(--acc-ink)}
+.top h1{margin:0;font-size:34px;line-height:1.05;color:var(--acc-ink)}@media(max-width:560px){.top h1{font-size:25px}}
 .top h1 small{display:block;font-family:"Gowun Dodum";font-size:15px;color:var(--soft);margin-top:4px}
 .days{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .dot{width:34px;height:34px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font:15px Jua;color:var(--soft)}
@@ -35,7 +35,7 @@ input{font:18px "Gowun Dodum",sans-serif;min-height:48px;border-radius:14px;bord
 .pill{font:18px Jua;padding:6px 12px;border-radius:999px;background:var(--card);border:2px solid var(--line)}
 </style>
 <header class="top">
-<h1>게코 하우스<small id="sub">레오파드 게코 키우기</small></h1>
+<h1><span class="ttl">사랑 &amp; 봄이의 게코 하우스</span><small id="sub">레오파드 게코 키우기</small></h1>
 <div class="days" id="days"></div>
 <div class="tr"><span class="pill" id="pill"></span><button id="bookBtn">기록장</button><button id="homeBtn">처음 화면</button></div>
 </header>
@@ -1063,7 +1063,7 @@ const hour=()=>HOV?+HOV[1]:new Date().getHours();
 const EPOCH=new Date(2026,0,1).getTime();
 function GT(t){const d=new Date(t),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),di=Math.round((m-EPOCH)/864e5);return di*16*36e5+clamp(t-(m+7*36e5),0,16*36e5)}
 const gnow=()=>GT(Date.now());
-const lockNow=()=>{const h=hour();return h>=23||h<7};
+const lockNow=()=>{if(window.__nolock&&window.__nolock())return false;const h=hour();return h>=23||h<7};
 const dIdx=t=>Math.floor(t/GDAY);
 const phaseLeft=()=>{const r=gnow()%GDAY;return r<DAYPH?DAYPH-r:GDAY-r};const rday=()=>Math.floor((Date.now()-EPOCH)/864e5);
 const hm=ms=>{const m=Math.max(1,Math.ceil(ms/6e4));return m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분'};
