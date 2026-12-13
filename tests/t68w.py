@@ -48,7 +48,7 @@ async def main():
         p1=await ctxpg(); print(' 봄이 new msg:', await login(p1,'봄이','1111',True)); await tobreed(p1,2)
         p2=await ctxpg(); await login(p2,'사랑이','2222',True); await tobreed(p2,0)
         await p2.set_viewport_size({'width':390,'height':844}); await p2.evaluate('scrollTo(0,0)'); await p2.wait_for_timeout(300)
-        await p2.screenshot(path='/home/claude/quiz/hdr_login.png',clip={'x':0,'y':0,'width':390,'height':300})
+        await p2.screenshot(path='/home/claude/quiz/hdr_login.png',clip={'x':0,'y':0,'width':390,'height':330})
         await p2.click('#gsBtn2'); await p2.wait_for_timeout(500); print(' gs opens:', await p2.locator('#mgov .mgbox h3').first.inner_text())
         await p2.locator('#mgov .mgbox').screenshot(path='/home/claude/quiz/gs_box.png')
         await p2.evaluate("document.querySelector('#mgov [data-m=close]').click()"); await p2.wait_for_timeout(300)
@@ -74,6 +74,9 @@ async def main():
         await p1.evaluate("__t(`S.play={day:dayK(),ms:7*60e3};boardPush(curL.id,1)`)"); await p1.wait_for_timeout(400)
         aid=hashlib.sha256('geckohouse|아빠|1234'.encode()).hexdigest(); DB['saves'][aid]={'s':{'stringValue':json.dumps({'step':'start','at':'kid'})},'t':{'integerValue':'1'}}
         p3=await ctxpg(); await login(p3,'아빠','1234')
+        for W in (390,1194):
+            await p3.set_viewport_size({'width':W,'height':844}); await p3.evaluate("__t(`S.step='done';startBreed(0)`)"); await p3.evaluate('scrollTo(0,0)'); await p3.wait_for_timeout(400)
+            await p3.screenshot(path='/home/claude/quiz/hdr_adm_%d.png'%W,clip={'x':0,'y':0,'width':W,'height':330})
         print(' adm btn visible', await p3.locator('#admBtn').is_visible(), '| out:', await p3.inner_text('#outBtn'), '| kid admBtn', await p1.locator('#admBtn').is_visible())
         await p3.click('#admBtn'); await p3.wait_for_timeout(600); print(' adm:', (await p3.inner_text('.adm')).replace('\n',' / '))
         await p3.locator('#mgov .mgbox').screenshot(path='/home/claude/adm.png')
