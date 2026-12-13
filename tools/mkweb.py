@@ -191,6 +191,8 @@ rep("function cloudSt(){$('cloudSt').textContent=CL.status==='cloud'?",
 # logout button in save box
 rep('<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p></div>',
     '<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 '+"BUILDV"+'</p></div>')
+# home-screen icon & app mode (web only)
+rep('<meta name="viewport" content="width=device-width, initial-scale=1">','<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" type="image/png" href="img/icon-32.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="게코 하우스"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#FFF6EA">')
 # login overlay html after <body>
 m=re.search(r'<body[^>]*>',s); 
 LOGIN='''<div id="loginOv" class="lgov hide" role="dialog" aria-modal="true" aria-label="입장하기"><div class="lgbox"><img src="img/kids_both.webp" alt="사랑이와 봄이"><h2>사랑 &amp; 봄이의<br>게코 하우스</h2><p>내 아이디와 비밀번호(숫자 4개)를 넣고 입장해요.</p><div id="lgIds" class="lgids"></div>

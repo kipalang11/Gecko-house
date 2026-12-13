@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" type="image/png" href="img/icon-32.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="게코 하우스"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#FFF6EA">
 <title>사랑 &amp; 봄이의 게코 하우스</title>
 <meta name="claude:search" content="아이를 위한 레오파드 게코 키우기 게임. 게코 이름을 짓고 사육장을 꾸민 뒤 7일 동안 낮과 밤 미션으로 물 갈기, 온도 맞추기, 먹이 주기, 탈피 돕기, 손 내밀기를 하며 지식 카드와 사진을 모으고 수료증을 받는다. 다마고치 같은 귀여운 육성 게임이다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,7 +319,7 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.13 16:28</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.13 16:34</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -1535,7 +1535,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.13 16:28';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.13 16:34';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
