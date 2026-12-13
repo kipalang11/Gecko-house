@@ -16,11 +16,11 @@ TEMPS = {27: (1.4, .9), 29: (1, .5), 31: (.8, .15)}
 TCAP, TMAX, TPRICE, INCP = 4, 6, [50, 80, 120, 150, 180], [60, 100, 150]
 SD = 9
 MO = {'normal': 1, 'hypo': 2, 'tang': 2, 'snow': 2, 'superhypo': 3, 'supertang': 3, 'albino': 3, 'blizzard': 3, 'pattern': 3, 'eclipse': 3,
-      'supersnow': 4, 'snowalb': 4, 'tangelo': 4, 'patalb': 4, 'snowecl': 4, 'blazing': 4, 'raptor': 4, 'ssalb': 5, 'totalecl': 5, 'diablo': 5,
+      'supersnow': 4, 'snowalb': 4, 'tangelo': 4, 'patalb': 4, 'snowecl': 4, 'blazing': 4, 'raptor': 4, 'ssalb': 5, 'totalecl': 5, 'diablo': 5, 'sunglow': 5, 'ember': 5, 'sraptor': 5,
       'rainbow': 6, 'cloud': 6, 'heart': 6, 'star': 6, 'rudolph': 6, 'santa': 6, 'xtree': 6, 'candy': 6}
 REAL = [k for k, r in MO.items() if r < 6]
 XM = ['rudolph', 'santa', 'xtree', 'candy']
-WHITE = ['snow', 'supersnow', 'blizzard', 'snowalb', 'snowecl', 'ssalb', 'totalecl', 'blazing', 'diablo']
+WHITE = ['snow', 'supersnow', 'blizzard', 'snowalb', 'snowecl', 'ssalb', 'totalecl', 'blazing', 'diablo', 'sraptor']
 LOCI = ['a', 'b', 'p', 'e', 's']
 MALES = [{'oc': 52, 'b': 1}, {'a': 2, 'e': 1}, {'s': 1, 'p': 1}]
 KG = {'normal': {'hc': 12}, 'tangerine': {'oc': 55}, 'albino': {'a': 2}, 'macksnow': {'s': 1}}
@@ -35,11 +35,14 @@ def pheno(g):
     if g.get('fan'): return g['fan']
     A, B, P, E, S, T = g['a'] == 2, g['b'] == 2, g['p'] == 2, g['e'] == 2, g['s'], g['oc'] >= 45
     if A and B and E: return 'diablo'
+    if S == 2 and A and E: return 'sraptor'
     if S == 2 and E: return 'totalecl'
     if S == 2 and A: return 'ssalb'
+    if A and P and E: return 'ember'
     if A and B: return 'blazing'
     if A and E: return 'raptor'
     if A and P: return 'patalb'
+    if A and T and g['hc'] >= 85: return 'sunglow'
     if A and S == 1: return 'snowalb'
     if A and T: return 'tangelo'
     if S == 1 and E: return 'snowecl'
@@ -138,7 +141,7 @@ def run(strategy='smart', minutes=45, december=False, days=120, quizzes=4, seed=
     REQ = {'hypo': {'hc': 50}, 'superhypo': {'hc': 85}, 'tang': {'oc': 45}, 'supertang': {'oc': 80}, 'snow': {'s': 1}, 'supersnow': {'s': 2},
            'albino': {'a': 2}, 'blizzard': {'b': 2}, 'pattern': {'p': 2}, 'eclipse': {'e': 2}, 'snowalb': {'a': 2, 's': 1}, 'tangelo': {'a': 2, 'oc': 45},
            'patalb': {'a': 2, 'p': 2}, 'snowecl': {'s': 1, 'e': 2}, 'blazing': {'a': 2, 'b': 2}, 'raptor': {'a': 2, 'e': 2}, 'ssalb': {'a': 2, 's': 2},
-           'totalecl': {'s': 2, 'e': 2}, 'diablo': {'a': 2, 'b': 2, 'e': 2}}
+           'totalecl': {'s': 2, 'e': 2}, 'diablo': {'a': 2, 'b': 2, 'e': 2}, 'sunglow': {'a': 2, 'hc': 85, 'oc': 45}, 'ember': {'a': 2, 'p': 2, 'e': 2}, 'sraptor': {'s': 2, 'a': 2, 'e': 2}}
     def need_score(g):
         sc = 0; gg = g.g
         for k, req in REQ.items():
