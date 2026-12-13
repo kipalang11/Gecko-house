@@ -1,7 +1,7 @@
 import asyncio,json
 from playwright.async_api import async_playwright
 U='http://localhost:8765/index.html'
-MOCK="""(()=>{const D=Date;const base=+(localStorage.getItem('__base')||0);const off=base?base-D.now():0;
+MOCK="""(()=>{const D=Date;const base=+(localStorage.getItem('__base')||0);const hr=new D().getHours();const off=base?base-D.now():(hr>=23||hr<7)?-10*3600e3:0;
 class R extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+off)}static now(){return D.now()+off}};window.Date=R})()"""
 async def setb(pg,v): await pg.evaluate("v=>localStorage.setItem('__base',String(v))",v); await pg.reload(); await pg.wait_for_timeout(300)
 async def main():
