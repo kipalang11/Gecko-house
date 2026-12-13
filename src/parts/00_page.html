@@ -271,8 +271,8 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 .mis.stamp{display:flex;gap:12px;align-items:center;border-color:#C2402F}.mis.stamp img{width:56px;transform:rotate(-12deg)}.mis.stamp p{margin:0;color:var(--ink)}
 .scene.dark .night{opacity:.5}
 #gecko.m-idle.roam,#gecko.still.m-idle.roam{animation:roam 16s ease-in-out infinite}
-@keyframes unroam{0%,8%{transform:none}12%,52%{transform:scaleX(-1)}56%,100%{transform:none}}.bgk .lbl{position:absolute;inset:0;pointer-events:none}.bgk.walk .lbl{animation:unroam var(--d,16s) ease-in-out infinite;animation-delay:var(--dl,0s)}.bgk.feed .lbl{animation-play-state:paused}
-@keyframes roam{0%,8%{transform:none}12%{transform:scaleX(-1)}44%,52%{transform:translateX(-45%) scaleX(-1)}56%{transform:translateX(-45%)}90%,100%{transform:none}}
+@keyframes unroam{0%,8%{transform:none}12%,52%{transform:scaleX(-1)}56%,100%{transform:none}}.bgk .lbl{position:absolute;inset:0;pointer-events:none}.bgk.walk .lbl{animation:unroam var(--d,16s) ease-in-out infinite;animation-delay:var(--dl,0s)}.bgk.walk.wr .lbl{animation-name:unroamR}@keyframes unroamR{0%,52%{transform:none}56%,88%{transform:scaleX(-1)}92%,100%{transform:none}}.bgk.feed .lbl{animation-play-state:paused}
+@keyframes roam{0%,8%{transform:none}12%{transform:scaleX(-1)}44%,52%{transform:translateX(-45%) scaleX(-1)}56%{transform:translateX(-45%)}90%,100%{transform:none}}@keyframes broam{0%,8%{transform:none}12%{transform:scaleX(-1)}44%,52%{transform:translateX(var(--wx,-45%)) scaleX(-1)}56%{transform:translateX(var(--wx,-45%))}90%,100%{transform:none}}@keyframes broamR{0%,8%{transform:none}44%,52%{transform:translateX(var(--wx,45%))}56%{transform:translateX(var(--wx,45%)) scaleX(-1)}88%{transform:scaleX(-1)}92%,100%{transform:none}}
 .hunt{z-index:4;width:10%}.hunt img{animation:hop 1s ease-in-out infinite}
 .flashc{position:absolute;inset:0;background:#fff;z-index:9;opacity:.9;transition:opacity .5s;pointer-events:none}
 .funs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -364,7 +364,7 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 .bgk{position:absolute;padding:0;border:0;background:none;min-height:0;cursor:pointer;z-index:2;transform-origin:50% 95%;border-radius:0}
 .bgk img{width:100%;display:block}.bgk.day{pointer-events:none}.bgk.day img{animation:breathe 3.4s ease-in-out infinite;pointer-events:auto}
 @keyframes tailw{50%{transform:rotate(-4deg)}}@keyframes tailwf{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) rotate(-4deg)}}
-.bgk.walk{animation:roam var(--d,16s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.bgk.walk{animation:broam var(--d,16s) ease-in-out infinite;animation-delay:var(--dl,0s)}.bgk.walk.wr{animation-name:broamR}
 .bgk.sel img{filter:drop-shadow(0 0 6px #F28C28) drop-shadow(0 0 3px #F28C28)}
 .bzz{position:absolute;z-index:4;font:clamp(12px,1.8vw,17px) Jua;color:#6B4A2E;background:#fff;border:2px solid #D9C6AA;border-radius:999px;padding:0 8px}
 .ros{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
