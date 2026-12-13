@@ -53,3 +53,10 @@
 - 사육장 이름 바꾸기(TS(i).name), 부화기 넓히기(B.incUp 0~3, 알 4→10, 60/100/150코인)
 - 크리스마스 이벤트(12월: 장식·눈, 계정당 선물 알 1개, 루돌프·산타·트리·캔디케인 모프), 배고픈 얼굴 *_hungry(28종), 기분 좋은 얼굴 *_pet(먹을 때 1.7초·스담스담)
 - 크리스마스 게코 부모면 다른 크리스마스 모프 합계 10%, 입양 센터에 숨은 인자 2개짜리 게코 8종(SHOPP)
+
+## 보안 (2026-12-13, Firebase 로그인)
+- 아이디+PIN → Firebase Auth 이메일/비밀번호(이메일은 무작위, 비밀번호 'gh-PIN-gecko'). 이름표 u_names/{sha('geckohouse|name|'+이름)} = {u,e,n}
+- 새 컬렉션: u_saves/{uid}, u_board/{uid}, u_gifts(f=보낸 uid), u_glog(관리자만 읽기), u_meta/hidden(관리자만 쓰기)
+- 예전 saves/board/gifts는 읽기 전용, 첫 입장 때 자동 이전(옛 저장은 {"moved":1})
+- 관리자 = u_names의 "아빠" 이름표 주인. 규칙: tools/firestore.rules
+- 테스트: tests/t72.py (fbmock.py로 Auth·규칙 흉내). t54/t63/t65/t69는 예전 방식이라 더 이상 안 맞음
