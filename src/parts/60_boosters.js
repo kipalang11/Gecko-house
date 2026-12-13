@@ -54,7 +54,7 @@ clean:v=>{const g=GB(+v);g.cleanAt=now();bmsg=esc(g.name)+'의 사육장을 깨�
 tab:v=>{bTab=v;openId=0;window.scrollTo({top:0})},
 tsel:v=>{bTk=+v;openId=0;bSeek=null},
 bfood:v=>{S.B.food=v},
-buyI:v=>{const B=S.B,x=ITEMS[v];if(!x||B.coins<x.p)return;const it=B.items||(B.items={});if(x.t==='food'){it[v]=(it[v]||0)+x.q}else if(x.t==='perm'){if(it[v])return;it[v]=1}else{const T=TS(bTk);T.eq=T.eq||{};if(T.eq[v])return;T.eq[v]=1}B.coins-=x.p;bmsg=x.n+'를 샀어요! 코인 −'+x.p},
+buyI:v=>{const B=S.B,x=ITEMS[v];if(!x||B.coins<x.p)return;const it=B.items||(B.items={});if(x.t==='food'){it[v]=(it[v]||0)+x.q}else if(x.t==='perm'){if(it[v])return;it[v]=1}else{const T=TS(bTk);T.eq=T.eq||{};if(T.eq[v])return;T.eq[v]=1}B.coins-=x.p;bmsg=jos(x.n,'을','를')+' 샀어요! 코인 −'+x.p+(x.t==='deco2'?' · ✥ 버튼으로 옮길 수 있어요':'')},
 petT:v=>{const g=GB(+v);if(!g)return;g.pet=g.pet?0:1;sellSure=0;bmsg=g.pet?esc(g.name)+'는 이제 반려 게코예요. 분양 보내지 않고 함께 지내요.':esc(g.name)+'의 반려 표시를 뗐어요.'},
 bseekS:()=>{if(!awake())return;const gs=S.B.geckos.filter(g=>(g.tank||0)===bTk);if(!gs.length)return;const g=gs[Math.floor(Math.random()*gs.length)];bSeek={id:g.id,ans:Math.floor(Math.random()*3),miss:0};bmsg=esc(g.name)+'가 숨었어요! 어느 은신처에 있을까요?'},
 bseek:v=>{if(!bSeek)return;const g=GB(bSeek.id);if(+v===bSeek.ans){g.tame=Math.min(100,(g.tame||0)+3);bmsg='찾았다! '+esc(g.name)+'가 쏙 나왔어요. 순함 +3';bSeek=null;return}bSeek.miss++;if(bSeek.miss>=2){bmsg=esc(g.name)+'는 다른 은신처에 있었어요! 다음엔 찾아봐요.';bSeek=null}else bmsg='여기엔 없어요~ 한 번 더!'},
