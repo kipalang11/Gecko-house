@@ -149,7 +149,7 @@ rep('<div class="row"><button id="ldCode">이 코드로 불러오기</button></d
     '<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 '+"BUILDV"+'</p></div>')
 # login overlay html after <body>
 m=re.search(r'<body[^>]*>',s); 
-LOGIN='''<div id="loginOv" class="lgov hide" role="dialog" aria-modal="true" aria-label="입장하기"><div class="lgbox"><img src="img/gecko_normal_happy.webp" alt=""><h2>사랑 &amp; 봄이의<br>게코 하우스</h2><p>내 아이디와 비밀번호(숫자 4개)를 넣고 입장해요.</p><div id="lgIds" class="lgids"></div>
+LOGIN='''<div id="loginOv" class="lgov hide" role="dialog" aria-modal="true" aria-label="입장하기"><div class="lgbox"><img src="img/kids_both.webp" alt="사랑이와 봄이"><h2>사랑 &amp; 봄이의<br>게코 하우스</h2><p>내 아이디와 비밀번호(숫자 4개)를 넣고 입장해요.</p><div id="lgIds" class="lgids"></div>
 <label>아이디<input id="lgName" maxlength="10" autocomplete="off" placeholder="예: 봄이"></label><label>비밀번호<input id="lgPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="숫자 4개"></label>
 <p class="lgmsg" id="lgMsg" aria-live="polite"></p><button class="main" id="lgGo">입장하기</button><div class="row hide" id="lgNew"><button class="main" id="lgYes">새로 시작하기</button><button id="lgNo">다시 입력하기</button></div></div></div>'''
 s=s[:m.end()]+LOGIN+s[m.end():]
