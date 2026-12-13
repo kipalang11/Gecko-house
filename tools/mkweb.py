@@ -36,7 +36,7 @@ function rankDet(i){const x=rkData[i];if(!x)return;const has=new Set((x.k||'').s
 
 const ADMIN=['아빠'],isAdm=()=>!!(curL&&ADMIN.includes(curL.name));window.__nolock=isAdm;
 
-const MOVED='{"moved":1}',movedIds=new Set();let myBid='';
+const MOVED='{"moved":1}',movedIds=new Set();let myBid='';window.__touch=()=>{lastAct=Date.now();try{lss(LACT,lastAct)}catch(e){}};
 const dayK=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function movedOut(){if(!curL)return;const L=curL;movedIds.add(L.id);try{localStorage.removeItem('geckohouse.c.'+L.id)}catch(e){}curL=null;myBid='';CL.ref=null;CL.ready=0;CL.who=null;try{localStorage.removeItem(LK);localStorage.removeItem(K)}catch(e){}S=fresh();inBook=0;try{view()}catch(e){}outBtn();loginShow();$('lgName').value=L.name;$('lgMsg').textContent='이름이나 비밀번호가 바뀌었어요. 바뀐 걸로 다시 입장해 주세요.'}
 /* play time */
