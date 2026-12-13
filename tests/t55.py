@@ -12,7 +12,7 @@ async def main():
         await pg.evaluate("localStorage.setItem('geckohouse.v2',JSON.stringify({at:'breed',step:'done',cards:[],album:[],journal:[]}))"); await pg.reload(); await pg.wait_for_timeout(300)
         await pg.click('[data-b=pickM][data-v="0"]'); await pg.wait_for_timeout(300)
         print('box:', (await pg.locator('.box',has_text='공부하고').inner_text()).replace('\n',' | ')[:200])
-        await pg.evaluate("document.querySelector('[data-b=mgo][data-v=ko]').click()"); await pg.wait_for_timeout(300)
+        await pg.evaluate("document.querySelector('[data-b=mgo][data-v=gk]').click()"); await pg.wait_for_timeout(300)
         print('first:', (await pg.inner_text('#mgov')).replace('\n',' ')[:80])
         await pg.click('[data-m=slv][data-v="2"]'); await pg.wait_for_timeout(200)
         for i in range(5):
@@ -39,7 +39,7 @@ async def main():
         await pg.click('[data-m=close]')
         await pg.set_viewport_size({'width':390,'height':844}); k=0
         for lv in ['7','1','2','3']:
-            for sub in ['ko','ma']:
+            for sub in ['gk','ma']:
                 for r in range(2):
                     await pg.evaluate(f"(()=>{{__gh.S().lv='{lv}';document.querySelector('[data-b=mgo][data-v={sub}]').click()}})()"); await pg.wait_for_timeout(250)
                     await pg.locator('#mgov .mgbox').screenshot(path=f'/home/claude/quiz/s{k:02d}.png'); k+=1

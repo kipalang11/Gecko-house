@@ -884,7 +884,7 @@ if(T.poop)L.push('<div class="ch"><b>똥 '+T.poop+'개</b><button data-b="bpoop"
 L.push('<div class="ch"><b>밥 · '+(hg?'배고픈 게코 '+hg+'마리':hf?'조금 출출한 게코 '+hf+'마리':'모두 배불러요')+'</b>'+(!aw?'<small>낮에는 자요. '+hm(phaseLeft())+' 뒤 밤에 줄 수 있어요</small>':!hf&&!bHunt?'<small>배부른 게코는 안 먹어요</small>':bHunt?'<small>핀셋을 꾹 누른 채 배고픈 게코에게 끌어다 놓아요. 게코를 톡 눌러도 돼요.</small><button data-b="bhstop">그만 주기</button>':foodPick()+'<span class="row"><button data-b="bcal"'+(bFeed?' disabled':'')+'>칼슘 묻히기'+(bFeed?' ✓':' (뼈 튼튼)')+'</button><button class="main" data-b="bhunt">핀셋으로 먹이 주기</button></span>')+'</div>');
 if(d-dIdx(T.floorG)>=7)L.push('<div class="ch"><b>일주일 대청소</b><button data-b="bfloor">바닥 새로 깔기</button></div>');
 return'<div class="box chores"><h3>'+TNAME+' 할 일</h3>'+(L.length?L.join(''):'<p>지금은 할 일이 없어요. 게코들이 편안해요.</p>')+'</div>'};
-const playBox=()=>{const aw=awake(),d=rday(),q=QZ[d%QZ.length],bs=bstNow(),it=S.B.items||{},full=bs.n>=BMAX;return'<div class="box"><h3>공부하고 부스터 받기 <small style="font:14px Jua;color:var(--soft)">오늘 '+bs.n+' / '+BMAX+'</small></h3><p style="margin:0 0 8px">퀴즈 '+SN+'문제 중 '+SW+'개 이상 맞히면 하루 5번까지 부화 촉진 램프나 성장 영양제를 받아요. 지금 램프 '+(it.lamp||0)+'개 · 영양제 '+(it.vit||0)+'개</p><div class="row"><button class="main" data-b="mgo" data-v="ko">가나다 한글 퀴즈</button><button class="main" data-b="mgo" data-v="ma">123 수학 퀴즈</button><button data-b="slvC">단계: '+(LVN[S.lv]||'고르기')+' · 바꾸기</button></div>'+(full?'<p class="note">오늘 부스터는 다 받았어요. 퀴즈는 계속 풀 수 있어요!</p>':'')+'</div><div class="box"><h3>같이 놀기</h3><div class="row"><button class="main" data-b="mgo" data-v="crk">귀뚜라미 잡기</button><button class="main" data-b="mgo" data-v="mem">짝 맞추기</button>'+'<button data-b="bseekS"'+(!aw||!GS.length||bSeek||bHunt?' disabled':'')+'>숨바꼭질'+(aw?'':' · 밤에')+'</button><button data-b="bquizO"'+(S.B.qDay===d?' disabled':'')+'>오늘의 퀴즈'+(S.B.qDay===d?' ✓':' +5코인')+'</button></div>'+(bSeek?'<p class="note">'+esc((GB(bSeek.id)||{}).name||'')+'가 어느 은신처에 숨었을까요? 사육장의 은신처를 눌러요!</p>':'')+(bQuiz&&S.B.qDay!==d?'<div class="qz" style="margin-top:8px"><p style="margin:0">'+q[0]+'</p>'+q[1].map((o,i)=>'<button data-b="bquizA" data-v="'+i+'">'+o+'</button>').join('')+'</div>':'')+'</div>'};
+const playBox=()=>{const aw=awake(),d=rday(),q=QZ[d%QZ.length],bs=bstNow(),it=S.B.items||{},full=bs.n>=BMAX;return'<div class="box"><h3>공부하고 부스터 받기 <small style="font:14px Jua;color:var(--soft)">오늘 '+bs.n+' / '+BMAX+'</small></h3><p style="margin:0 0 8px">퀴즈 '+SN+'문제 중 '+SW+'개 이상 맞히면 하루 '+BMAX+'번까지 부화 촉진 램프나 성장 영양제를 받아요. 지금 램프 '+(it.lamp||0)+'개 · 영양제 '+(it.vit||0)+'개</p><div class="row"><button class="main" data-b="mgo" data-v="gk">🌏 상식 퀴즈</button><button class="main" data-b="mgo" data-v="ma">123 수학 퀴즈</button><button data-b="slvC">단계: '+(LVN[S.lv]||'고르기')+' · 바꾸기</button></div>'+(full?'<p class="note">오늘 부스터는 다 받았어요. 퀴즈는 계속 풀 수 있어요!</p>':'')+'</div><div class="box"><h3>같이 놀기</h3><div class="row"><button class="main" data-b="mgo" data-v="crk">귀뚜라미 잡기</button><button class="main" data-b="mgo" data-v="mem">짝 맞추기</button>'+'<button data-b="bseekS"'+(!aw||!GS.length||bSeek||bHunt?' disabled':'')+'>숨바꼭질'+(aw?'':' · 밤에')+'</button><button data-b="bquizO"'+(S.B.qDay===d?' disabled':'')+'>오늘의 퀴즈'+(S.B.qDay===d?' ✓':' +5코인')+'</button></div>'+(bSeek?'<p class="note">'+esc((GB(bSeek.id)||{}).name||'')+'가 어느 은신처에 숨었을까요? 사육장의 은신처를 눌러요!</p>':'')+(bQuiz&&S.B.qDay!==d?'<div class="qz" style="margin-top:8px"><p style="margin:0">'+q[0]+'</p>'+q[1].map((o,i)=>'<button data-b="bquizA" data-v="'+i+'">'+o+'</button>').join('')+'</div>':'')+'</div>'};
 const incUpB=()=>{const u=S.B.incUp||0;if(u>=3)return'<p class="note">부화기가 가장 커요 (알 10개).</p>';const p=INCP[u];return'<div class="row" style="margin-top:10px"><button class="main" data-b="buyInc"'+(S.B.coins<p?' disabled':'')+'>부화기 넓히기 · 알 '+incCap()+' → '+(incCap()+2)+'개 · '+p+'코인</button></div>'};
 const storeB=()=>{const it=S.B.items||{},T=TS(bTk),eq=T.eq||{};const card=(k,state,btn)=>{const x=ITEMS[k];return'<div class="si"><img src="img/'+x.img+'.'+(x.ext||'webp')+'" alt=""><div><b>'+x.n+'</b><small>'+x.d+'</small>'+(state?'<span class="ti">'+state+'</span>':'')+'</div>'+btn+'</div>'};
 const buy=(k,dis)=>'<button class="main" data-b="buyI" data-v="'+k+'"'+(dis||S.B.coins<ITEMS[k].p?' disabled':'')+'>'+ITEMS[k].p+'코인</button>';
@@ -1046,18 +1046,18 @@ divw:()=>{const b=RI(2,6),a=RI(2,8);return numQ('귀뚜라미 <b>'+(a*b)+'</b>�
 frac:()=>{const n=pk([2,3,4,5,6,8]),k=RI(1,n-1);const pie='<div class="qfr">'+Array.from({length:n},(_,i)=>'<i class="'+(i<k?'on':'')+'"></i>').join('')+'</div>';const a=k+'/'+n;return{q:pie+'색칠한 부분은 전체의 얼마일까요?',say:'색칠한 부분은 전체의 얼마일까요?',o:opts(a,[(n-k)+'/'+n,k+'/'+(n+1),n+'/'+k,'1/'+n].filter(x=>x!==a),4),a,ex:'전체 '+n+'칸 중 '+k+'칸이라서 '+a+'이에요.'}},
 time:()=>{const h=RI(1,10),m=pk([10,20,30,40]),d=pk([20,30,40,50]);let H=h,M=m+d;if(M>=60){H++;M-=60}const a=tstr(H,M);return{q:'<b>'+tstr(h,m)+'</b>에 게코 밥을 주기 시작해서 <b>'+d+'분</b> 동안 했어요. 끝난 시각은?',say:tstr(h,m)+'에 시작해서 '+d+'분 동안 했어요. 끝난 시각은 언제일까요?',o:opts(a,[tstr(H,(M+10)%60),tstr(H+1,M),tstr(h,(m+d)%60===M?(M+20)%60:(m+d)%60),tstr(H,(M+50)%60)],4),a,ex:tstr(h,m)+' + '+d+'분 = '+a}}};
 const MAL={'7':['cnt','big','padd','psub','next','shp'],'1':['a20','ten','tens','clk1','coin','wp','big'],'2':['a100','gugu','gugu','clk2','place','change','cm','wp'],'3':['a1000','mul','div','divw','frac','time','gugu']};
-function stuGen(sub,lv){const L=(sub==='ko'?KOL:MAL)[lv]||[],G=sub==='ko'?KO:MA;const m=bMG;for(let i=0;i<12;i++){const t=pk(L),q=G[t]();if(!m.seen.includes(q.q)){m.seen.push(q.q);return q}}return G[pk(L)]()}
+function stuGen(sub,lv){if(sub==='gk')return gkGen();const L=(sub==='ko'?KOL:MAL)[lv]||[],G=sub==='ko'?KO:MA;const m=bMG;for(let i=0;i<12;i++){const t=pk(L),q=G[t]();if(!m.seen.includes(q.q)){m.seen.push(q.q);return q}}return G[pk(L)]()}
 function speak(t){try{if(!window.speechSynthesis||!sfxOn)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[□_]+/g,' 무엇 '));u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 const SN=5,SW=4;
 function stuStart(){const lv=S.lv;if(!lv){mgBox('<h3>몇 살 / 몇 학년이에요?</h3><p>나에게 맞는 단계를 골라요. 나중에 바꿀 수 있어요.</p><div class="mgpick">'+LVO.map(k=>'<button class="main" data-m="slv" data-v="'+k+'">'+LVN[k]+'</button>').join('')+'</div>');return}
 const m=bMG;m.ok=0;m.n=0;m.seen=[];stuQ()}
 function stuQ(){const m=bMG;m.cur=stuGen(m.sub,S.lv);const c=m.cur;
-mgBox('<h3>'+(m.sub==='ko'?'한글 퀴즈':'수학 퀴즈')+' <small>'+LVN[S.lv]+' · '+(m.n+1)+' / '+SN+'</small></h3><div class="qdots">'+Array.from({length:SN},(_,i)=>'<i class="'+(i<(m.hist||[]).length?(m.hist[i]?'o':'x'):'')+'"></i>').join('')+'</div>'+(m.fb||'')+'<div class="qq">'+c.q+'</div><button class="qsay" data-m="say" aria-label="읽어 주기">🔊 읽어 주기</button><div class="mgans'+(c.big?' qbigans':'')+(c.o.some(x=>x.length>8)?' qlong':'')+'">'+c.o.map((v,i)=>'<button class="main" data-m="sans" data-v="'+i+'">'+v+'</button>').join('')+'</div>');m.fb='';if(S.lv==='7')setTimeout(()=>speak(c.say),250)}
+mgBox('<h3>'+({ko:'한글 퀴즈',ma:'수학 퀴즈',gk:'상식 퀴즈'}[m.sub])+' <small>'+LVN[S.lv]+' · '+(m.n+1)+' / '+SN+'</small></h3><div class="qdots">'+Array.from({length:SN},(_,i)=>'<i class="'+(i<(m.hist||[]).length?(m.hist[i]?'o':'x'):'')+'"></i>').join('')+'</div>'+(m.fb||'')+'<div class="qq">'+c.q+'</div><button class="qsay" data-m="say" aria-label="읽어 주기">🔊 읽어 주기</button><div class="mgans'+(c.big?' qbigans':'')+(c.o.some(x=>x.length>8)?' qlong':'')+'">'+c.o.map((v,i)=>'<button class="main" data-m="sans" data-v="'+i+'">'+v+'</button>').join('')+'</div>');m.fb='';if(S.lv==='7')setTimeout(()=>speak(c.say),250)}
 function stuAns(i){const m=bMG;if(!m||!m.cur||m.wait)return;const c=m.cur,v=c.o[+i],ok=v===c.a;m.hist=m.hist||[];m.hist.push(ok);m.n++;if(ok){m.ok++;sfx('coin')}else sfx('no');
 m.fb=ok?'<p class="mgok">딩동댕! 맞았어요.</p>':'<p class="mgno">아쉬워요! 정답: <b>'+c.a+'</b>'+(c.ex&&c.ex.indexOf('정답은')!==0?'<br><small>'+c.ex+'</small>':'')+'</p>';
 if(m.n>=SN){const okN=m.ok;m.hist=[];if(okN>=SW){if(S.B)msHit('game');return mgWin(SN+'문제 중 '+okN+'개를 맞혔어요!'+(ok?'':' (마지막 문제 정답: '+c.a+')'))}return mgLose(SN+'문제 중 '+okN+'개 맞혔어요. '+SW+'개 이상 맞히면 부스터를 받아요.'+(ok?'':'<br><small>마지막 문제 정답: '+c.a+'</small>'))}
 if(!ok){m.wait=1;stuQshow();return}stuQ()}
-function stuQshow(){const m=bMG,c=m.cur;mgBox('<h3>'+(m.sub==='ko'?'한글 퀴즈':'수학 퀴즈')+' <small>'+LVN[S.lv]+' · '+m.n+' / '+SN+'</small></h3>'+m.fb+'<div class="qq">'+c.q+'</div><div class="row"><button class="main" data-m="snext">다음 문제</button></div>');m.fb='';speak('정답은 '+c.a.replace(/[^가-힣0-9 /.?!]/g,'')+'예요')}
+function stuQshow(){const m=bMG,c=m.cur;mgBox('<h3>'+({ko:'한글 퀴즈',ma:'수학 퀴즈',gk:'상식 퀴즈'}[m.sub])+' <small>'+LVN[S.lv]+' · '+m.n+' / '+SN+'</small></h3>'+m.fb+'<div class="qq">'+c.q+'</div><div class="row"><button class="main" data-m="snext">다음 문제</button></div>');m.fb='';speak('정답은 '+c.a.replace(/[^가-힣0-9 /.?!]/g,'')+'예요')}
 
 /* study v2: harder, no answer leaks */
 const jos=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b)};
@@ -1093,8 +1093,86 @@ odd:()=>{const ev=Math.random()<.5,ns=new Set();const t=RI(1,49)*2+(ev?0:1);ns.a
 a20:()=>{if(Math.random()<.6){const a=RI(5,9),b=RI(11-a,9);return numQ('<b class="qsn">'+a+' + '+b+' = □</b>',a+b,a+' 더하기 '+b+'는?','10을 먼저 만들어 봐요. '+a+' + '+(10-a)+' = 10, 남은 '+(b-10+a)+'을 더하면 '+(a+b)+'예요.')}const a=RI(11,18),b=RI(a-9,9);return numQ('<b class="qsn">'+a+' − '+b+' = □</b>',a-b,a+' 빼기 '+b+'는?')}});
 Object.assign(MAL,{'7':['cnt','big','padd','psub','next','shp'],'1':['a20','a20','ten','tens','clk1','coin','wp','big','seq','odd'],'2':['a100','gugu','gugu','clk2','place','change','cm','wp','seq'],'3':['a1000','mul','div','divw','frac','time','gugu']});
 
+/* 상식 퀴즈 */
+const GK=[
+[0,'🕷️','거미의 다리는 몇 개일까요?','8개',['6개','4개','10개'],'거미는 다리가 8개예요. 그래서 곤충이 아니에요.'],
+[0,'🐜','개미의 다리는 몇 개일까요?','6개',['8개','4개','2개'],'개미 같은 곤충은 다리가 6개예요.'],
+[0,'🐔','닭의 다리는 몇 개일까요?','2개',['4개','6개','8개'],'새는 다리가 2개예요.'],
+[0,'🐸','올챙이가 크면 무엇이 될까요?','개구리',['물고기','거북이','뱀'],'올챙이는 개구리의 아기예요.'],
+[0,'🐛','애벌레가 크면 무엇이 될까요?','나비',['개미','거미','벌레잡이'],'애벌레는 번데기를 거쳐 나비가 돼요.'],
+[0,'🐥','병아리가 크면 무엇이 될까요?','닭',['오리','참새','비둘기'],'병아리는 닭의 아기예요.'],
+[0,'🐮','소의 아기를 뭐라고 부를까요?','송아지',['망아지','강아지','병아리'],'소의 아기는 송아지예요.'],
+[0,'🐴','말의 아기를 뭐라고 부를까요?','망아지',['송아지','강아지','올챙이'],'말의 아기는 망아지예요.'],
+[0,'🐟','물고기는 어디에 살까요?','물속',['나무 위','땅속','하늘'],'물고기는 물속에서 아가미로 숨을 쉬어요.'],
+[0,'🐧','펭귄은 하늘을 날 수 있을까요?','못 날아요',['잘 날아요','밤에만 날아요','겨울에만 날아요'],'펭귄은 새지만 날지 못하고 헤엄을 잘 쳐요.'],
+[0,'🌈','무지개는 몇 가지 색일까요?','7가지',['3가지','5가지','10가지'],'빨주노초파남보, 7가지예요.'],
+[0,'🧊','물이 꽁꽁 얼면 무엇이 될까요?','얼음',['수증기','구름','모래'],'물이 얼면 얼음, 얼음이 녹으면 다시 물이 돼요.'],
+[0,'🌞','해는 어느 쪽에서 떠오를까요?','동쪽',['서쪽','남쪽','북쪽'],'해는 동쪽에서 떠서 서쪽으로 져요.'],
+[0,'🎨','빨강과 노랑을 섞으면 무슨 색이 될까요?','주황',['초록','보라','파랑'],'빨강 + 노랑 = 주황'],
+[0,'🎨','파랑과 노랑을 섞으면 무슨 색이 될까요?','초록',['주황','보라','분홍'],'파랑 + 노랑 = 초록'],
+[0,'🎨','빨강과 파랑을 섞으면 무슨 색이 될까요?','보라',['초록','주황','노랑'],'빨강 + 파랑 = 보라'],
+[0,'🚦','신호등이 빨간불이면 어떻게 할까요?','멈춰요',['뛰어서 건너요','천천히 건너요','눈을 감아요'],'빨간불에는 멈추고, 초록불에 좌우를 보고 건너요.'],
+[0,'🧼','손은 언제 씻어야 할까요?','밥 먹기 전',['자고 일어나서만','한 달에 한 번','씻지 않아도 돼요'],'밥 먹기 전, 밖에 다녀온 뒤, 화장실 다녀온 뒤에 씻어요.'],
+[0,'👀','우리는 무엇으로 소리를 들을까요?','귀',['눈','코','손'],'귀로 듣고, 눈으로 보고, 코로 냄새를 맡아요.'],
+[0,'✋','두 손의 손가락은 모두 몇 개일까요?','10개',['5개','8개','20개'],'한 손에 5개씩, 모두 10개예요.'],
+[0,'🦎','레오파드 게코는 언제 많이 움직일까요?','밤',['낮','점심때','항상 자요'],'레오파드 게코는 밤에 활발하게 움직여요.'],
+[0,'🐻','겨울잠을 자는 동물은?','개구리',['강아지','고양이','참새'],'개구리, 뱀, 곰 같은 동물은 겨울잠을 자요.'],
+[1,'📅','일주일은 며칠일까요?','7일',['5일','10일','12일'],'월화수목금토일, 7일이에요.'],
+[1,'🗓️','1년은 몇 달일까요?','12달',['10달','7달','24달'],'1월부터 12월까지 12달이에요.'],
+[1,'⏰','하루는 몇 시간일까요?','24시간',['12시간','60시간','10시간'],'하루는 24시간이에요.'],
+[1,'⏱️','1시간은 몇 분일까요?','60분',['100분','30분','24분'],'1시간 = 60분'],
+[1,'🍂','봄 다음에 오는 계절은?','여름',['겨울','가을','봄'],'봄 → 여름 → 가을 → 겨울'],
+[1,'⛄','눈이 가장 많이 오는 계절은?','겨울',['여름','봄','가을'],'겨울에는 춥고 눈이 와요.'],
+[1,'🚒','불이 났을 때 거는 전화번호는?','119',['112','114','100'],'불이 나거나 많이 다치면 119, 경찰은 112예요.'],
+[1,'🚓','경찰서에 도움을 청하는 번호는?','112',['119','114','111'],'경찰은 112, 불·응급은 119예요.'],
+[1,'🇰🇷','우리나라 국기의 이름은?','태극기',['무궁화','한복','태극권'],'우리나라 국기는 태극기예요.'],
+[1,'🌺','우리나라를 대표하는 꽃은?','무궁화',['장미','해바라기','튤립'],'우리나라 꽃은 무궁화예요.'],
+[1,'🏙️','우리나라의 수도는?','서울',['부산','제주','대구'],'우리나라의 수도는 서울이에요.'],
+[1,'🍚','설날에 먹는 음식은?','떡국',['송편','팥죽','냉면'],'설날에는 떡국, 추석에는 송편을 먹어요.'],
+[1,'🌕','추석에 빚어 먹는 떡은?','송편',['떡국','가래떡','찹쌀떡'],'추석에는 송편을 빚어 먹어요.'],
+[1,'🦒','가장 키가 큰 동물은?','기린',['코끼리','곰','말'],'기린은 땅 위 동물 중 키가 가장 커요.'],
+[1,'🐆','땅 위에서 가장 빨리 달리는 동물은?','치타',['사자','말','토끼'],'치타는 아주 짧은 시간 동안 자동차만큼 빨리 달려요.'],
+[1,'🐙','문어의 다리는 몇 개일까요?','8개',['10개','6개','4개'],'문어는 8개, 오징어는 10개예요.'],
+[1,'🌱','식물이 자라는 데 꼭 필요한 것은?','햇빛',['사탕','장난감','우유'],'식물은 햇빛, 물, 공기가 있어야 자라요.'],
+[1,'🧲','자석에 붙는 것은?','쇠못',['나무젓가락','종이','플라스틱 컵'],'자석은 쇠(철)로 된 물건을 끌어당겨요.'],
+[1,'🪵','물에 뜨는 것은?','나무토막',['돌멩이','쇠구슬','동전'],'나무는 가벼워서 물에 떠요.'],
+[1,'🥚','알을 낳지 않는 동물은?','강아지',['닭','거북이','뱀'],'강아지는 엄마 배 속에서 자라서 태어나요.'],
+[1,'🦎','레오파드 게코가 꼬리에 모아 두는 것은?','영양분(지방)',['물','독','알'],'게코는 꼬리에 영양분을 모아 둬서 꼬리가 통통하면 건강해요.'],
+[2,'🦎','레오파드 게코는 어떤 동물 무리일까요?','파충류',['양서류','곤충','포유류'],'게코, 거북, 뱀, 악어는 파충류예요.'],
+[2,'🐸','개구리는 어떤 동물 무리일까요?','양서류',['파충류','어류','곤충'],'개구리처럼 물과 땅을 오가며 사는 동물은 양서류예요.'],
+[2,'🐋','고래는 어떤 동물 무리일까요?','포유류',['물고기(어류)','파충류','양서류'],'고래는 새끼를 낳고 젖을 먹이는 포유류예요.'],
+[2,'🦇','박쥐는 어떤 동물 무리일까요?','포유류',['새(조류)','곤충','파충류'],'박쥐는 날지만 새끼를 낳고 젖을 먹이는 포유류예요.'],
+[2,'🐝','곤충의 몸은 몇 부분으로 나뉠까요?','3부분 (머리·가슴·배)',['2부분','4부분','5부분'],'곤충은 머리, 가슴, 배로 나뉘고 다리는 가슴에 6개 있어요.'],
+[2,'🕷️','거미가 곤충이 아닌 까닭은?','다리가 8개라서',['날개가 있어서','물에 살아서','알을 낳아서'],'곤충은 다리가 6개인데 거미는 8개예요.'],
+[2,'❤️','심장이 하는 일은?','피를 온몸으로 보내요',['음식을 소화해요','숨을 쉬어요','소리를 들어요'],'심장은 펌프처럼 피를 온몸에 보내요.'],
+[2,'🫁','숨을 쉴 때 공기가 들어가는 곳은?','폐(허파)',['위','심장','뼈'],'코로 들어온 공기는 폐로 가요.'],
+[2,'🦴','뼈가 하는 일은?','몸을 받치고 지켜요',['빛을 내요','소리를 내요','음식을 녹여요'],'뼈는 몸을 받쳐 주고, 뇌와 심장 같은 중요한 곳을 지켜요.'],
+[2,'☀️','낮이 가장 긴 계절은?','여름',['겨울','봄','가을'],'여름에는 해가 길게 떠 있어서 낮이 길어요.'],
+[2,'💧','물을 끓이면 무엇이 될까요?','수증기',['얼음','소금','모래'],'물이 끓으면 눈에 안 보이는 수증기가 되어 날아가요.'],
+[2,'⭐','지구에서 가장 가까운 별은?','태양',['달','북극성','금성'],'태양도 별이에요. 달은 별이 아니라 지구 주위를 도는 위성이에요.'],
+[2,'🌍','우리가 사는 행성의 이름은?','지구',['화성','목성','달'],'우리는 지구에 살아요.'],
+[2,'🐻‍❄️','북극곰은 어디에 살까요?','북극',['남극','사막','정글'],'북극곰은 북극, 펭귄은 주로 남극 쪽에 살아요.'],
+[2,'🐪','낙타가 잘 사는 곳은?','사막',['바닷속','북극','동굴'],'낙타는 물이 적은 사막에서도 잘 견뎌요.'],
+[2,'🐋','세상에서 가장 큰 동물은?','대왕고래',['코끼리','기린','상어'],'대왕고래는 지금까지 산 동물 중 가장 커요.'],
+[2,'🦎','레오파드 게코가 다른 많은 도마뱀과 다른 점은?','눈꺼풀이 있어서 눈을 감아요',['다리가 없어요','물속에서 살아요','날개가 있어요'],'많은 게코는 눈꺼풀이 없지만 레오파드 게코는 눈을 깜빡여요.'],
+[3,'🪐','태양계에서 가장 큰 행성은?','목성',['지구','화성','금성'],'목성은 지구보다 훨씬 커요.'],
+[3,'🌗','낮과 밤이 생기는 까닭은?','지구가 스스로 돌아서',['달이 해를 가려서','구름이 많아서','해가 꺼져서'],'지구가 하루에 한 바퀴씩 스스로 돌아서 낮과 밤이 생겨요.'],
+[3,'🌙','달이 밝게 보이는 까닭은?','햇빛을 받아 비춰서',['스스로 빛을 내서','불이 붙어 있어서','전기가 있어서'],'달은 스스로 빛을 내지 못하고 햇빛을 반사해요.'],
+[3,'🔦','그림자는 어느 쪽에 생길까요?','빛의 반대쪽',['빛이 오는 쪽','항상 위쪽','아무 데나'],'빛이 물체에 막히면 반대쪽에 그림자가 생겨요.'],
+[3,'🌊','세계에서 가장 넓은 바다는?','태평양',['대서양','인도양','북극해'],'태평양이 가장 넓어요.'],
+[3,'🐪','낙타 혹에 들어 있는 것은?','지방',['물','공기','뼈'],'낙타 혹에는 지방이 있어서 먹이가 없을 때 힘을 내요.'],
+[3,'🦷','어린이의 젖니는 모두 몇 개일까요?','20개',['32개','10개','28개'],'젖니는 20개이고, 빠진 뒤 영구치가 나요.'],
+[3,'🍽️','먹은 음식을 잘게 녹이는(소화하는) 곳은?','위',['폐','심장','뇌'],'음식은 입 → 식도 → 위 → 작은창자로 가며 소화돼요.'],
+[3,'🧠','생각하고 몸에 명령을 내리는 곳은?','뇌',['위','폐','간'],'뇌가 생각하고, 몸 곳곳에 명령을 보내요.'],
+[3,'🌡️','물이 끓는 온도는 약 몇 도일까요?','100도',['50도','0도','200도'],'물은 0도에서 얼고, 약 100도에서 끓어요.'],
+[3,'🌧️','구름 속 작은 물방울이 뭉쳐 떨어지는 것은?','비',['무지개','바람','안개'],'물방울이 커져 무거워지면 비가 되어 내려요.'],
+[3,'🦎','레오파드 게코가 허물을 벗은 뒤 잘 살펴봐야 하는 곳은?','발가락',['혀','이빨','배꼽'],'발가락에 허물이 남으면 피가 안 통할 수 있어서 꼭 살펴봐요.'],
+[3,'🐍','뱀이나 게코가 허물을 벗는 까닭은?','몸이 자라서',['추워서','배가 불러서','심심해서'],'몸이 자라면 작은 옛 피부를 벗어요.']];
+const GKR={'7':[0,0],'1':[0,1],'2':[1,2],'3':[2,3]};
+function gkGen(){const r=GKR[S.lv]||[0,1],P=GK.filter(x=>x[0]>=r[0]&&x[0]<=r[1]),m=bMG;let it;for(let i=0;i<20;i++){it=pk(P);if(!m.seen.includes(it[2]))break}m.seen.push(it[2]);const o=shuf([it[3],...it[4]]);return{q:BIG(it[1])+it[2],say:it[2]+(S.lv==='7'?' '+o.join(', '):''),o,a:it[3],ex:it[5]}}
+
 /* boosters & mini games */
-const BMAX=5,HUNG=['hypo','superhypo','supertang','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','patalb','snowecl','blazing','raptor','ssalb','totalecl','diablo','star','rainbow','cloud','heart','rudolph','santa','xtree','candy'];let bMG=null,fedFx=null,poopFx=null;
+const BMAX=10,HUNG=['hypo','superhypo','supertang','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','patalb','snowecl','blazing','raptor','ssalb','totalecl','diablo','star','rainbow','cloud','heart','rudolph','santa','xtree','candy'];let bMG=null,fedFx=null,poopFx=null;
 function bstNow(){const B=S.B;if(!B.bst||B.bst.day!==rday())B.bst={day:rday(),n:0};return B.bst}
 const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function gname(){const g=S.B.geckos;return g.length?esc(g[RI(0,g.length-1)].name):'콩이'}
@@ -1106,7 +1184,7 @@ const o=new Set([a]);const d=k==='h'?[1,10,-10,2,-1,11]:k==='g'?[1,-1,2,x2(a)]:[
 return{q,a,o:[...o].sort(()=>Math.random()-.5)}}
 function x2(a){return a>=10?-(a%10||5):5}
 function mgOpen(type){
-if(type==='ko'||type==='ma'){bMG={type:'stu',sub:type};ovMake().classList.remove('big');stuStart();return}
+if(type==='ko'||type==='ma'||type==='gk'){bMG={type:'stu',sub:type};ovMake().classList.remove('big');stuStart();return}
 bMG={type};ovMake().classList.toggle('big',type!=='math');
 ({math:mathStart,crk:crkStart,mem:memStart})[type]()}
 function mgStop(){if(!bMG)return;(bMG.ts||[]).forEach(x=>{clearInterval(x);clearTimeout(x)})}
