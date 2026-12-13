@@ -965,7 +965,7 @@ function dexOpen(k){const B=S.B,mo=MO[k];if(!mo)return;const h=B.dex.includes(k)
 mgBox(h?'<div class="dxi"><div class="dxpic">'+mimg(k)+'</div><h3>'+mo.n+' '+badge(mo.r)+'</h3>'+(mo.fan?'<p style="color:#4B3FB0">✨ 상상 모프예요. 진짜 레오파드 게코에는 이런 모습이 없어요.</p>':'<p>'+(MOD[k]||'')+'</p>')+'<p class="dxhow"><b>만드는 방법</b> · '+mo.how+'</p><div class="dxpics"><figure>'+mimg(k,'',1)+'<figcaption>아기</figcaption></figure><figure><img src="'+(({normal:1,tang:1,albino:1,snow:1})[k]?G('sleeping',{normal:'normal',tang:'tangerine',albino:'albino',snow:'macksnow'}[k]):I(mo.img+'_sleeping'))+'" alt=""><figcaption>자는 모습</figcaption></figure></div><p class="dxown">'+(own?'우리 집에 '+own+'마리 있어요.':'지금 우리 집에는 없어요.')+' 가치 기준 '+PRICE[mo.r]+'코인</p></div>'
 :'<div class="dxi"><div class="dxpic lock">'+mimg(k)+'</div><h3>??? '+badge(mo.r)+'</h3><p>아직 만나지 못한 모프예요.</p><p class="dxhow"><b>힌트</b> · '+(mo.fan?mo.hint:mo.r>=4?'유전자 여러 개를 모아야 해요':mo.r===3?'숨은 유전자나 높은 점수가 필요해요':'골라 키우거나 유전자 하나로 나와요')+'</p></div>')}
 
-window.__giftApi={ready:()=>!!(S.B&&!S.B.intro),free:()=>S.B?free():0,
+window.__giftApi={save:()=>save(),ready:()=>!!(S.B&&!S.B.intro),free:()=>S.B?free():0,
 remove:id=>{const B=S.B;if(!B)return;B.geckos=B.geckos.filter(x=>x.id!==id);if(openId===id)openId=0;bmsg='';save();view()},
 add:(gj,from)=>{const B=S.B;if(!B||free()<1)return null;const o=Object.assign({},gj);['tank','mate','gravidUntil','shedG','wG','sprays','hDay','hN','snDay','pet','first'].forEach(k=>delete o[k]);
 const g=newG(Object.assign(o,{id:B.seq++,from:from||''}));g.fedG=gnow();g.fedAt=now();B.geckos.push(g);const k=pheno(g.g),r=addDex(k);save();view();return{name:g.name,k,r}}};
