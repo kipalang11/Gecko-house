@@ -117,6 +117,7 @@ def predict(f, m, known):
 
 REST = 3
 RTX = {}
+HELP = False   # 추천 게코 칸 + 분양 경고
 def run(strategy='smart', minutes=45, december=False, days=120, quizzes=4, seed=None, first='normal', male=None):
     rnd = random.Random(seed); random.seed(seed)
     t = 0.0; DAY = 24 * 60
@@ -165,6 +166,16 @@ def run(strategy='smart', minutes=45, december=False, days=120, quizzes=4, seed=
         if for_male and len(males()) >= tankN:
             ms = [g for g in cands if g.sex == 'm']
             if ms: cands = ms
+        if HELP:
+            miss = [k for k in REQ if k not in dex]
+            def last(g):
+                for k in miss:
+                    for l in REQ[k]:
+                        if l in ('oc', 'hc'): continue
+                        if g.g[l] and sum(1 for x in geckos if x is not g and x.g[l]) < 2: return True
+                return False
+            c2 = [g for g in cands if not last(g)]
+            if c2: cands = c2
         if not cands: return False
         v = min(cands, key=need_score); coins += value(v); geckos.remove(v); return True
     def spend():
@@ -175,6 +186,14 @@ def run(strategy='smart', minutes=45, december=False, days=120, quizzes=4, seed=
             break
     def shop_day():
         nonlocal coins
+        if HELP:
+            g = rec_offer()
+            if g:
+                price = PRICE[MO[pheno(g)]] * 2 + 20
+                fs_ = sum(1 for x in geckos if x.sex == 'f'); ms_ = len(geckos) - fs_
+                sex = 'f' if fs_ <= ms_ else 'm'
+                if coins >= price + 10 and (free() >= 1 or make_room(sex == 'm')) and not (sex == 'm' and len(males()) >= tankN):
+                    coins -= price; geckos.append(Gk(g, sex, t, t)); add_dex(pheno(g))
         for _ in range(4):   # first list + up to 3 refreshes
             for g, kn in rnd.sample(SHOPP, 3):
                 gg = G0(**g); gg['oc'] = gg['oc'] or rnd.randint(0, 25); gg['hc'] = gg['hc'] or rnd.randint(0, 25)
@@ -187,6 +206,21 @@ def run(strategy='smart', minutes=45, december=False, days=120, quizzes=4, seed=
                     if free() < 1 and not make_room(sex == 'm'): continue
                     if sex == 'm' and len(males()) >= tankN: continue
                     coins -= price; geckos.append(Gk(gg, sex, t, t, kn)); add_dex(k)
+    def rec_offer():
+        miss = sorted([k for k in REQ if k not in dex], key=lambda k: MO[k])
+        if not miss: return None
+        k = miss[0]; q = REQ[k]; g = G0(); vis = False
+        for l, v in q.items():
+            if l in ('oc', 'hc'): g[l] = {50: 44, 85: 76, 45: 41, 80: 72}[v]
+            elif l == 's': g['s'] = 1
+            elif not vis and len(q) > 1: g[l] = 2; vis = True
+            else: g[l] = 1
+        if len(q) == 1 and list(q)[0] in 'abpe': g[list(q)[0]] = 1
+        while pheno(g) == k:
+            l = next((l for l in q if g.get(l) == 2), None)
+            if not l: break
+            g[l] = 1
+        return g
     def best_pair(fs, ms):
         if strategy == 'kid' and rnd.random() < .35:
             return rnd.choice(fs), rnd.choice(ms)
