@@ -3,7 +3,7 @@
    python3 tests/run_all.py t68 t72  (some)"""
 import subprocess, sys, re, time, os, socket
 HERE = '/home/claude'
-DEV = ['t53', 't55', 't56', 't57', 't58', 't59b', 't59i', 't60', 't61', 't62', 't64', 't66', 't67', 't68', 't70', 't71', 't73', 't75', 't76', 't78']
+DEV = ['t53', 't55', 't56', 't57', 't58', 't59b', 't59i', 't60', 't61', 't62', 't64', 't66', 't67', 't68', 't70', 't71', 't73', 't75', 't76', 't78', 't79']
 WEB = ['t72']
 def up(port, d):
     s = socket.socket()
