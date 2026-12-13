@@ -7,7 +7,7 @@ def check(n,c): ok.append(bool(c)); print(('PASS ' if c else 'FAIL ')+n)
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();errs=[]
-    for W,H,ids in [(390,844,0),(390,664,1),(375,560,1)]:
+    for W,H,ids in [(390,844,0),(390,664,1),(375,560,1),(1180,820,1),(1194,834,0)]:
       ctx=await b.new_context(viewport={'width':W,'height':H},has_touch=True,is_mobile=True,device_scale_factor=2)
       for pat in ['firestore','identitytoolkit','securetoken']: await ctx.route(f'**/{pat}.googleapis.com/**',fb.route)
       pg=await ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
