@@ -29,6 +29,6 @@ if(!b.dataset.sure){b.dataset.sure=1;b.textContent='지금 기록이 이 코드�
 $('sfxBtn').onclick=()=>{sfxOn=!sfxOn;try{localStorage.setItem(SFXK,sfxOn?'1':'0')}catch(e){}sfxBtnSet();if(sfxOn)sfx('coin')};sfxBtnSet();
 $('homeSave').onclick=()=>{inBook=1;view();setTimeout(()=>$('saveBox').scrollIntoView({behavior:'smooth',block:'start'}),50)};
 cloudInit();
-['idle','happy','sleeping','sleepy','joy','surprised','hungry','sick','shedding','hand'].forEach(f=>{const i=new Image();i.src=G(f)});
+if(S.at!=='breed')['idle','happy','sleeping','sleepy','joy','surprised','hungry','sick','shedding','hand'].forEach(f=>{const i=new Image();i.src=G(f)});
 view();
 }

@@ -1,6 +1,6 @@
 /* start */
 $('inPlayer').value=S.player;$('inName').value=S.name;let pickK=S.morph||'normal';
-function kms(){$('kms').innerHTML=Object.keys(KM).map(k=>'<button class="km" data-k="'+k+'" aria-pressed="'+(k===pickK)+'"'+(KM[k].ok?'':' disabled')+'><img src="'+G('happy',k)+'" alt=""><span>'+KM[k].n+'</span><small>'+(KM[k].ok?KM[k].d:'그림 준비 중')+'</small></button>').join('');$('heroImg').src=G('idle',pickK);
+function kms(){$('kms').innerHTML=Object.keys(KM).map(k=>'<button class="km" data-k="'+k+'" aria-pressed="'+(k===pickK)+'"'+(KM[k].ok?'':' disabled')+'><img src="'+G('happy',k)+'" alt=""><span>'+KM[k].n+'</span><small>'+(KM[k].ok?KM[k].d:'그림 준비 중')+'</small></button>').join('');if(S.at!=='breed'){const h=$('heroImg'),u=G('idle',pickK);if(!h.src.endsWith(u))h.src=u}
 $('kms').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{pickK=b.dataset.k;kms()})}
 kms();
 $('startBtn').onclick=()=>{const p=$('inPlayer').value.trim(),n=$('inName').value.trim();if(!p||!n){$('startErr').textContent='내 이름과 게코 이름을 모두 적어 주세요.';return}S.player=p;S.name=n;S.morph=pickK;S.cards.includes('morph')||S.cards.push('morph');S.step='setup';S.q=0;save();view()};
