@@ -45,6 +45,8 @@ input{font:18px "Gowun Dodum",sans-serif;min-height:48px;border-radius:14px;bord
 .edbar{position:absolute;left:2.5%;right:2.5%;bottom:2%;z-index:20;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;background:#FFF8ECf2;border:2px solid #6B4A2E;border-radius:16px;padding:6px 8px}.edbar span{flex:1 1 140px;font:16px Jua;color:#6B4A2E}.edbar button{min-height:40px;display:inline-flex;gap:4px;align-items:center}.edbar .ic{width:18px;height:18px}
 #vctl .ic{width:20px;height:20px}.vnav .ic{width:28px;height:28px}
 .hbox>.hkid{width:min(52%,190px);margin:0 auto -6px}.hbox .hstage{height:170px}
+
+header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:5px}header .tr .ic{width:19px;height:19px}@media(max-width:560px){header .tr{justify-content:flex-start;gap:6px}header .tr button{font-size:15px;min-height:40px;padding:4px 10px}header .tr .ib.hd{width:40px;height:40px}header .tr{width:100%}header .tr button:not(.ib){flex:1 1 auto;justify-content:center}header .lg{display:none}header .tr .sm{display:inline}}header .sm{display:none}
 </style>
 <header class="top">
 <h1><span class="ttl">사랑 &amp; 봄이의 게코 하우스</span><small id="sub">레오파드 게코 키우기</small></h1>
@@ -312,7 +314,7 @@ input{font:18px "Gowun Dodum",sans-serif;min-height:48px;border-radius:14px;bord
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.13 11:17</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.13 11:33</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -546,7 +548,7 @@ const sc=kid&&!lk&&!inBook&&(S.step==='game'||S.step==='pet');
 $('days').classList.toggle('hide',!sc);$('pill').classList.toggle('hide',!sc);
 $('bookBtn').classList.toggle('hide',S.at==='home'||lk||(kid&&S.step==='start')||inBook);
 $('homeBtn').classList.add('hide');
-$('bookBtn').textContent='기록장 · 카드 '+S.cards.length+'/'+CK.length;
+$('bookBtn').innerHTML='기록장<span class="lg"> · 카드</span> '+S.cards.length+'/'+CK.length;
 $('sub').textContent=lk?'쿨쿨 잠자는 시간':S.at==='breed'?'브리더 · 게코를 키우고 새 모프를 모아요':S.at==='home'||!S.name?'레오파드 게코 키우기':S.step==='pet'?S.name+'와 함께 사는 중':S.name+'와 함께하는 7일';
 if(lk){$('lockImg').src=G('sleeping');$('days').classList.add('hide');$('pill').classList.add('hide')}else if(inBook)book();else if(S.at==='home')home();else if(S.at==='breed')renderBreed();else if(S.step==='setup')setup();else if(S.step==='game'||S.step==='pet')draw();else if(S.step==='cert')cert();
 }
@@ -627,7 +629,7 @@ $('days').innerHTML=Array.from({length:7},(_,i)=>{const d=i+1,got=S.journal.some
 $('pill').textContent=S.day+'일차 · '+(S.phase==='day'?'낮':S.phase==='night'?'밤':'하루 끝');
 $('story').textContent=S.phase==='day'?D().sd:D().sn;
 $('full').style.width=(S.fed||S.done.watch?100:S.phase==='day'?60:25)+'%';
-$('bookBtn').textContent='기록장 · 카드 '+S.cards.length+'/'+CK.length;
+$('bookBtn').innerHTML='기록장<span class="lg"> · 카드</span> '+S.cards.length+'/'+CK.length;
 $('hearts').textContent='♥'.repeat(Math.min(5,S.aff))+'♡'.repeat(Math.max(0,5-S.aff));
 const L=list();
 $('panel').innerHTML=S.phase==='end'?'<div class="mis done endc" id="endc"><img src="'+I('stamp')+'" alt=""><h3>'+S.day+'일차 완료!</h3><p>'+(S.dayCards.length?'새 지식 카드 '+S.dayCards.length+'장을 얻었어요. ':'')+'앨범에 오늘의 사진이 추가됐어요.</p><button class="main" data-a="next">'+(S.day<7?'다음 날로':'수료증 받기')+'</button></div>':'<div class="ph"><h2>'+(S.phase==='day'?'낮 미션':'밤 미션')+'</h2><span>'+(S.phase==='day'?'낮 미션을 다 하면 밤이 돼요':'다 하면 오늘의 도장!')+'</span></div>'+L.map(card).join('');
@@ -950,7 +952,7 @@ function setupMove(){const sc=document.querySelector('#breedBody .bsc');if(!sc)r
 el.onpointerdown=e=>{e.preventDefault();e.stopPropagation();const r=sc.getBoundingClientRect(),q=el.getBoundingClientRect();st={x:e.clientX,y:e.clientY,l:q.left-r.left,b:r.bottom-q.bottom,W:r.width,H:r.height,w:q.width};el.style.right='';el.classList.add('lift');try{el.setPointerCapture(e.pointerId)}catch(_){}};
 el.onpointermove=e=>{if(!st)return;const l=Math.max(st.W*.01,Math.min(st.W*.99-st.w,st.l+e.clientX-st.x)),b=Math.max(st.H*.08,Math.min(st.H*.76,st.b-(e.clientY-st.y)));st.nl=l/st.W*100;st.nb=b/st.H*100;el.style.left=st.nl.toFixed(1)+'%';el.style.bottom=st.nb.toFixed(1)+'%';el.style.zIndex=15};
 el.onpointerup=el.onpointercancel=e=>{if(!st)return;el.classList.remove('lift');const T=TS(bTk);if(st.nl!=null){T.pos=T.pos||{};const y=Math.round(st.nb*10)/10;T.pos[el.dataset.k]=[Math.round(st.nl*10)/10,y];el.style.zIndex=y<20?4:y<30?3:y<40?2:1;save();sfx&&sfx('pop')}st=null}})}
-function ic(n){const P={pen:'<path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5z"/><path d="M13.5 7l3.5 3.5"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fit:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',move:'<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',snd:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 010 5M18 7a7 7 0 010 10"/>',mute:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',play:'<path d="M8 5.5l10.5 6.5L8 18.5z"/>',pause:'<path d="M8.5 5.5v13M15.5 5.5v13"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',reset:'<path d="M4.5 12a7.5 7.5 0 102.2-5.3"/><path d="M4 4.5V9h4.5"/>',gift:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-6-3.5-5 0M12 7c1.5-3.5 6-3.5 5 0"/>'};return'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||'')+'</svg>'}
+function ic(n){const P={pen:'<path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5z"/><path d="M13.5 7l3.5 3.5"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fit:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',move:'<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',snd:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 010 5M18 7a7 7 0 010 10"/>',mute:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',play:'<path d="M8 5.5l10.5 6.5L8 18.5z"/>',pause:'<path d="M8.5 5.5v13M15.5 5.5v13"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',reset:'<path d="M4.5 12a7.5 7.5 0 102.2-5.3"/><path d="M4 4.5V9h4.5"/>',trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7M10 17h4"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',out:'<path d="M14 4h4a1.5 1.5 0 011.5 1.5v13A1.5 1.5 0 0118 20h-4"/><path d="M10 8l-4 4 4 4M6 12h9"/>',gift:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-6-3.5-5 0M12 7c1.5-3.5 6-3.5 5 0"/>'};return'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||'')+'</svg>'}
 function setupFeed(){const sc=document.querySelector('#breedBody .bsc'),tr=document.querySelector('#breedBody .twtray');if(!sc||!tr||!bHunt)return;let gh=null,hov=null,sx=0,sy=0;
 const under=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest('#breedBody .bsc .bgk')};
 tr.onpointerdown=e=>{e.preventDefault();e.stopPropagation();sx=e.clientX;sy=e.clientY;try{tr.setPointerCapture(e.pointerId)}catch(_){}gh=document.createElement('div');gh.className='twghost';gh.innerHTML=tr.querySelector('.twset').innerHTML;document.body.appendChild(gh);mv(e)};
@@ -1394,7 +1396,7 @@ $('pill').textContent=pday()+'일째 · '+(awake()?'밤':'낮')+' '+hm(phaseLeft
 $('story').textContent=pstory();
 $('full').style.width=clamp(100-(gnow()-P.fedAt)/(EVERY[st]*DAYMS)*70,5,100)+'%';$('moodB').style.width=Math.max(4,moodNow())+'%';$('cleanB').style.width=Math.max(4,cleanNow())+'%';
 $('hearts').textContent='♥'.repeat(Math.ceil(P.aff/20))+'♡'.repeat(5-Math.ceil(P.aff/20));
-$('bookBtn').textContent='기록장 · 카드 '+S.cards.length+'/'+CK.length;
+$('bookBtn').innerHTML='기록장<span class="lg"> · 카드</span> '+S.cards.length+'/'+CK.length;
 const req=T.filter(k=>REQ.includes(k)),opt=T.filter(k=>!REQ.includes(k)),stamped=P.stamps.includes(d);
 const nx=feedDue()?'오늘은 밥 먹는 날':'다음 밥: '+(EVERY[st]-(d-dIdx(P.fedAt))===1?'내일':(EVERY[st]-(d-dIdx(P.fedAt)))+'일 뒤');
 $('panel').innerHTML=friends()+'<div class="ph"><h2>'+nm()+'의 하루</h2><span>'+(stamped?'오늘의 도장 ✓':'할 일을 다 하면 도장!')+'</span></div><div class="pstat"><span>'+SGN[st]+'</span><span>'+P.w.toFixed(1)+'g</span><span>'+nx+'</span></div>'+
@@ -1494,7 +1496,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.13 11:17';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.13 11:33';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
@@ -1603,7 +1605,7 @@ function hookVis(){if(visHooked)return;visHooked=1;document.addEventListener('vi
 setInterval(()=>{if(curL&&Date.now()-lastAct>IDLE)autoOut()},30e3);
 async function startCloud(L){curL=L;CL.ref=fsRef(L.id);CL.who=L.name;outBtn();try{view()}catch(e){}myBid=await sha(L.id+'|board');await cloudCheck(1);hookVis();boardPush(L.id,1).catch(()=>{});setTimeout(giftPoll,800);if(inBook)cloudSt()}
 async function cloudInit(){const L=lsg(LK,null);if(!L||!L.id){loginShow();return}if(Date.now()-(lsg(LACT,0)||0)>IDLE){await leave(L,1);return}lastAct=Date.now();lss(LACT,lastAct);try{await startCloud(L)}catch(e){CL.status='err'}}
-function outBtn(){const b=$('outBtn');if(!b)return;b.classList.toggle('hide',!curL);$('rankBtn').classList.toggle('hide',!curL);b.textContent=curL?'나가기 · '+curL.name+(isAdm()?' (관리자)':''):'나가기';$('admBtn').classList.toggle('hide',!isAdm());const g2=$('gsBtn2');if(g2){g2.classList.toggle('hide',!curL);g2.innerHTML=(typeof ic==='function'?ic('gift')+' ':'')+'선물 현황'}const m=$('meBtn');if(m){m.classList.toggle('hide',!curL);m.innerHTML=(typeof ic==='function'?ic('pen')+' ':'')+(isAdm()?'비밀번호 바꾸기':'이름·비밀번호 바꾸기')}}
+function outBtn(){const b=$('outBtn');if(!b)return;b.classList.toggle('hide',!curL);$('rankBtn').classList.toggle('hide',!curL);const I=n=>typeof ic==='function'?ic(n)+' ':'';b.innerHTML=I('out')+(curL?'나가기 · '+esc(curL.name):'나가기');$('rankBtn').innerHTML=I('trophy')+'랭킹';$('admBtn').innerHTML=I('eye')+'관리자';$('admBtn').classList.toggle('hide',!isAdm());const g2=$('gsBtn2');if(g2){g2.classList.toggle('hide',!curL);g2.innerHTML=(typeof ic==='function'?ic('gift')+' ':'')+'선물<span class="lg"> 현황</span>'}const m=$('meBtn');if(m){m.classList.toggle('hide',!curL);m.innerHTML=(typeof ic==='function'?ic('pen')+' ':'')+(isAdm()?'비밀번호<span class="lg"> 바꾸기</span>':'<span class="lg">이름·비밀번호 바꾸기</span><span class="sm">내 이름·비번</span>')}}
 function loginShow(){const o=$('loginOv');o.classList.remove('hide');$('lgMsg').textContent='';$('lgNew').classList.add('hide');$('lgGo').classList.remove('hide');$('lgPin').value='';
 const ids=lsg(IDS,[]);$('lgIds').innerHTML=ids.length?'<p>이 기기에서 들어왔던 사람</p><div class="row">'+ids.map(n=>'<span class="lgidw"><button class="lgid" data-n="'+esc(n)+'">'+esc(n)+'</button><button class="lgx" data-n="'+esc(n)+'" aria-label="'+esc(n)+' 이 기기 목록에서 빼기">✕</button></span>').join('')+'</div>':'';
 $('lgIds').querySelectorAll('.lgid').forEach(x=>x.onclick=()=>{$('lgName').value=x.dataset.n;$('lgPin').focus()});$('lgIds').querySelectorAll('.lgx').forEach(x=>x.onclick=()=>{lss(IDS,lsg(IDS,[]).filter(n=>n!==x.dataset.n));loginShow()});setTimeout(()=>$(ids.length?'lgPin':'lgName').focus(),100)}
