@@ -4,7 +4,7 @@
 import subprocess, sys, re, time, os, socket
 HERE = '/home/claude'
 DEV = ['t53', 't55', 't56', 't57', 't58', 't59b', 't59i', 't60', 't61', 't62', 't64', 't66', 't67', 't68', 't70', 't71', 't73', 't75', 't76', 't78', 't79']
-WEB = ['t72']
+WEB = ['t72', 't80']
 def up(port, d):
     s = socket.socket()
     try: s.connect(('127.0.0.1', port)); s.close(); return
