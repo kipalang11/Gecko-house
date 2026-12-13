@@ -1,0 +1,13 @@
+/* 관람 모드 */
+function vCtl(){let c=document.getElementById('vctl');const TN=Math.max(1,S.B.tankN||1),T=TS(bTk);if(!c){c=document.createElement('div');c.id='vctl';document.body.appendChild(c);
+c.addEventListener('click',e=>{const b=e.target.closest('[data-vv]');vShow();if(!b)return;const a=b.dataset.vv;if(a==='x')viewOff();else if(a==='n'||a==='p'){BA.tk(a==='n'?1:-1);renderBreed()}else if(a==='a'){vAuto=!vAuto;vTick();vCtl()}else if(a==='f'){vFill=!vFill;renderBreed()}});
+let x0=null;c.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-vv]'))x0=e.clientX});c.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50&&(S.B.tankN||1)>1){BA.tk(dx<0?1:-1);renderBreed()}})}
+c.innerHTML='<div class="vtop"><b>'+(T.name?esc(T.name):'')+'</b><span>'+(TN>1?(bTk+1)+' / '+TN:'')+'</span><button data-vv="x" aria-label="관람 모드 끝내기">'+ic('x')+' 나가기</button></div>'+(TN>1?'<button class="vnav vp" data-vv="p" aria-label="이전 사육장">'+ic('l')+'</button><button class="vnav vn" data-vv="n" aria-label="다음 사육장">'+ic('r')+'</button>':'')+'<div class="vbot"><button data-vv="f">'+(vFill?ic('fit')+' 사육장 전체 보기':ic('full')+' 화면 꽉 채우기')+'</button>'+(TN>1?'<button data-vv="a" aria-pressed="'+vAuto+'">'+(vAuto?ic('play')+' 자동 넘기기 켜짐':ic('pause')+' 자동 넘기기 꺼짐')+'</button>':'')+'</div>'}
+function vFit(){const sc=document.querySelector('.vwrap .bsc');if(!sc)return;const w=innerWidth,h=innerHeight;if(!vFill){sc.style.cssText='';return}const W=Math.max(w,h*.75),H=W*4/3,top=Math.min(0,Math.max(h-H,h-H*.9));sc.style.cssText='position:absolute;width:'+W+'px!important;height:'+H+'px!important;left:'+((w-W)/2)+'px;top:'+top+'px'}
+addEventListener('resize',()=>{if(bView)vFit()});
+function vShow(){const c=document.getElementById('vctl');if(!c)return;c.classList.add('show');clearTimeout(vHide);vHide=setTimeout(()=>c.classList.remove('show'),3500)}
+function vTick(){clearInterval(vTimer);vTimer=setInterval(()=>{if(!bView)return;try{window.__touch&&window.__touch()}catch(e){}if(vAuto&&(S.B.tankN||1)>1&&!document.querySelector('.hatchov')){BA.tk(1);renderBreed()}},20000)}
+function viewOn(){bView=1;openId=0;bHunt=null;document.body.classList.add('viewm');const d=document.documentElement;try{(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)}catch(e){}renderBreed();vShow();vTick()}
+function viewOff(){bView=0;clearInterval(vTimer);const c=document.getElementById('vctl');if(c)c.remove();document.body.classList.remove('viewm');try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}renderBreed()}
+document.addEventListener('keydown',e=>{if(bView&&e.key==='Escape')viewOff()});
+

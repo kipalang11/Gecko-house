@@ -60,3 +60,9 @@
 - 예전 saves/board/gifts는 읽기 전용, 첫 입장 때 자동 이전(옛 저장은 {"moved":1})
 - 관리자 = u_names의 "아빠" 이름표 주인. 규칙: tools/firestore.rules
 - 테스트: tests/t72.py (fbmock.py로 Auth·규칙 흉내). t54/t63/t65/t69는 예전 방식이라 더 이상 안 맞음
+
+## 구조 (2026-12-13)
+- 원본은 src/parts/ 조각들이에요 (00_page.html, 10_core.js … 99_tail.html). 이름 순서대로 이어 붙이면 게임 파일 하나가 돼요.
+- 고친 뒤: `python3 tools/build.py` → src/index.html(웹용 재료)과 작업용 파일을 만들어요. `--check`는 같은지만 확인.
+- 웹 빌드: `python3 tools/mkweb.py` (src/index.html → index.html, version.json)
+- 테스트: `python3 tests/run_all.py` (전부) 또는 `python3 tests/run_all.py t68 t72`. 예전 테스트는 tests/old/.
