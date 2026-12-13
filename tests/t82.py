@@ -19,7 +19,7 @@ async def main():
       await pg.set_viewport_size({'width':W,'height':int(H*.52)});await pg.wait_for_timeout(600)
       vis=await pg.evaluate("""()=>{const vh=innerHeight,r=e=>document.getElementById(e).getBoundingClientRect();const a=r('lgName'),g=r('lgGo');return [a.top>=0&&a.bottom<=vh, g.top>=0&&g.bottom<=vh, Math.round(g.bottom), vh]}""")
       print(' ',W,H,ids,kb,vis)
-      check(f'{W}x{H}: 키보드 모드 작게',kb)
+      check(f'{W}x{H}: 그림 크기 그대로',await pg.evaluate("getComputedStyle(document.querySelector('.lgbox img')).width")!='96px')
       check(f'{W}x{H}: 아이디 칸·입장 버튼 보임',vis[0] and vis[1])
       await pg.screenshot(path=f'/home/claude/quiz/lg_{H}.png')
       await pg.tap('#lgPin');await pg.wait_for_timeout(400)
