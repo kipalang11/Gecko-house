@@ -1,0 +1,50 @@
+import asyncio
+from playwright.async_api import async_playwright
+MOCK=open('/home/claude/t29.py').read().split('MOCK="""')[1].split('"""')[0]
+ok=[]
+def check(n,c): ok.append(bool(c)); print(('PASS ' if c else 'FAIL ')+n)
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch();errs=[]
+    for W,H,tag in [(1194,834,'ipad'),(390,844,'phone')]:
+      pg=await b.new_page(viewport={'width':W,'height':H});pg.on('pageerror',lambda e:errs.append(str(e)));await pg.add_init_script(MOCK);await pg.goto('http://localhost:8765/index.html')
+      await pg.evaluate("localStorage.setItem('geckohouse.v2',JSON.stringify({at:'breed',step:'done',cards:[],album:[],journal:[]}))");await pg.reload();await pg.wait_for_timeout(300)
+      await pg.click('[data-b=pickM][data-v="0"]');await pg.wait_for_timeout(200)
+      await pg.evaluate("()=>{const B=__gh.S().B;B.coins=5000;const f=B.geckos[1];B.geckos.push(Object.assign({},f,{id:990,name:'검사군',tank:0,g:Object.assign({},f.g,{a:1,e:1,b:0,p:0}),kn:[],dna:0}));B.dex.push('albino','raptor');__gh.save()}");await pg.reload();await pg.wait_for_timeout(300)
+      h=await pg.evaluate("[...document.querySelectorAll('.btabs button')].map(b=>Math.round(b.getBoundingClientRect().height))");check(f'{tag}: 탭 8개 한 줄 {h}',len(h)==8 and max(h)<=48)
+      print('-- 유전자 검사')
+      await pg.evaluate("document.querySelector('[data-b=open][data-v=\"990\"]').click()");await pg.wait_for_timeout(300)
+      await pg.click('[data-b=dna][data-v="990"]');await pg.wait_for_timeout(300);t=await pg.inner_text('#mgov')
+      check(f'{tag}: 헷 찾음',('알비노 헷' in t) and ('이클립스 헷' in t))
+      r=await pg.evaluate("(()=>{const g=__gh.S().B.geckos.find(g=>g.id===990);return[g.dna,g.kn.sort().join(),__gh.S().B.coins]})()");check(f'{tag}: 저장 {r}',r==[1,'a,e',4970])
+      if tag=='ipad': await pg.locator('#mgov .mgbox').screenshot(path='/home/claude/quiz/dna.png')
+      await pg.click('#mgov [data-m=close]');await pg.wait_for_timeout(200)
+      check(f'{tag}: 검사 완료 표시',await pg.locator('.dnab.done').count()==1)
+      print('-- 대회')
+      await pg.evaluate("[...document.querySelectorAll('[data-b=tab]')].find(b=>b.textContent.includes('대회')).click()");await pg.wait_for_timeout(300)
+      check(f'{tag}: 리그 3개',await pg.locator('.conc').count()==3)
+      c0=await pg.evaluate("__gh.S().B.coins");await pg.click('[data-b=conGo][data-v=town]');await pg.wait_for_timeout(400);t=await pg.inner_text('#mgov')
+      r=await pg.evaluate("JSON.stringify(__gh.S().B.con.done.town&&[__gh.S().B.con.done.town.rank,__gh.S().B.con.done.town.prize,__gh.S().B.coins])");print('  town',r)
+      rk,pz,c1=eval(r);check(f'{tag}: 참가비·상금 계산',c1==c0-20+pz and len(await pg.locator('#mgov .conl li').all())==8)
+      if tag=='ipad': await pg.locator('#mgov .mgbox').screenshot(path='/home/claude/quiz/contest.png')
+      await pg.click('#mgov [data-m=close]');await pg.wait_for_timeout(200)
+      check(f'{tag}: 오늘 다시 못 나감',await pg.locator('[data-b=conGo][data-v=town]').count()==0 and await pg.locator('[data-b=conSee][data-v=town]').count()==1)
+      # many runs for trophies stats: simulate
+      st=await pg.evaluate("""(()=>{const B=__gh.S().B,res={},c00=B.coins;B.coins=1e7;const f=B.geckos[1];B.geckos.push(Object.assign({},f,{id:991,name:'챔피언',tank:0,g:Object.assign({},f.g,{a:2,hc:92,oc:60,b:0,e:0,p:0,s:0}),care:100,tame:100,w:72}));const out={};for(const gid of [B.geckos[0].id,991]){const res={};for(const lg of ['town','city','nation']){let net=0,wins=0;for(let i=0;i<300;i++){B.con={day:'x',done:{}};const c=B.coins;const sel=document.createElement('select');sel.id='cSel_'+lg;const o=document.createElement('option');o.value=String(gid);sel.appendChild(o);document.body.appendChild(sel);B.con.day=dayKey();conEnter(lg);sel.remove();net+=B.coins-c;if(B.con.done[lg]&&B.con.done[lg].rank<=3)wins++}res[lg]=[Math.round(net/300),wins]}out[gid]=res}B.coins=c00;B.geckos=B.geckos.filter(g=>g.id!==991);document.getElementById('mgov')&&document.getElementById('mgov').remove();return out})()""")
+      print('  avg net per entry, top3 of 300:',st)
+      await pg.evaluate("__gh.save();renderBreed()");await pg.wait_for_timeout(300)
+      print('-- 기념관')
+      tr=await pg.locator('.trs .tph').count();check(f'{tag}: 트로피 진열 {tr}',tr>=1)
+      await pg.evaluate("document.querySelector('.stshop').open=true");c0=await pg.evaluate("__gh.S().B.coins")
+      await pg.click('[data-b=stBuy][data-v="albino|g"]');await pg.wait_for_timeout(300)
+      check(f'{tag}: 금상 −1500',await pg.evaluate("__gh.S().B.coins")==c0-1500 and await pg.locator('.sts .st.gold').count()==1)
+      await pg.evaluate("document.querySelector('.stshop').open=true")
+      check(f'{tag}: 다시 못 삼',await pg.locator('[data-b=stBuy][data-v="albino|g"]').is_disabled())
+      for m in ['b','s']: await pg.click(f'[data-b=stBuy][data-v="raptor|{m}"]');await pg.wait_for_timeout(200);await pg.evaluate("document.querySelector('.stshop')&&(document.querySelector('.stshop').open=true)")
+      await pg.evaluate("document.querySelector('.stshop').open=false")
+      boxes=pg.locator('#breedBody .bc .box');n=await boxes.count()
+      await boxes.nth(n-1).screenshot(path=f'/home/claude/quiz/fame_{tag}.png')
+      if tag=='ipad': await boxes.nth(0).screenshot(path='/home/claude/quiz/contest_tab.png')
+      await pg.close()
+    print('errs',errs);check('에러 없음',not errs);print('RESULT',sum(ok),'/',len(ok));await b.close()
+asyncio.run(main())
