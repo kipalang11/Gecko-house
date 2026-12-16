@@ -67,6 +67,12 @@
 - 웹 빌드: `python3 tools/mkweb.py` (src/index.html → index.html, version.json)
 - 테스트: `python3 tests/run_all.py` (전부) 또는 `python3 tests/run_all.py t68 t72`. 예전 테스트는 tests/old/.
 
+## 12.17 수정
+- 품평회: 1초마다 다시 그려져도 고른 게코가 그대로 남음(CSEL, 선택 중엔 다시 그리지 않음).
+- 동네 대회: 상대 점수 M:50, sg:.7로 낮춤. 레어 게코도 가끔, 에픽은 자주 입상.
+- 도감: 헷 안내 문구에 유전자 검사 추가.
+- 작업용 = src + 작업용 표시(밤 잠금 해제·제목·배지), 웹판 = tools/mkweb.py(src). 원본은 src/parts 하나.
+
 ## 12.16 추가
 - 먹이 시간 줄서기: 핀셋을 들면 게코들이 간격을 두고 바닥에 줄을 서요(3마리 이상은 앞뒤 줄 번갈아). 배부른 게코는 흐리게 보이고 핀셋에 안 잡혀요. 핀셋은 가장 가까운 배고픈 게코에게 가요 (37_roam.js feedLine, 30_breeder.js setupFeed).
 - 사육장별 가치: 사육장 목록 줄마다 게코 가치(코인), 사육장 제목에 가치 합계.

@@ -97,4 +97,4 @@ bmsg='<b>'+n+'</b> 탄생! '+MO[k].n+' '+GR[r][0]+' '+(e.sex==='f'?'암컷':'수
 hatchShow={id,rwd,kn:(e.kn||[]).slice(),rv};sfx('hatch');if(rwd)setTimeout(()=>sfx('dex'),1300);sfx('pop');if(rv.length||(e.kn||[]).length)give('het');if(g.s>=1)give('codom');if(g.oc>=45||g.hc>=50)give('line');if(r>=4)give('combo')}};
 $('breedBody').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;if(b.dataset.b!=='sell')sellSure=0;BA[b.dataset.b](b.dataset.v);save();renderBreed()});
 $('breedBody').addEventListener('change',e=>{const s=e.target.closest('[data-bs]');if(!s)return;S.B[s.dataset.bs==='F'?'selF':'selM']=+s.value;save();renderBreed()});
-setInterval(()=>{if(S.at!=='breed'||inBook||!S.B||bHunt||hatchShow||bSeek||bMG||lockNow())return;if(document.activeElement&&document.activeElement.id==='rnm')return;if(sig()!==lastSig)renderBreed();else cdFill()},1000);
+setInterval(()=>{if(S.at!=='breed'||inBook||!S.B||bHunt||hatchShow||bSeek||bMG||lockNow())return;if(document.activeElement&&(document.activeElement.id==='rnm'||String(document.activeElement.id).indexOf('cSel_')===0))return;if(sig()!==lastSig)renderBreed();else cdFill()},1000);
