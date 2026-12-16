@@ -66,3 +66,9 @@
 - 고친 뒤: `python3 tools/build.py` → src/index.html(웹용 재료)과 작업용 파일을 만들어요. `--check`는 같은지만 확인.
 - 웹 빌드: `python3 tools/mkweb.py` (src/index.html → index.html, version.json)
 - 테스트: `python3 tests/run_all.py` (전부) 또는 `python3 tests/run_all.py t68 t72`. 예전 테스트는 tests/old/.
+
+## 12.16 추가
+- 먹이 시간 줄서기: 핀셋을 들면 게코들이 간격을 두고 바닥에 줄을 서요(3마리 이상은 앞뒤 줄 번갈아). 배부른 게코는 흐리게 보이고 핀셋에 안 잡혀요. 핀셋은 가장 가까운 배고픈 게코에게 가요 (37_roam.js feedLine, 30_breeder.js setupFeed).
+- 사육장별 가치: 사육장 목록 줄마다 게코 가치(코인), 사육장 제목에 가치 합계.
+- 유전자 검사·품평회·기념관을 웹판 루트에도 반영.
+- 주의: tools/build.py는 /home/claude/gecko-house/index.html에도 쓰므로, 저장소를 그 경로에 클론했으면 build.py 대신 parts를 이어 붙여 src/index.html만 만들고 mkweb.py를 돌린다.

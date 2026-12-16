@@ -38,10 +38,12 @@ function rmTick(){if(S.at!=='breed'||!S.B||inBook||rmRed())return;const t=rmNow(
 const night=els.some(e=>e.classList.contains('rm'));
 if(!night){/* 낮: 가끔 뒤척이기·꼬리 움찔 */if(Math.random()<.025){const el=rmPick(els),k='d'+rmKey(el.dataset.v),st=RM[k]||(RM[k]={f:1});if(Math.random()<.45){st.f=-st.f;el.classList.toggle('fl',st.f<0);rmCls(el,'toss',900)}else rmCls(el,'twitch',1200)}return}
 const all=els.filter(e=>e.classList.contains('rm')).map(el=>({el,st:RM[rmKey(el.dataset.v)]})).filter(o=>o.st);
-if(bHunt||bEdit){all.forEach(o=>{if(o.st.t1>t||o.st.act==='hid'){rmFreeze(o.st,t);o.st.act='idle';o.el.classList.remove('hid');rmApply(o.el,o.st)}o.st.until=t+800});return}
+if(bHunt&&!bEdit&&bHunt.tank===bTk){const lk=bTk+':'+all.length;if(bHunt.ln!==lk){bHunt.ln=lk;feedLine(all,t)}all.forEach(o=>{if(o.el._rm!==o.st.seq)rmApply(o.el,o.st);o.st.until=t+800});return}if(bHunt||bEdit){all.forEach(o=>{if(o.st.t1>t||o.st.act==='hid'){rmFreeze(o.st,t);o.st.act='idle';o.el.classList.remove('hid');rmApply(o.el,o.st)}o.st.until=t+800});return}
 all.forEach(({el,st})=>{if(el._rm!==st.seq)rmApply(el,st);
 if(st.act==='use'&&st.use&&t>=st.use.at&&!st.use.done){st.use.done=1;const u=st.use;if(u.f)st.f=u.f,st.seq=++rmSeq;if(u.kind==='hide'){st.act='hid';el.classList.add('hid');rmFx(el,'쏙!')}else if(u.kind==='drink'){rmCls(el,'drink',2400);rmFx(el,'할짝할짝','w')}else{rmCls(el,'bask',4000);rmFx(el,'따뜻해~','h')}}
 if(st.act==='meet'&&st.meet&&t>=st.meet.at&&!st.meet.done){st.meet.done=1;rmCls(el,'meet',2400);rmFx(el,'♥','pk')}
 if(t>=st.until&&!st.lock){if(st.act==='hid'){el.classList.remove('hid');rmFx(el,'짠!');st.act='idle';st.until=t+1400;return}rmNext(el,st,t,all)}});
 all.forEach(({el,st})=>{if(el._rm!==st.seq)rmApply(el,st);if(st.lock&&t>=st.until)st.lock=0})}
 setInterval(rmTick,220);
+/* 먹이 시간: 게코들이 간격을 두고 바닥에 줄 서기 */
+function feedLine(all,t){const G=GEOS[GTAG],sm=GTAG==='s',L=sm?11.5:4.5,R=sm?89:96,n=all.length;if(!n)return;const cur=all.map(o=>({o,x:rmCur(o.st,t)[0]})).sort((a,b)=>a.x-b.x);const aw=all.reduce((m,o)=>m+(o.st.w||25),0)/n,c0=L+aw/2,c1=R-aw/2;cur.forEach(({o},i)=>{const st=o.st,cx=n<2?50:c0+(c1-c0)*i/(n-1),y=n<=2?G.rows[0]:(i%2?G.rows[2]:G.rows[0]);st.act='idle';st.lock=0;st.use=null;st.meet=null;o.el.classList.remove('hid');rmGo(st,cx-st.w/2,y,9,t);st.f=cx<50?1:-1;st.seq=++rmSeq;rmApply(o.el,st)})}
