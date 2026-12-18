@@ -329,7 +329,7 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.18 12:08</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.18 12:44</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -466,6 +466,7 @@ select{font:17px "Gowun Dodum",sans-serif;min-height:44px;border-radius:12px;bor
 .kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:8px 0}
 .kid{display:grid;justify-items:center;gap:2px;text-align:center;font-size:13px}.kid img{width:100%}.kid b{font:16px Jua}
 .odds{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}.odds b{font:16px Jua;text-align:right}
+.rgs{border-top:1px solid var(--line);padding-top:8px;margin-bottom:8px}.rgt{font-size:15px;margin-bottom:4px}.rg{margin-bottom:6px}.rgh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.rgh b{font:18px Jua}.rg>small{display:block;color:var(--soft);font-size:12px}.rg>i{display:block;position:relative;height:14px;border-radius:9px;background:var(--line);margin-top:3px}.rg>i b{position:absolute;top:0;bottom:0;border-radius:9px;opacity:.85}.rg>i em{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}.rg>i u{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--ink);opacity:.45}.rgl{position:relative;height:16px;margin:2px 0 0!important;font-size:11px;color:var(--soft)}.rgl span{position:absolute;transform:translateX(-50%);white-space:nowrap}.rgl span:last-child{transform:translateX(-70%)}
 .more{font-size:13px!important;color:var(--soft);margin:4px 0 0!important}
 
 .gc .pic img.juv{width:80%}
@@ -901,12 +902,13 @@ bar('배부름',fd,'#F28C28')+bar('청결',cl,'#3AA3A3')+bar('기분',(fd+cl)/2,
 (!g.first&&st!=='gravid'&&st!=='lay'?'<button data-b="sell" data-v="'+g.id+'">분양 보내기 +'+value(g)+'</button>':'')+'</div>'};
 const layer=B.geckos.find(g=>gstat(g)==='lay'),gv=B.geckos.find(g=>gstat(g)==='gravid');
 const pred=f&&m?predict(f,m):[];
+const qrng=(l,x,y,c,th)=>{const mu=(x+y)/2,lo=clamp(Math.round(mu-SD),0,100),hi=clamp(Math.round(mu+SD),0,100),z=x+y===0;return '<div class="rg"><div class="rgh"><span>'+l+'</span><b>'+(z?'0점':lo+'~'+hi+'점')+'</b></div><small>'+(z?'엄마 아빠 둘 다 0점이라 아기도 0점이에요':'대개 이 사이예요 · 가운데 '+Math.round(mu)+'점')+'</small><i>'+(z?'':'<b style="left:'+lo+'%;width:'+Math.max(hi-lo,2)+'%;background:'+c+'"></b><em style="left:'+Math.round(mu)+'%"></em>')+th.map(([t])=>'<u style="left:'+t+'%"></u>').join('')+'</i><p class="rgl">'+th.map(([t,n])=>'<span style="left:'+t+'%">'+n+' '+t+'</span>').join('')+'</p></div>'};
 let PRED='';
 if(pred.length){const best=Math.max(rk(vis(f.g,f.kn)),rk(vis(m.g,m.kn))),pb=pred.reduce((s,[k,p])=>s+(MO[k].r>best?p:0),0);
 const mo=Math.max(f.g.oc,m.g.oc),po=above(f.g.oc,m.g.oc,mo+0.5),mh=Math.max(f.g.hc,m.g.hc),ph=above(f.g.hc,m.g.hc,mh+0.5);
 PRED='<div class="pv"><div class="pvh"><span>부모보다 좋은 등급이 나올 확률</span><b>'+Math.round(pb*100)+'%</b></div><div class="kids">'+pred.slice(0,4).map(([k,p])=>'<div class="kid">'+mimg(k)+'<span>'+MO[k].n+'</span>'+badge(MO[k].r)+'<b>'+(p<.01?'<1':Math.round(p*100))+'%</b></div>').join('')+'</div>'+
 (pred.length>4?'<p class="more">그 밖에 '+(pred.length-4)+'가지 모습이 더 나올 수 있어요.</p>':'')+
-fanC(f,m).map(([k,p])=>'<p class="more">✨ 상상 모프 <b>'+MO[k].n+'</b>가 나올지도 몰라요 ('+Math.round(p*100)+'%)</p>').join('')+'<div class="odds"><span>주황 발색이 오를 확률</span><b>'+(mo>0?Math.round(po*100)+'%':'-')+'</b><span>점이 줄어들 확률</span><b>'+(mh>0?Math.round(ph*100)+'%':'-')+'</b><span>한 번에 낳는 알</span><b>2개</b></div><p class="more">확인된 유전자만으로 계산했어요. 숨은 유전자가 있으면 예상과 다른 아기가 나올 수 있어요.</p></div>'}
+fanC(f,m).map(([k,p])=>'<p class="more">✨ 상상 모프 <b>'+MO[k].n+'</b>가 나올지도 몰라요 ('+Math.round(p*100)+'%)</p>').join('')+'<div class="rgs"><div class="rgt">아기 예상 점수</div>'+qrng('주황 발색',f.g.oc,m.g.oc,'#F28C28',[[45,'탠저린'],[80,'슈퍼 탠저린']])+qrng('하이포',f.g.hc,m.g.hc,'#7E9B3A',[[50,'하이포'],[85,'슈퍼 하이포']])+'</div><div class="odds"><span>주황 발색이 오를 확률</span><b>'+(mo>0?Math.round(po*100)+'%':'-')+'</b><span>점이 줄어들 확률</span><b>'+(mh>0?Math.round(ph*100)+'%':'-')+'</b><span>한 번에 낳는 알</span><b>2개</b></div><p class="more">확인된 유전자만으로 계산했어요. 숨은 유전자가 있으면 예상과 다른 아기가 나올 수 있어요.</p></div>'}
 const LAY=layer?'<div class="box lay" id="layBox"><h3>'+esc(layer.name)+'가 알 2개를 낳았어요!</h3><p>인큐베이터 온도를 골라요. 온도에 따라 깨어나는 시간과 암수가 달라져요.</p><div class="temps">'+Object.keys(TEMPS).map(k=>'<button data-b="temp" data-v="'+k+'"><b class="jua">'+k+'℃</b> · '+TEMPS[k].d+'</button>').join('')+'</div></div>':gv?'<div class="box lay"><h3>'+esc(gv.name)+'가 알을 품고 있어요</h3><p>엄마 배 속에서 알이 자라고 있어요. <b class="jua"><span data-cd="'+gv.gravidUntil+'"></span></b> 뒤에 알을 낳아요. 그동안 다른 게코들을 돌봐 주세요.</p></div>':'';
 const og=openId&&GB(openId);if(openId&&!og)openId=0;
 const SL=shop();
@@ -1685,7 +1687,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.18 12:08';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.18 12:44';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
