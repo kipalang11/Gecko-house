@@ -1,9 +1,10 @@
 /* 코인 쓸 곳: 유전자 검사 · 게코 품평회 · 기념관(트로피·동상) */
 const DNA_P=30;
 function dnaTest(id){const B=S.B,g=GB(id);if(!g||g.dna)return;if(B.coins<DNA_P){bmsg='유전자 검사는 '+DNA_P+'코인이 들어요.';return}
-B.coins-=DNA_P;g.dna=1;g.kn=g.kn||[];const found=[];['a','b','p','e'].forEach(l=>{if(g.g[l]===1){if(!g.kn.includes(l))g.kn.push(l);found.push(HETN[l]+' 헷')}});save();
-ovMake();mgBox('<h3>🧬 유전자 검사 결과</h3><div class="dnar">'+mimg(pheno(g.g),'',stage(g)==='baby')+'<p><b>'+esc(g.name)+'</b>'+(found.length?'에게서 숨은 유전자를 찾았어요!<br><b class="dnaok">'+found.join(', ')+'</b>':'에게는 숨은 유전자가 없어요.<br>겉모습 그대로인 게코예요.')+'</p></div><p class="mgnote">이제 짝짓기 예상과 도감 만드는 방법에 이 결과가 쓰여요. 코인 −'+DNA_P+'</p><button class="main" data-m="close">알겠어요</button>');try{sfx('dex')}catch(e){}}
-function dnaBox(g){return g.dna?'<p class="dnab done">🧬 유전자 검사 완료</p>':'<p class="dnab"><button data-b="dna" data-v="'+g.id+'"'+(S.B.coins<DNA_P?' disabled':'')+'>🧬 유전자 검사 · '+DNA_P+'코인</button><small>겉으로 안 보이는 숨은 유전자(헷)를 모두 알려줘요.</small></p>'}
+B.coins-=DNA_P;g.dna=1;g.kn=g.kn||[];const mh=g.mh||{},nw=[],old=[],no=[];['a','b','p','e'].forEach(l=>{if(g.g[l]===1){if(g.kn.includes(l))old.push(HETN[l]+' 헷');else{g.kn.push(l);nw.push(HETN[l]+' 헷')}}else if(mh[l]&&g.g[l]!==2)no.push(HETN[l])});delete g.mh;save();
+const res=!nw.length&&!old.length?'<p><b>'+esc(g.name)+'</b>에게는 숨은 유전자가 없어요.<br>겉모습 그대로인 게코예요.</p>':'<p><b>'+esc(g.name)+'</b>의 검사 결과예요.</p><p class="dnag"><span>🔎 새로 찾았어요</span>'+(nw.length?'<b class="dnaok">'+nw.join(', ')+'</b>':'<b class="dnano">알던 것 말고는 없어요</b>')+'</p>'+(old.length?'<p class="dnag"><span>📒 이미 알던 헷</span><b class="dnaold">'+old.join(', ')+'</b></p>':'');
+ovMake();mgBox('<h3>🧬 유전자 검사 결과</h3><div class="dnar">'+mimg(pheno(g.g),'',stage(g)==='baby')+'<div>'+res+(no.length?'<p class="dnag"><span>🤔 헷일 수도 있었는데</span><b class="dnano">'+no.join(', ')+' 헷은 아니었어요</b></p>':'')+'</div></div><p class="mgnote">이제 짝짓기 예상과 도감 만드는 방법에 이 결과가 쓰여요. 코인 −'+DNA_P+'</p><button class="main" data-m="close">알겠어요</button>');try{sfx('dex')}catch(e){}}
+function dnaBox(g){return g.dna?'<p class="dnab done">🧬 유전자 검사 완료</p>':'<p class="dnab"><button data-b="dna" data-v="'+g.id+'"'+(S.B.coins<DNA_P?' disabled':'')+'>🧬 유전자 검사 · '+DNA_P+'코인</button><small>이미 아는 헷 말고 다른 숨은 유전자를 찾아요.</small></p>'}
 
 const LG={town:{n:'동네 대회',ic:'🎀',fee:20,pz:[80,40,25],M:50,sg:.7,lv:'보통 레어·에픽 게코가 나와요'},city:{n:'도시 대회',ic:'🏅',fee:60,pz:[240,120,70],M:380,lv:'에픽·레전더리 게코가 많아요'},nation:{n:'전국 대회',ic:'🏆',fee:150,pz:[600,300,180],M:950,lv:'레전더리·미틱 게코가 겨뤄요'}};
 const LGK=['town','city','nation'],MED=['🥇','🥈','🥉'];
