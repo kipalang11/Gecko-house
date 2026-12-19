@@ -329,7 +329,7 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.19 05:31</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.19 06:08</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -473,7 +473,7 @@ select{font:17px "Gowun Dodum",sans-serif;min-height:44px;border-radius:12px;bor
 .het{font-size:13px;color:#8A4FB0}
 /* 12.19: 헷일 수도 · 유전자 검사 결과 나누기 */.chip.may{border-style:dashed;background:transparent}.het.may{opacity:.85}.hmay{color:#8A4FB0}.dnar>div{min-width:0}.dnag{margin:6px 0}.dnag span{display:block;font:14px Jua;color:var(--soft)}.dnag b{font-size:16px}.dnano{color:var(--ink);font-weight:400}.dnaold{color:#8A4FB0}.lrow .lhet{display:block;color:light-dark(#8A4FB0,#C9A0E8)}
 .gc small.why{display:block;font-size:12px;color:var(--bad);margin-top:4px;line-height:1.3}
-/* 12.19: 휴대폰에선 사육장 그림을 모든 탭 위쪽에 늘 보이게. 폭은 화면 가득(키가 작은 폰은 높이 58svh까지, dvh는 스크롤 때 크기가 바뀌어 깜박여서 안 씀), 아래 받침대 12%만 잘라 보여요 */@media(max-width:859px){.blay .bl{--sh:min(calc(100vw*4/3),calc(58vh/.88));--sh:min(calc(100vw*4/3),calc(58svh/.88));display:block!important;position:sticky;top:0;z-index:25;background:var(--bg);margin:0 -16px 8px;height:calc(var(--sh)*.88);overflow:hidden;box-shadow:0 6px 8px -6px #0004}.blay .bl .bsc{height:var(--sh)!important;width:calc(var(--sh)*3/4)!important;max-width:100vw;aspect-ratio:auto;margin:0 auto!important}}
+/* 12.19: 휴대폰에선 사육장 탭에서만 사육장 그림을 위쪽에 고정(다른 탭은 예전처럼 안 보임). 폭은 화면 가득(키가 작은 폰은 높이 58svh까지, dvh는 스크롤 때 크기가 바뀌어 깜박여서 안 씀), 아래 받침대 12%만 잘라 보여요 */@media(max-width:859px){.blay.rm .bl{--sh:min(calc(100vw*4/3),calc(58vh/.88));--sh:min(calc(100vw*4/3),calc(58svh/.88));position:sticky;top:0;z-index:25;background:var(--bg);margin:0 -16px 8px;height:calc(var(--sh)*.88);overflow:hidden;box-shadow:0 6px 8px -6px #0004}.blay.rm .bl .bsc{height:var(--sh)!important;width:calc(var(--sh)*3/4)!important;max-width:100vw;aspect-ratio:auto;margin:0 auto!important}}
 .gb{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;font-size:12px;color:var(--soft)}
 .gb i{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.gb i b{display:block;height:100%}
 .dx small{display:block;font-size:12px;color:var(--soft);line-height:1.35;margin-top:2px}
@@ -1697,7 +1697,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.19 05:31';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.19 06:08';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
