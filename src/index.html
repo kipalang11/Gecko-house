@@ -1688,7 +1688,7 @@ S.at=['start','setup','game','cert'].includes(S.step)?'kid':'breed';if(S.at==='b
 /* cloud save + save code */
 var CL={ref:null,ready:0,t:0,busy:0,again:0,status:'local'};
 function cloudPush(){if(!CL||!CL.ready)return;clearTimeout(CL.t);CL.t=setTimeout(cloudWrite,2500)}
-async function cloudWrite(){if(!CL.ready||!CL.ref)return;if(CL.busy){CL.again=1;return}CL.busy=1;try{await CL.ref.set({s:JSON.stringify(S),t:S.savedAt||Date.now()});CL.status='cloud'}catch(e){CL.status='err'}CL.busy=0;if(inBook)cloudSt();if(CL.again){CL.again=0;cloudWrite()}}
+async function cloudWrite(){if(!CL.ready||!CL.ref)return;if(CL.busy){CL.again=1;return}CL.busy=1;/* 서버 기록이 이 기기 기록보다 새것이면 덮어쓰지 않고 그걸 불러와요 (다른 기기에서 한 입양 등이 사라지지 않게) */try{const sn=await CL.ref.get();if(sn&&sn.exists&&!(sn.metadata&&sn.metadata.fromCache)){const r=sn.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)){CL.busy=0;CL.again=0;cloudCheck(0);return}}}catch(e){}try{await CL.ref.set({s:JSON.stringify(S),t:S.savedAt||Date.now()});CL.status='cloud'}catch(e){CL.status='err'}CL.busy=0;if(inBook)cloudSt();if(CL.again){CL.again=0;cloudWrite()}}
 function adopt(o){S=Object.assign(fresh(),o);S.at='home';inBook=0;feedStep=0;H={w1:0,hold:0};pickK=S.morph||'normal';$('inPlayer').value=S.player||'';$('inName').value=S.name||'';try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}view()}
 async function cloudCheck(first){if(!CL.ref)return;let snap;try{snap=await CL.ref.get()}catch(e){CL.status='err';return}
 if(snap.metadata&&snap.metadata.fromCache)return 'cache';
