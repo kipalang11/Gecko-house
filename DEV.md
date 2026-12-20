@@ -97,3 +97,11 @@
 ## 12.19 넓은 사육장 수컷 2마리
 - 칸막이(divider-1219 브랜치)는 디자인이 별로라 안 넣음(진국님). 대신 넓은 사육장은 어른 수컷 2마리(mcap). 옛 저장의 eq.div는 아무도 안 읽어서 그냥 무시됨.
 - 데려오기 안 될 때 maleWhy(): 넓지 않은 사육장에 수컷 1마리면 "넓은 사육장으로 바꾸면 2마리" 안내.
+
+## 12.20 상식 퀴즈 문제 은행 (나이별 200문제, 매주 100문제 교체)
+- 문제는 `src/parts/51_gk_bank.js`의 `GKB["7"|"1"|"2"|"3"]` (S.lv와 같은 키). 항목 `[id, 들어온 주, 그림, 문제, 정답, [오답 3], 풀이]`. 직접 고치지 말고 `tools/gk_week.py`로.
+- 게임(50_study.js gkGen): 판마다 새 문제·복습이 번갈아(두 판에 5:5). 복습은 지난번에 틀린 문제 먼저, 없으면 오래전에 푼 문제. 기록 `S.gq.h[id]=[틀렸으면 1, 푼 순서]`, `S.gq.v=2`(12.20 01:40 웹판의 해시 키 기록은 처음 열 때 id로 바꿈).
+- 은행에서 빠진 문제 기록은 지워져요 → 틀렸던 문제라도 빠지면 복습에서도 빠짐.
+- 매주: 새 문제 파일(나이별 100문제) 만들기 → `python3 tools/gk_week.py add 파일` (가장 오래된 주부터 100개 빼고, 같은 주 안에서는 id 작은 것부터) → `python3 tools/mkwork.py 출력.html`로 작업용 → 확인받으면 `python3 tools/mkweb.py`(version.json 새로) → 커밋·푸시.
+- 빠진 문제는 `tools/gk/retired.json`에 모아 다시 안 씀. `python3 tools/gk_week.py taken`으로 지금+빠진 문제 목록.
+- 작업용 = `tools/mkwork.py` (src + 밤 잠금 해제·제목·배지). 클론이 /home/claude/gecko-house면 build.py 대신 `gk_week.py`의 build(parts 이어붙이기)나 직접 이어붙이기.
