@@ -47,7 +47,7 @@ useVit:v=>{const B=S.B,it=B.items||{},g=GB(+v);if(!g||!(it.vit>0)||stage(g)==='a
 mgo:v=>mgOpen(v),
 bfeedG:v=>{const r=feedG(v);if(r==='no')setTimeout(()=>{const nb=document.querySelector('#breedBody .bgk[data-v="'+v+'"]');if(nb)nb.classList.add('nope')},0)},
 bhstop:()=>{bHunt=null;bmsg='먹이 주기를 멈췄어요.'},
-buyT:()=>{const B=S.B,p=TPRICE[B.tankN-1];if(B.tankN>=TMAX||B.coins<p)return;B.coins-=p;B.tankN++;B.cap=B.tankN*TCAP;bTk=B.tankN-1;bTab='room';openId=0;bmsg='새 사육장이 생겼어요! '+B.tankN+'번 사육장이에요. 게코를 옮기거나 새 수컷을 데려올 수 있어요.';toast('새 사육장을 샀어요!')},
+buyT:()=>{const B=S.B,p=tprice();if(B.coins<p)return;B.coins-=p;B.tankN++;B.cap=capAll();bTk=B.tankN-1;bTab='room';openId=0;bmsg='새 사육장이 생겼어요! '+B.tankN+'번 사육장이에요. 게코를 옮기거나 새 수컷을 데려올 수 있어요.';toast('새 사육장을 샀어요!')},
 pickM:v=>{const B=S.B,mm=MALES[+v];B.geckos.push(newG({id:B.seq++,name:mm.n,g:mm.g,sex:'m'}));addDex(pheno(fix(mm.g)));B.intro=0;bmsg=mm.n+'가 왔어요! 둘 다 어른이니 짝을 지어 볼까요?'},
 care:v=>{const g=GB(+v);g.fedAt=now();bmsg=esc(g.name)+'에게 깨끗한 물과 칼슘 묻힌 귀뚜라미를 줬어요.'},
 clean:v=>{const g=GB(+v);g.cleanAt=now();bmsg=esc(g.name)+'의 사육장을 깨끗이 청소했어요. 기분이 좋아졌어요!'},
@@ -96,5 +96,5 @@ bmsg='<b>'+n+'</b> 탄생! '+MO[k].n+' '+GR[r][0]+' '+(e.sex==='f'?'암컷':'수
 (mayh({g,kn:e.kn||[],mh:e.mh}).length?'<br>'+mayh({g,kn:e.kn||[],mh:e.mh}).join(', ')+'. 유전자 검사를 하면 확실히 알 수 있어요.':'')+(rv.length?'<br>깜짝! 알고 보니 '+rv.join(', ')+'이었어요. 겉으로는 안 보이는 유전자를 몰래 갖고 있는 걸 "헷(het)"이라고 해요.':'');
 hatchShow={id,rwd,kn:(e.kn||[]).slice(),rv,may:mayh({g,kn:e.kn||[],mh:e.mh})};sfx('hatch');if(rwd)setTimeout(()=>sfx('dex'),1300);sfx('pop');if(rv.length||(e.kn||[]).length)give('het');if(g.s>=1)give('codom');if(g.oc>=45||g.hc>=50)give('line');if(r>=4)give('combo')}};
 $('breedBody').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;if(b.dataset.b!=='sell')sellSure=0;BA[b.dataset.b](b.dataset.v);save();renderBreed()});
-$('breedBody').addEventListener('change',e=>{if(e.target.id==='lMoSel'){lMo=e.target.value;renderBreed();return}const s=e.target.closest('[data-bs]');if(!s)return;S.B[s.dataset.bs==='F'?'selF':'selM']=+s.value;save();renderBreed()});
-setInterval(()=>{if(S.at!=='breed'||inBook||!S.B||bHunt||hatchShow||bSeek||bMG||lockNow())return;if(document.activeElement&&(document.activeElement.id==='rnm'||document.activeElement.id==='lMoSel'||String(document.activeElement.id).indexOf('cSel_')===0))return;if(sig()!==lastSig)renderBreed();else cdFill()},1000);
+$('breedBody').addEventListener('change',e=>{if(e.target.id==='lMoSel'){lMo=e.target.value;renderBreed();return}if(e.target.dataset&&e.target.dataset.mvs){if(e.target.value!==''){BA.mv(e.target.dataset.mvs+':'+e.target.value);save()}renderBreed();return}const s=e.target.closest('[data-bs]');if(!s)return;S.B[s.dataset.bs==='F'?'selF':'selM']=+s.value;save();renderBreed()});
+setInterval(()=>{if(S.at!=='breed'||inBook||!S.B||bHunt||hatchShow||bSeek||bMG||lockNow())return;if(document.activeElement&&(document.activeElement.id==='rnm'||document.activeElement.id==='lMoSel'||document.activeElement.classList.contains('mvsel')||String(document.activeElement.id).indexOf('cSel_')===0))return;if(sig()!==lastSig)renderBreed();else cdFill()},1000);
