@@ -105,3 +105,8 @@
 - 매주: 새 문제 파일(나이별 100문제) 만들기 → `python3 tools/gk_week.py add 파일` (가장 오래된 주부터 100개 빼고, 같은 주 안에서는 id 작은 것부터) → `python3 tools/mkwork.py 출력.html`로 작업용 → 확인받으면 `python3 tools/mkweb.py`(version.json 새로) → 커밋·푸시.
 - 빠진 문제는 `tools/gk/retired.json`에 모아 다시 안 씀. `python3 tools/gk_week.py taken`으로 지금+빠진 문제 목록.
 - 작업용 = `tools/mkwork.py` (src + 밤 잠금 해제·제목·배지). 클론이 /home/claude/gecko-house면 build.py 대신 `gk_week.py`의 build(parts 이어붙이기)나 직접 이어붙이기.
+
+## 12.20 현황 품종 필터
+- 현황 탭, 줄 세우기 버튼 아래에 '품종' 칩 줄: 전체(기본) + 가진 품종만(마리 수 표시, 많은 순). 품종이 1가지면 줄 자체를 안 보임.
+- 고른 품종 게코만 목록에 나옴. '모두 N마리'·총 가치·가장 비싼 게코는 전체 기준 그대로. 고른 품종이 없어지면(분양 등) 전체로 돌아감.
+- 저장 안 함(lSort처럼 화면 상태 lMo). 30_breeder.js LISTB, 60_boosters.js BA.lmo, 00_page.html .lmo CSS.
