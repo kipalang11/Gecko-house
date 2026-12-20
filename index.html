@@ -330,7 +330,7 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.20 03:37</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.20 04:39</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -478,6 +478,7 @@ select{font:17px "Gowun Dodum",sans-serif;min-height:44px;border-radius:12px;bor
 .gb{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;font-size:12px;color:var(--soft)}
 .gb i{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.gb i b{display:block;height:100%}
 .dx small{display:block;font-size:12px;color:var(--soft);line-height:1.35;margin-top:2px}
+.dx{position:relative}.dx.go{border-color:#F28C28;background:#FFF4E6;box-shadow:0 0 0 2px #FBD3A6}.dgb{display:block;margin:-2px -2px 4px;font:13px Jua;background:#F28C28;color:#fff;border-radius:10px;padding:3px 4px;line-height:1.2}.dgtop{background:#FFF4E6;border:2px solid #FBD3A6;border-radius:12px;padding:8px 10px;color:#8A4612}.dgtop+.dgcs{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 12px}.dgc{width:64px;padding:4px;border:2px solid #F28C28;border-radius:12px;background:#FFF4E6;display:flex;flex-direction:column;align-items:center;gap:2px}.dgc .grade{font-size:11px;padding:1px 5px;white-space:nowrap}.dgc img{width:100%;height:auto;filter:brightness(0) opacity(.22)!important}.nw{white-space:nowrap}.dgmore{flex-basis:100%;color:var(--soft);font-size:13px}.dgd{background:#FFF4E6;border:2px solid #F2C48A;border-radius:14px;padding:10px 12px;margin:10px 0;text-align:left;line-height:1.5}.dgd.soon{background:#EEF6E6;border-color:#B5D29A}.dgd h4{margin:0 0 4px;font:18px Jua;color:#B4531A}.dgd.soon h4{color:#4E7A2A}.dgd p{margin:4px 0}.dgd small{display:block;color:var(--soft);font-size:13px;margin-top:4px}.dgd button{margin-top:8px;width:100%}.dgno{text-align:left;color:var(--soft);font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:8px 10px}
 .gc .row{gap:6px}
 </style>
 <section class="view hide" id="vBreed"><div id="breedBody"></div></section>
@@ -970,7 +971,8 @@ const PAIRB='<div class="box"><h3>짝짓기</h3><div class="pair"><label>엄마 
 '<button class="main" data-b="pair"'+(why?' disabled':'')+'>짝짓기</button>'+(why?'<div class="why">'+why+'</div>':'')+'</div>';
 const INCB='<div class="box"><h3>인큐베이터 <small style="font:15px Jua;color:var(--soft)">알 '+B.eggs.length+' / '+incCap()+'</small></h3><div class="kidbox inck"><img src="img/sarang_wait.webp" alt="알을 지켜보는 사랑이"><div><p class="kidsay">'+(B.eggs.length?'두근두근… 빨리 나와라, 아가야!':'알이 생기면 사랑이가 지켜 줄게요!')+'</p><img class="incimg" src="img/item_incubator.webp" alt="부화기"></div></div><div class="inc">'+(B.eggs.length?B.eggs.map(e=>{const r=e.readyAt<=t;return '<div class="egg'+(r?' ready':'')+'">'+EGG+'<span>'+e.temp+'℃</span>'+(r?(free()>0?'<button class="main" data-b="hatch" data-v="'+e.id+'">부화!</button>':'<small style="color:#C0504D">사육장이 꽉 찼어요. 자리를 만들면 부화해요</small>'):'<span data-cd="'+e.readyAt+'"></span>'+((B.items||{}).lamp>0?'<button data-b="useLamp" data-v="'+e.id+'">램프 비추기 ('+B.items.lamp+')</button>':''))+'</div>'}).join(''):'<p style="margin:0;color:#3E5A62;grid-column:1/-1">아직 알이 없어요. 짝짓기를 하면 알이 생겨요.</p>')+'</div>'+incUpB()+'</div>';
 const SHOPB='<div class="row" style="margin-bottom:10px"><button data-b="tab" data-v="store">사육장이 더 필요하면 가게에서 새 사육장을 사요</button></div>'+'<div class="box"><h3>입양 센터</h3>'+(()=>{const r=S.B.shopR&&S.B.shopR.day===ymd()?S.B.shopR.n:0;return'<div class="row" style="margin:0 0 8px"><button data-b="shopRef"'+(r>=3?' disabled':'')+'>🔄 새 게코 보기 (오늘 '+(3-r)+'번 남음)</button></div>'})()+'<p>오늘의 게코예요. 날마다 바뀌고, 하루 3번 새로 볼 수 있어요. 숨은 인자가 확인된 게코는 조금 더 비싸요.</p><div class="gl">'+SL.map((o,i)=>{const k=pheno(o.g),mo=MO[k],h=o.kn.map(x=>HETN[x]+' 헷').join(', ');return '<div class="gc'+(o.rec?' rec':'')+'">'+(o.rec?'<span class="rect">⭐ 추천 · '+MO[o.rec].n+' 만들 때 필요해요</span>':'')+'<span class="pic">'+mimg(k)+'</span><b>'+mo.n+sxl(o.sex)+'</b><span class="mo">'+badge(mo.r)+(h?'<br><span class="het">'+h+'</span>':'')+'<br>주황 '+o.g.oc+' · 하이포 '+o.g.hc+'</span>'+(o.sold?'<span class="stt">입양 완료</span>':(()=>{const why=adoptWhy(o);return'<button class="main" data-b="adopt" data-v="'+i+'"'+(why?' disabled':'')+'>데려오기 '+o.price+'코인</button>'+(why?'<small class="why">'+why+'</small>':'')})())+'</div>'}).join('')+'</div></div>';
-const DEXB='<div class="box"><h3>모프 도감 '+B.dex.length+' / '+MK.length+'</h3><p>새 모프를 처음 만나면 등급에 따라 10~50코인을 받아요. 모프를 누르면 단계별로 만드는 방법을 볼 수 있어요.</p><div class="dex">'+MK.map(k=>{const h=B.dex.includes(k),mo=MO[k];return '<button class="dx'+(h?'':' lock')+'" data-b="dexI" data-v="'+k+'" aria-label="'+(h?mo.n:'모르는 모프')+' 설명 보기">'+mimg(k)+'<div class="jua">'+(h?mo.n:'???')+'</div>'+badge(mo.r)+'<small>'+(h||!mo.fan?mo.how.replace(/ \(.*\)$/,''):mo.hint)+'</small></button>'}).join('')+'</div></div>';
+const DG=bTab==='dex'?dexGuide():{},DGN=MK.filter(k=>DG[k]&&DG[k].t==='now').length;
+const DEXB='<div class="box"><h3>모프 도감 '+B.dex.length+' / '+MK.length+'</h3><p>새 모프를 처음 만나면 등급에 따라 10~50코인을 받아요. 모프를 누르면 단계별로 만드는 방법을 볼 수 있어요.</p>'+(DGN?'<p class="dgtop">🎯 지금 우리 집 게코로 도전할 수 있는 모프가 <b>'+DGN+'종</b> 있어요. 눌러서 어떤 두 마리를 짝지을지 봐요!</p><div class="dgcs">'+MK.filter(k=>!B.dex.includes(k)&&DG[k]&&DG[k].t==='now').slice(0,6).map(k=>'<button class="dgc" data-b="dexI" data-v="'+k+'" aria-label="지금 도전할 수 있는 모프 보기">'+mimg(k)+badge(MO[k].r)+'</button>').join('')+(DGN>6?'<small class="dgmore">나머지 '+(DGN-6)+'종은 아래에서 🎯 표시를 찾아봐요</small>':'')+'</div>':'')+'<div class="dex">'+MK.map(k=>{const h=B.dex.includes(k),mo=MO[k],gn=!h&&DG[k]&&DG[k].t==='now';return '<button class="dx'+(h?'':' lock')+(gn?' go':'')+'" data-b="dexI" data-v="'+k+'" aria-label="'+(h?mo.n:'모르는 모프')+(gn?' 지금 도전 가능':'')+' 설명 보기">'+(gn?'<span class="dgb">🎯 지금 도전!</span>':'')+mimg(k)+'<div class="jua">'+(h?mo.n:'???')+'</div>'+badge(mo.r)+'<small>'+(h||!mo.fan?mo.how.replace(/ \(.*\)$/,''):mo.hint)+'</small></button>'}).join('')+'</div></div>';
 const TABS=[['room','사육장'],['pair','짝짓기'],['inc','부화기'+(rd?'<b class="tbn">'+rd+'</b>':'')],['shop','입양'],['store','가게'],['dex','도감'],['list','현황'],['fame','대회']];
 const LISTB=(()=>{const L0=B.geckos.map(g=>({g,v:value(g),k:pheno(g.g),st:stage(g)})),tot=L0.reduce((a,x)=>a+x.v,0),T=L0.slice().sort((a,b)=>b.v-a.v)[0],SN={baby:'아기',juv:'어린이',adult:'어른'};
 /* 12.20: 품종 필터 (가진 품종만 칩으로, 기본은 전체) */const MC={};L0.forEach(x=>MC[x.k]=(MC[x.k]||0)+1);const MKS=Object.keys(MC).sort((a,b)=>(MC[b]-MC[a])||MO[a].n.localeCompare(MO[b].n,'ko'));if(lMo&&!MC[lMo])lMo='';const L=lMo?L0.filter(x=>x.k===lMo):L0;
@@ -1078,7 +1080,7 @@ function rcpHTML(k,known){const mo=MO[k],nm=known?mo.n:'이 모프';if(mo.fan)re
 return'<div class="dxhow"><b>만드는 방법</b><ol class="rcp">'+L.map(x=>'<li>'+x.replace(/★/g,nm)+'</li>').join('')+'</ol><small>헷(숨은 유전자)은 짝을 지어 아기를 보거나, 입양 센터에서 확인된 게코이거나, 🧬 유전자 검사를 하면 알 수 있어요.</small></div>'}
 function dexOpen(k){const B=S.B,mo=MO[k];if(!mo)return;const h=B.dex.includes(k),own=B.geckos.filter(g=>pheno(g.g)===k).length;ovMake();
 mgBox(h?'<div class="dxi"><div class="dxpic">'+mimg(k)+'</div><h3>'+mo.n+' '+badge(mo.r)+'</h3>'+(mo.fan?'<p style="color:#4B3FB0">✨ 상상 모프예요. 진짜 레오파드 게코에는 이런 모습이 없어요.</p>':'<p>'+(MOD[k]||'')+'</p>')+rcpHTML(k,1)+'<div class="dxpics"><figure>'+mimg(k,'',1)+'<figcaption>아기</figcaption></figure><figure><img src="'+(({normal:1,tang:1,albino:1,snow:1})[k]?G('sleeping',{normal:'normal',tang:'tangerine',albino:'albino',snow:'macksnow'}[k]):I(mo.img+'_sleeping'))+'" alt=""><figcaption>자는 모습</figcaption></figure></div><p class="dxown">'+(own?'우리 집에 '+own+'마리 있어요.':'지금 우리 집에는 없어요.')+' 가치 기준 '+PRICE[mo.r]+'코인</p></div>'
-:'<div class="dxi"><div class="dxpic lock">'+mimg(k)+'</div><h3>??? '+badge(mo.r)+'</h3><p>아직 만나지 못한 모프예요. 만들면 이름과 모습을 알 수 있어요.</p>'+(mo.fan?'<p class="dxhow"><b>힌트</b> · '+mo.hint+'</p>':rcpHTML(k,0))+'</div>')}
+:'<div class="dxi"><div class="dxpic lock">'+mimg(k)+'</div><h3>??? '+badge(mo.r)+'</h3><p>아직 만나지 못한 모프예요. 만들면 이름과 모습을 알 수 있어요.</p>'+(mo.fan?'':dexGuideHTML(k))+(mo.fan?'<p class="dxhow"><b>힌트</b> · '+mo.hint+'</p>':rcpHTML(k,0))+'</div>')}
 
 const GIFTX={tank:{n:'새 사육장',img:'terrarium',ext:'jpg',p:()=>TPRICE[0]},inc:{n:'부화기 넓히기',img:'item_incubator',p:()=>INCP[0]}};
 function giInfo(k){const x=ITEMS[k];if(x)return{n:x.n,img:x.img,ext:x.ext||'webp',p:x.p,food:x.t==='food',q:x.q};const y=GIFTX[k];return y?{n:y.n,img:y.img,ext:y.ext||'webp',p:y.p()}:null}
@@ -1105,6 +1107,51 @@ function viewOn(){bView=1;openId=0;bHunt=null;document.body.classList.add('viewm
 function viewOff(){bView=0;clearInterval(vTimer);const c=document.getElementById('vctl');if(c)c.remove();document.body.classList.remove('viewm');try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}renderBreed()}
 document.addEventListener('keydown',e=>{if(bView&&e.key==='Escape')viewOff()});
 
+/* 12.20: 도감 '지금 도전!' — 아직 못 만난 모프를 지금 가진 게코로 만들 수 있는지 알려 줘요.
+   now: 어른 암수 한 쌍으로 바로 나올 수 있음(배지)  grow: 아기·청소년이 자라면 바로 가능
+   two: 먼저 한 번 짝지어 중간 아기를 만들고, 그 아기가 자라서 짝지으면 가능 (다음 한 단계만 보여 줌)
+   확인된 유전자만 써요(숨은 유전자는 모름). 확률이 DGMIN(5%, 20마리 중 1마리)보다 낮으면 안내하지 않아요. */
+const DGMIN=.05,DGQ=.1;let dgMemo={k:'',v:{}};
+const dgAll=['a','b','p','e'];
+/* 유전자마다 '아기에게 물려줄 확률'로 바꿔서 계산해요. 확인된 헷 .5, '헷일 수도'(g.mh) q면 q/2 */
+const dgGam=g=>{const v=vis(g.g,g.kn),m=g.mh||{},o={oc:v.oc,hc:v.hc};LOCI.forEach(l=>{o[l]=v[l]===2?1:v[l]===1?.5:(l!=='s'&&m[l]?m[l]*.5:0)});return o};
+const dgKey=g=>LOCI.map(l=>Math.round(g[l]*1e4)).join(',')+'.'+g.oc+'.'+g.hc;
+function dgPred(F,M){const D={};LOCI.forEach(l=>{const a=F[l],b=M[l];D[l]=[[0,(1-a)*(1-b)],[1,a*(1-b)+b*(1-a)],[2,a*b]]});D.oc=qD(F.oc,M.oc,45,80,[60,90]);D.hc=qD(F.hc,M.hc,50,85,[70,90]);
+let st=[[{},1]];for(const k of [...LOCI,'oc','hc']){const n=[];for(const [g,p] of st)D[k].forEach(([v,q])=>{if(q>1e-6)n.push([{...g,[k]:v},p*q])});st=n}
+const o={};for(const [g,p] of st){const k=pheno(g);o[k]=(o[k]||0)+p}return o}
+function dexGuide(){const B=S.B;if(!B||!B.geckos)return{};
+const key=B.dex.join()+'|'+B.geckos.map(g=>g.id+g.sex+(stage(g)==='adult'?'A':'k')+dgKey(dgGam(g))).join(';');if(dgMemo.k===key)return dgMemo.v;
+const miss=MK.filter(k=>!MO[k].fan&&!B.dex.includes(k)),out={};dgMemo={k:key,v:out};if(!miss.length)return out;
+const T=()=>(window.performance||Date).now(),t0=T(),late=()=>T()-t0>150,PM={};
+const pm=(a,b)=>{const k=dgKey(a)+'x'+dgKey(b);return PM[k]||(PM[k]=dgPred(a,b))};
+const G=B.geckos.map(g=>({g,v:vis(g.g,g.kn),w:dgGam(g),ad:stage(g)==='adult'})),Fs=G.filter(x=>x.g.sex==='f'),Ms=G.filter(x=>x.g.sex==='m');
+/* 1) 바로: 어른끼리(now) → 없으면 아직 어린 게코가 자라면(grow) */
+for(const f of Fs)for(const m of Ms){const mp=pm(f.w,m.w),t=f.ad&&m.ad?'now':'grow';for(const k of miss){const p=mp[k]||0;if(p<DGMIN)continue;const o=out[k];
+if(!o||(o.t!=='now'&&t==='now')||(o.t===t&&p>o.p))out[k]={t,f:f.g.id,m:m.g.id,p}}}
+/* 2) 한 걸음 더: 어른 한 쌍의 아기(중간 아기)를 키워서 다른 게코나 형제와 짝지으면. 오래 걸리면(0.15초) 거기서 멈춰요 */
+const left=miss.filter(k=>!out[k]);if(!left.length)return out;
+const PK={};G.forEach(P=>{const k=dgKey(P.w)+P.g.sex;if(!PK[k])PK[k]=P});const Ps=Object.values(PK);
+for(const f of Fs){if(!f.ad)continue;for(const m of Ms){if(!m.ad||late())continue;
+const oc=f.v.oc+m.v.oc?Math.round((f.v.oc+m.v.oc)/2):0,hc=f.v.hc+m.v.hc?Math.round((f.v.hc+m.v.hc)/2):0;let st=[[{},1]];
+for(const l of LOCI){const d=locD(f.v[l],m.v[l]),n=[];for(const [g,p] of st)d.forEach((q,v)=>{if(q>1e-9)n.push([{...g,[l]:v},p*q])});st=n}
+const C={};for(const [g0,p] of st){const g=Object.assign(g0,{oc,hc}),kn=dgAll.filter(l=>g[l]===1&&(f.v[l]===2||m.v[l]===2)),kv={...g};dgAll.forEach(l=>{if(kv[l]===1&&!kn.includes(l))kv[l]=0});
+const ck=pheno(kv)+'|'+kn.join('');(C[ck]=C[ck]||{k:pheno(kv),kn,may:[],q:0,w:{oc,hc}});const c=C[ck];c.q+=p;LOCI.forEach(l=>c.w[l]=(c.w[l]||0)+p*g[l]/2);dgAll.forEach(l=>{if(g[l]===1&&!kn.includes(l)&&!c.may.includes(l))c.may.push(l)})}
+for(const c of Object.values(C)){if(c.q<DGQ||late())continue;LOCI.forEach(l=>c.w[l]/=c.q);
+const tryP=(id,pk,sib)=>{for(const k of left){const p2=pk[k]||0;if(p2<DGMIN)continue;const s=c.q*(sib?c.q:1)*p2,o=out[k];if(!o||s>o.s)out[k]={t:'two',f:f.g.id,m:m.g.id,c:{k:c.k,kn:c.kn,may:c.may},q:c.q,p2,with:id,sib,s}}};
+for(const P of Ps)tryP(P.g.id,pm(c.w,P.w),0);tryP(0,pm(c.w,c.w),1)}}}
+return out}
+const dgPP=(w,a,b)=>jos(w,a,b).slice(w.length);
+const dgPct=p=>p<.01?'1% 미만':Math.round(p*100)+'%'+(p<.45?' <span class="nw">('+Math.max(2,Math.round(1/p))+'마리 중 1마리쯤)</span>':'');
+const dgNm=id=>{const g=GB(id);return g?'<b>'+esc(g.name)+'</b>('+MO[pheno(g.g)].n+')':'?'};
+const dgCls=c=>{const x=c.kn.map(l=>HETN[l]+' 헷').concat(c.may.map(l=>HETN[l]+' 헷일 수도'));return MO[c.k].n+(x.length?' ('+x.join(', ')+')':'')};
+function dexGuideHTML(k){const o=dexGuide()[k];if(!o)return'<p class="dgno">지금 우리 집 게코로는 아직 길이 멀어요. 아래 만드는 방법을 보고, 입양 센터에서 필요한 게코를 찾아봐요.</p>';
+const go=lb=>'<button class="main" data-m="dexGo" data-v="'+o.f+'|'+o.m+'">'+lb+'</button>';
+if(o.t==='now')return'<div class="dgd"><h4>🎯 지금 도전!</h4><p>엄마 '+dgNm(o.f)+' × 아빠 '+dgNm(o.m)+'</p><p>이 모프가 나올 확률 <b>'+dgPct(o.p)+'</b></p>'+go('이 짝으로 짝짓기 하러 가기')+'</div>';
+if(o.t==='grow'){const f=GB(o.f),m=GB(o.m),kid=[f,m].filter(g=>g&&stage(g)!=='adult');return'<div class="dgd soon"><h4>🌱 먼저 아기를 키워요</h4><p>'+kid.map((g,i)=>'<b>'+esc(g.name)+'</b>'+(i<kid.length-1?dgPP(g.name,'과','와')+' ':dgPP(g.name,'이','가'))).join('')+' 어른이 되면 엄마 '+dgNm(o.f)+' × 아빠 '+dgNm(o.m)+'로 짝지어요.</p><p>이 모프가 나올 확률 <b>'+dgPct(o.p)+'</b></p></div>'}
+const P=GB(o.with),sx=o.sib?'':P&&P.sex==='m'?'f':'m';
+return'<div class="dgd soon"><h4>🌱 한 걸음씩 가요</h4><p><b>먼저</b> 엄마 '+dgNm(o.f)+' × 아빠 '+dgNm(o.m)+'로 <b>'+dgCls(o.c)+'</b> 아기를 만들어요. 이런 아기가 나올 확률 <b>'+dgPct(o.q)+'</b></p>'+
+'<p>그 아기가 어른이 되면 '+(o.sib?'같은 엄마 아빠에게서 나온 <b>'+MO[o.c.k].n+'</b> 아기 암컷·수컷끼리':'<b>'+esc(P?P.name:'')+'</b>'+dgPP(P?P.name:'','과','와'))+' 짝지어요. 그때 도감이 다시 알려 줄게요.</p>'+
+'<small>'+(o.sib?'암컷과 수컷이 다 있어야 해요. 부화기를 29℃로 하면 반반 나와요.':sx==='f'?esc(P.name)+dgPP(P.name,'이','가')+' 수컷이라 아기는 암컷이어야 해요. 부화기를 27℃로 하면 암컷이 많이 나와요.':esc(P?P.name:'')+dgPP(P?P.name:'','이','가')+' 암컷이라 아기는 수컷이어야 해요. 부화기를 31℃로 하면 수컷이 많이 나와요.')+'</small>'+go('첫 짝짓기 하러 가기')+'</div>'}
 /* 게코 움직임: 밤에는 사육장 여기저기 걷고, 귀여운 동작·용품 쓰기·친구 만나기. 낮에는 가끔 뒤척여요. */
 const RM={},RMB={};let rmSeq=0;
 const rmNow=()=>performance.now(),rmR=(a,b)=>a+Math.random()*(b-a),rmPick=a=>a[Math.floor(Math.random()*a.length)];
@@ -2181,7 +2228,7 @@ function mgClose(){mgStop();const o=$('mgov');if(o)o.remove();fedFx=null;bMG=nul
 function mgBox(h){const o=$('mgov');if(o)o.innerHTML='<div class="mgbox"><button class="x" data-m="close" aria-label="닫기">✕</button>'+h+'</div>'}
 function mgWin(msg){mgStop();bMG.done=1;sfx('fan');if(bMG.type==='crk'||bMG.type==='mem'){msHit(bMG.type);mgBox('<h3>성공! 🎉</h3><p>'+msg+'</p><p class="mgnote">오늘의 미션에 이 놀이가 있으면 코인을 받아요. 부스터는 공부 퀴즈로 받아요.</p><div class="row"><button class="main" data-m="again">한 판 더</button><button data-m="close">그만하기</button></div>');return}if(bstNow().n>=BMAX){mgBox('<h3>성공! 🎉</h3><p>'+msg+'</p><p>오늘 부스터 '+BMAX+'개는 이미 다 받았어요. 그래도 정말 잘했어요! 부스터는 내일 다시 받을 수 있어요.</p><div class="row"><button class="main" data-m="again">한 판 더</button><button data-m="close">그만하기</button></div>');return}mgBox('<h3>성공! 🎉</h3><p>'+msg+' 부스터를 하나 골라요.</p><div class="mgpick"><button class="main" data-m="pick" data-v="lamp"><img src="img/item_incubator.webp" alt="">부화 촉진 램프<small>알 하나의 남은 시간 절반</small></button><button class="main" data-m="pick" data-v="vit"><img src="img/item_cal.webp" alt="">성장 영양제<small>아기 하나가 어른 되는 시간 절반</small></button></div><p class="mgnote">게임 아이템이에요. 진짜 게코는 빨리 키울 수 없어요.</p>')}
 function mgLose(msg){mgStop();mgBox('<h3>아쉬워요!</h3><p>'+msg+'</p><div class="row"><button class="main" data-m="again">다시 하기</button><button data-m="close">그만하기</button></div>')}
-const MG={close:()=>mgClose(),again:()=>{const t=bMG.type,sub=bMG.sub;mgStop();bMG={type:t,sub};({math:mathStart,crk:crkStart,mem:memStart,stu:stuStart})[t]()},
+const MG={close:()=>mgClose(),dexGo:v=>{const [f,m]=String(v).split('|').map(Number),B=S.B;if(!B)return;if(GB(f))B.selF=f;if(GB(m))B.selM=m;bTab='pair';openId=0;mgClose();window.scrollTo({top:0})},again:()=>{const t=bMG.type,sub=bMG.sub;mgStop();bMG={type:t,sub};({math:mathStart,crk:crkStart,mem:memStart,stu:stuStart})[t]()},
 slv:v=>{S.lv=v;save();if(bMG&&bMG.type==='stu'){bMG.hist=[];stuStart()}else mgClose()},sans:v=>stuAns(v),say:()=>{if(bMG&&bMG.cur){const o=sfxOn;sfxOn=true;speak(bMG.cur.say);sfxOn=o}},snext:()=>{if(bMG){bMG.wait=0;stuQ()}},
 pick:v=>{const B=S.B,it=B.items||(B.items={});it[v]=(it[v]||0)+1;bstNow().n++;bmsg=(v==='lamp'?'부화 촉진 램프':'성장 영양제')+'를 받았어요! '+(v==='lamp'?'부화기에서':'아기 게코를 눌러서')+' 쓸 수 있어요.';toast(v==='lamp'?'부화 촉진 램프 +1':'성장 영양제 +1');mgClose()},
 lv:v=>{bMG.lv=v;bMG.ok=0;bMG.bad=0;mathQ()},
@@ -2452,7 +2499,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.20 03:37';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.20 04:39';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
