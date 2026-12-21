@@ -331,7 +331,7 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.21 13:41</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.22 00:02</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -727,7 +727,7 @@ $('resetBtn').onclick=()=>{if($('resetBtn').dataset.sure){const B=S.B;S=fresh();
 function cert(){document.querySelector('.cert .gk').src=G('hand');$('cWho').textContent=S.player+' 사육사';$('cTxt').textContent=S.player+' 사육사는 7일 동안 '+(S.name||'게코')+'를 정성껏 돌보아 레오파드 게코 사육 체험을 마쳤기에 이 수료증을 드립니다.';$('certBreed').textContent=(S.name||'게코')+'랑 브리더 시작하기';const d=new Date();$('cDate').textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일'}
 /* breeder */
 const SPEED=location.hash==='#fast'?60:1,MIN=60000/SPEED;
-const LOCI=['a','b','p','e','s'],HETN={a:'알비노',b:'블리자드',p:'패턴리스',e:'이클립스'};
+const LOCI=['a','b','p','e','s','j','n','c'],HETN={a:'알비노',b:'블리자드',p:'패턴리스',e:'이클립스',n:'블랙 나이트',c:'캐럿테일'},HETL=['a','b','p','e','n','c'];
 const MO={
 normal:{n:'노멀',r:1,img:'gecko_normal_happy',how:'기본 모습'},
 hypo:{n:'하이포',r:2,img:'gecko_hypo',how:'점 줄어듦 50점 이상'},
@@ -752,6 +752,15 @@ diablo:{n:'디아블로 블랑코',r:5,img:'gecko_diablo',how:'알비노 + 블�
 sunglow:{n:'선글로우',r:5,img:'gecko_sunglow',how:'알비노 + 점 줄어듦 85점 이상 + 주황 발색 45점 이상 (점 하나 없이 햇살처럼 빛나요)'},
 ember:{n:'엠버',r:5,img:'gecko_ember',how:'알비노 + 패턴리스 + 이클립스 (재 속에 남은 불씨 같은 색이에요)'},
 sraptor:{n:'슈퍼 랩터',r:5,img:'gecko_sraptor',how:'맥스노우 2개 + 알비노 + 이클립스 (거의 하얀 몸에 빨간 눈)'},
+jungle:{n:'정글',r:2,img:'gecko_jungle',how:'정글 유전자 1개 (점이 굵은 얼룩무늬가 돼요)'},
+stripe:{n:'스트라이프',r:3,img:'gecko_stripe',how:'정글 유전자 2개 (등에 줄무늬가 생겨요)'},
+albjungle:{n:'알비노 정글',r:4,img:'gecko_albjungle',how:'알비노 + 정글'},
+albstripe:{n:'알비노 스트라이프',r:4,img:'gecko_albstripe',how:'알비노 + 정글 2개'},
+snowjungle:{n:'스노우 정글',r:4,img:'gecko_snowjungle',how:'맥스노우 + 정글'},
+tangstripe:{n:'탠저린 스트라이프',r:4,img:'gecko_tangstripe',how:'정글 2개 + 주황 발색 45점 이상'},
+redstripe:{n:'레드 스트라이프',r:5,img:'gecko_redstripe',how:'정글 2개 + 주황 발색 80점 이상 (빨간 등줄)'},
+blknight:{n:'블랙 나이트',r:4,img:'gecko_blknight',how:'숨은 블랙 나이트 유전자 2개 (온몸이 까매요)'},
+carrot:{n:'캐럿테일',r:4,img:'gecko_carrot',how:'숨은 캐럿테일 유전자 2개 + 주황 발색 45점 이상 (꼬리가 당근색)'},
 rainbow:{n:'무지개 게코',r:6,img:'gecko_rainbow',fan:1,hint:'상상 모프 · 도감 15종을 모으면 만날 수 있어요',how:'상상 모프예요. 진짜 레오파드 게코는 무지개색이 아니에요. 도감 15종을 모으면 선물로 와요. 무지개 게코가 부모면 30%로 나와요.'},
 cloud:{n:'구름 게코',r:6,img:'gecko_cloud',fan:1,hint:'상상 모프 · 하얀 게코끼리 짝지으면 아주 가끔',how:'상상 모프예요. 진짜 레오파드 게코에는 구름무늬가 없어요. 하얀 계열(맥스노우·블리자드·슈퍼 스노우 등)끼리 짝지으면 5%, 구름 게코가 부모면 30%로 나와요.'},
 rudolph:{n:'루돌프 게코',r:6,img:'gecko_rudolph',fan:1,hint:'상상 모프 · 크리스마스 선물',how:'크리스마스에만 만날 수 있는 상상 모프예요. 진짜 레오파드 게코에는 뿔도 빨간 코도 없어요. 12월에 산타 할아버지 선물 알에서 나오고, 루돌프 게코가 부모면 30%로 나와요. 크리스마스 게코가 부모면 다른 크리스마스 게코도 가끔(모두 합쳐 10%) 나와요.'}, santa:{n:'산타 게코',r:6,img:'gecko_santa',fan:1,hint:'상상 모프 · 크리스마스 선물',how:'크리스마스에만 만날 수 있는 상상 모프예요. 진짜 게코는 모자를 쓰지 않아요. 12월에 산타 할아버지 선물 알에서 나오고, 산타 게코가 부모면 30%로 나와요. 크리스마스 게코가 부모면 다른 크리스마스 게코도 가끔(모두 합쳐 10%) 나와요.'}, xtree:{n:'트리 게코',r:6,img:'gecko_xtree',fan:1,hint:'상상 모프 · 크리스마스 선물',how:'크리스마스에만 만날 수 있는 상상 모프예요. 진짜 레오파드 게코는 초록색이 아니고 전구 무늬도 없어요. 12월에 산타 할아버지 선물 알에서 나오고, 트리 게코가 부모면 30%로 나와요. 크리스마스 게코가 부모면 다른 크리스마스 게코도 가끔(모두 합쳐 10%) 나와요.'}, candy:{n:'캔디케인 게코',r:6,img:'gecko_candy',fan:1,hint:'상상 모프 · 크리스마스 선물',how:'크리스마스에만 만날 수 있는 상상 모프예요. 지팡이 사탕처럼 빨간 줄무늬가 있지만 진짜 게코에는 이런 무늬가 없어요. 12월에 산타 할아버지 선물 알에서 나오고, 캔디케인 게코가 부모면 30%로 나와요. 크리스마스 게코가 부모면 다른 크리스마스 게코도 가끔(모두 합쳐 10%) 나와요.'}, heart:{n:'하트 게코',r:6,img:'gecko_heart',fan:1,hint:'상상 모프 · 아주 많이 사랑받은 반려 게코의 선물',how:'상상 모프예요. 진짜 레오파드 게코에는 하트무늬가 없어요. 반려(♥) 게코의 순함이 80 이상이면 아기 중 10%, 하트 게코가 부모면 30%로 나와요.'},
@@ -763,22 +772,22 @@ const NAMES=['콩이','별이','꼬미','망고','두부','보리','호두','감
 const MALES=[{n:'귤이',g:{oc:52,b:1}},{n:'설탕',g:{a:2,e:1}},{n:'눈송이',g:{s:1,p:1}}];
 let lSort='v',lMo='',bEdit=0,bView=0,vFill=1,vAuto=1,vTimer=null,vHide=null,floorFx=null,bmsg='',lastSig='',layShown=0,openId=0,bTab='room',bTk=0,hatchShow=null,bHunt=null,bFeed=0,sellSure=0,bSeek=null,bQuiz=0;
 const now=()=>Date.now();
-const G0=()=>({a:0,b:0,p:0,e:0,s:0,oc:0,hc:0});
+const G0=()=>({a:0,b:0,p:0,e:0,s:0,j:0,n:0,c:0,oc:0,hc:0});
 const fix=g=>Object.assign(G0(),g||{});
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-function pheno(g){if(g.st)return'star';if(g.fan)return g.fan;const A=g.a===2,B=g.b===2,P=g.p===2,E=g.e===2,S=g.s,T=g.oc>=45;
-if(A&&B&&E)return'diablo';if(S===2&&A&&E)return'sraptor';if(S===2&&E)return'totalecl';if(S===2&&A)return'ssalb';if(A&&P&&E)return'ember';if(A&&B)return'blazing';if(A&&E)return'raptor';if(A&&P)return'patalb';if(A&&T&&g.hc>=85)return'sunglow';if(A&&S===1)return'snowalb';if(A&&T)return'tangelo';if(S===1&&E)return'snowecl';if(S===2)return'supersnow';
-if(A)return'albino';if(B)return'blizzard';if(P)return'pattern';if(E)return'eclipse';if(S===1)return'snow';if(g.oc>=80)return'supertang';if(T)return'tang';if(g.hc>=85)return'superhypo';if(g.hc>=50)return'hypo';return'normal'}
+function pheno(g){if(g.st)return'star';if(g.fan)return g.fan;const A=g.a===2,B=g.b===2,P=g.p===2,E=g.e===2,S=g.s,T=g.oc>=45,J=g.j||0,N=g.n===2,C=g.c===2;
+if(A&&B&&E)return'diablo';if(S===2&&A&&E)return'sraptor';if(S===2&&E)return'totalecl';if(S===2&&A)return'ssalb';if(A&&P&&E)return'ember';if(A&&B)return'blazing';if(A&&E)return'raptor';if(A&&P)return'patalb';if(A&&J===2)return'albstripe';if(A&&J)return'albjungle';if(S&&J&&!A)return'snowjungle';if(A&&T&&g.hc>=85)return'sunglow';if(A&&S===1)return'snowalb';if(A&&T)return'tangelo';if(S===1&&E)return'snowecl';if(S===2)return'supersnow';
+if(N&&!A&&!S)return'blknight';if(J===2&&g.oc>=80)return'redstripe';if(J===2&&T)return'tangstripe';if(J===2)return'stripe';if(C&&T)return'carrot';if(J===1)return'jungle';if(A)return'albino';if(B)return'blizzard';if(P)return'pattern';if(E)return'eclipse';if(S===1)return'snow';if(g.oc>=80)return'supertang';if(T)return'tang';if(g.hc>=85)return'superhypo';if(g.hc>=50)return'hypo';return'normal'}
 const rk=g=>MO[pheno(g)].r;
 const pass=x=>x===2?1:x===1?(Math.random()<.5?1:0):0;
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const SD=9;
 const qk=(x,y)=>x+y===0?0:clamp(Math.round((x+y)/2+gauss()*SD),0,100);
-const WHITE=['snow','supersnow','blizzard','snowalb','snowecl','ssalb','totalecl','blazing','diablo','sraptor'];
+const WHITE=['snow','supersnow','blizzard','snowalb','snowecl','ssalb','totalecl','blazing','diablo','sraptor','snowjungle'];
 function fanC(f,m){const o=[],pf=pheno(f.g),pm=pheno(m.g),sp=starP(f.g,m.g);if(sp)o.push(['star',sp]);['rainbow','cloud','heart','rudolph','santa','xtree','candy'].forEach(k=>{if(pf===k||pm===k)o.push([k,.3])});{const XM=['rudolph','santa','xtree','candy'];if(XM.includes(pf)||XM.includes(pm)){const ot=XM.filter(k=>k!==pf&&k!==pm);ot.forEach(k=>o.push([k,.1/ot.length]))}}if(WHITE.includes(pf)&&WHITE.includes(pm)&&!o.some(x=>x[0]==='cloud'))o.push(['cloud',.05]);if([f,m].some(g=>g.pet&&(g.tame||0)>=80)&&!o.some(x=>x[0]==='heart'))o.push(['heart',.1]);return o}
 function starP(a,b){a=a||{};b=b||{};return (a.st||b.st)?.3:(rk(a)>=3&&rk(b)>=3?.03:0)}
 function cross(f,m){const c={};LOCI.forEach(k=>c[k]=pass(f[k])+pass(m[k]));c.oc=qk(f.oc,m.oc);c.hc=qk(f.hc,m.hc);return c}
-const vis=(g,kn)=>{const v={...g};['a','b','p','e'].forEach(k=>{if(v[k]===1&&!(kn||[]).includes(k))v[k]=0});return v};
+const vis=(g,kn)=>{const v={...g};HETL.forEach(k=>{if(v[k]===1&&!(kn||[]).includes(k))v[k]=0});return v};
 const pd=x=>x===2?[0,1]:x===1?[.5,.5]:[1,0];
 function locD(x,y){const A=pd(x),B=pd(y),o=[0,0,0];for(let i=0;i<2;i++)for(let j=0;j<2;j++)o[i+j]+=A[i]*B[j];return o}
 function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
@@ -788,7 +797,7 @@ function qD(x,y,t1,t2,v){const p2=above(x,y,t2),p1=above(x,y,t1)-p2;return [[0,1
 function predict(f,m){const F=vis(f.g,f.kn),Mg=vis(m.g,m.kn),D={};LOCI.forEach(k=>D[k]=locD(F[k],Mg[k]).map((p,v)=>[v,p]));D.oc=qD(F.oc,Mg.oc,45,80,[60,90]);D.hc=qD(F.hc,Mg.hc,50,85,[70,90]);
 let st=[[{},1]];for(const k of [...LOCI,'oc','hc']){const n=[];for(const [g,p] of st)D[k].forEach(([v,q])=>{if(q>1e-6)n.push([{...g,[k]:v},p*q])});st=n}
 const o={};for(const [g,p] of st){const k=pheno(g);o[k]=(o[k]||0)+p}return Object.entries(o).sort((a,b)=>b[1]-a[1])}
-const BBY={normal:'normal',tang:'tangerine',albino:'albino',snow:'macksnow',star:'star',rainbow:'rainbow',cloud:'cloud',heart:'heart',rudolph:'rudolph',santa:'santa',xtree:'xtree',candy:'candy',hypo:'hypo',superhypo:'superhypo',supertang:'supertang',blizzard:'blizzard',pattern:'pattern',eclipse:'eclipse',supersnow:'supersnow',snowalb:'snowalb',tangelo:'tangelo',patalb:'patalb',snowecl:'snowecl',blazing:'blazing',raptor:'raptor',ssalb:'ssalb',totalecl:'totalecl',diablo:'diablo',sunglow:'sunglow',ember:'ember',sraptor:'sraptor'},mimg=(k,sz,bb)=>{const m=MO[k],by=(sz==='baby'||bb)&&BBY[k];return '<img loading="lazy" src="'+I(by?'gecko_baby_'+by:m.img)+'" alt="'+m.n+'"'+(m.fx?' style="filter:'+m.fx+'"':'')+(sz?' class="'+sz+'"':'')+'>'};
+const BBY={normal:'normal',tang:'tangerine',albino:'albino',snow:'macksnow',star:'star',rainbow:'rainbow',cloud:'cloud',heart:'heart',rudolph:'rudolph',santa:'santa',xtree:'xtree',candy:'candy',hypo:'hypo',superhypo:'superhypo',supertang:'supertang',blizzard:'blizzard',pattern:'pattern',eclipse:'eclipse',supersnow:'supersnow',snowalb:'snowalb',tangelo:'tangelo',patalb:'patalb',snowecl:'snowecl',blazing:'blazing',raptor:'raptor',ssalb:'ssalb',totalecl:'totalecl',diablo:'diablo',sunglow:'sunglow',ember:'ember',sraptor:'sraptor',jungle:'jungle',stripe:'stripe',albjungle:'albjungle',albstripe:'albstripe',snowjungle:'snowjungle',tangstripe:'tangstripe',redstripe:'redstripe',blknight:'blknight',carrot:'carrot'},mimg=(k,sz,bb)=>{const m=MO[k],by=(sz==='baby'||bb)&&BBY[k];return '<img loading="lazy" src="'+I(by?'gecko_baby_'+by:m.img)+'" alt="'+m.n+'"'+(m.fx?' style="filter:'+m.fx+'"':'')+(sz?' class="'+sz+'"':'')+'>'};
 const badge=r=>'<span class="grade" style="background:'+GR[r][1]+'">'+GR[r][0]+'</span>';
 const sxl=x=>x==='f'?'<span class="sx f">♀</span>':'<span class="sx m">♂</span>';
 function mmss(ms){const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?h+'시간 '+m+'분':m?m+'분 '+s+'초':s+'초'}
@@ -825,8 +834,8 @@ const weight=g=>Math.round((3+(g.w-3)*prog(g))*10)/10;
 function gstat(g){const t=now();if(g.gravidUntil)return g.gravidUntil>t?'gravid':'lay';if(g.adultAt>t)return stage(g);if(g.restUntil>t)return'rest';return'ok'}
 const hets=g=>(g.kn||[]).filter(k=>g.g[k]===1).map(k=>HETN[k]+' 헷');
 /* 12.19: 부모 기록으로 본 '헷일 수도' 확률 (g.mh={a:.5}), 유전자 검사하면 지워짐 */
-const mayh=g=>{const m=g.mh||{};return['a','b','p','e'].filter(k=>m[k]&&g.g[k]!==2&&!(g.kn||[]).includes(k)).map(k=>HETN[k]+' 헷일 수도 ('+Math.round(m[k]*100)+'%)')};
-function mhCalc(f,fv,m,mv,g){const q=(p,v,k)=>v[k]===2?1:v[k]===1?.5:((p.mh||{})[k]||0)*.5,o={};['a','b','p','e'].forEach(k=>{if(g[k]===2||fv[k]===2||mv[k]===2)return;const a=q(f,fv,k),b=q(m,mv,k),aa=a*b;if(aa>=1)return;const P=(a*(1-b)+b*(1-a))/(1-aa);if(P>=.2)o[k]=Math.round(P*100)/100});return Object.keys(o).length?o:undefined}
+const mayh=g=>{const m=g.mh||{};return HETL.filter(k=>m[k]&&g.g[k]!==2&&!(g.kn||[]).includes(k)).map(k=>HETN[k]+' 헷일 수도 ('+Math.round(m[k]*100)+'%)')};
+function mhCalc(f,fv,m,mv,g){const q=(p,v,k)=>v[k]===2?1:v[k]===1?.5:((p.mh||{})[k]||0)*.5,o={};HETL.forEach(k=>{if(g[k]===2||fv[k]===2||mv[k]===2)return;const a=q(f,fv,k),b=q(m,mv,k),aa=a*b;if(aa>=1)return;const P=(a*(1-b)+b*(1-a))/(1-aa);if(P>=.2)o[k]=Math.round(P*100)/100});return Object.keys(o).length?o:undefined}
 const glowing=g=>!!g.glow&&typeof gnow==='function'&&gnow()<g.glow;
 function vparts(g){const r=rk(g.g),base=PRICE[r]*(1+(g.g.oc+g.g.hc)/200),gr={baby:.4,juv:.7,adult:1}[stage(g)],care=1+Math.min(g.care||0,100)/200,tame=1+Math.min(g.tame||0,100)/500,sx=r<=2?(g.sex==='f'?1.3:1):r>=4?(g.sex==='m'?1.2:1):1,pv=g.proven?1.2:1,sz=1+clamp(((g.w||55)-55)/100,0,.15),env=envF(g),cal=(S.B.items||{}).cal?1.05:1,ng=(food(g)<30||clean(g)<40)?.8:1,gl=glowing(g)?1.1:1;return{base,gr,care,tame,sx,pv,ng,sz,env,cal,gl,v:Math.max(1,Math.round(base*gr*care*tame*sx*pv*sz*env*cal*ng*gl))}}
 const value=g=>vparts(g).v;function totalValue(){const B=S.B;return B&&B.geckos?B.geckos.reduce((a,g)=>a+value(g),0):0}
@@ -851,13 +860,13 @@ function addDex(k){const B=S.B;if(B.dex.includes(k))return 0;B.dex.push(k);{cons
 const INCP=[60,100,150],incCap=()=>4+2*Math.min(3,(S.B&&S.B.incUp)||0),free=()=>capAll()-S.B.geckos.length,incFree=()=>incCap()-S.B.eggs.length;
 const GB=id=>S.B.geckos.find(g=>g.id===id); const xmasOn=()=>window.__xmas!=null?!!window.__xmas:new Date().getMonth()===11;
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const SHOPP=[{g:{hc:62}},{g:{oc:52}},{g:{s:1}},{g:{b:2}},{g:{p:2}},{g:{e:2}},{g:{a:2}},{g:{a:1},kn:['a']},{g:{e:1},kn:['e']},{g:{b:1},kn:['b']},{g:{p:1},kn:['p']},{g:{hc:88}},{g:{oc:70}},{g:{oc:35}},{g:{a:2,b:1},kn:['b']},{g:{a:2,e:1},kn:['e']},{g:{a:2,p:1},kn:['p']},{g:{b:2,a:1},kn:['a']},{g:{e:2,a:1},kn:['a']},{g:{e:2,b:1},kn:['b']},{g:{s:1,a:1},kn:['a']},{g:{s:1,e:1},kn:['e']}];
+const SHOPP=[{g:{hc:62}},{g:{oc:52}},{g:{s:1}},{g:{b:2}},{g:{p:2}},{g:{e:2}},{g:{a:2}},{g:{a:1},kn:['a']},{g:{e:1},kn:['e']},{g:{b:1},kn:['b']},{g:{p:1},kn:['p']},{g:{hc:88}},{g:{oc:70}},{g:{oc:35}},{g:{a:2,b:1},kn:['b']},{g:{a:2,e:1},kn:['e']},{g:{a:2,p:1},kn:['p']},{g:{b:2,a:1},kn:['a']},{g:{e:2,a:1},kn:['a']},{g:{e:2,b:1},kn:['b']},{g:{s:1,a:1},kn:['a']},{g:{s:1,e:1},kn:['e']},{g:{j:1}},{g:{j:1,oc:55}},{g:{j:1,a:1},kn:['a']},{g:{n:1},kn:['n']},{g:{n:2}},{g:{c:1,oc:55},kn:['c']},{g:{c:2}}];
 /* 막힘 방지: 아직 못 모은 진짜 모프에 필요한 유전자 */
-const MREQ={hypo:{hc:50},superhypo:{hc:85},tang:{oc:45},supertang:{oc:80},snow:{s:1},supersnow:{s:2},albino:{a:2},blizzard:{b:2},pattern:{p:2},eclipse:{e:2},snowalb:{a:2,s:1},tangelo:{a:2,oc:45},patalb:{a:2,p:2},snowecl:{s:1,e:2},blazing:{a:2,b:2},raptor:{a:2,e:2},ssalb:{a:2,s:2},totalecl:{s:2,e:2},diablo:{a:2,b:2,e:2},sunglow:{a:2,hc:85,oc:45},ember:{a:2,p:2,e:2},sraptor:{s:2,a:2,e:2}};
+const MREQ={hypo:{hc:50},superhypo:{hc:85},tang:{oc:45},supertang:{oc:80},snow:{s:1},supersnow:{s:2},albino:{a:2},blizzard:{b:2},pattern:{p:2},eclipse:{e:2},snowalb:{a:2,s:1},tangelo:{a:2,oc:45},patalb:{a:2,p:2},snowecl:{s:1,e:2},blazing:{a:2,b:2},raptor:{a:2,e:2},ssalb:{a:2,s:2},totalecl:{s:2,e:2},diablo:{a:2,b:2,e:2},sunglow:{a:2,hc:85,oc:45},ember:{a:2,p:2,e:2},sraptor:{s:2,a:2,e:2},jungle:{j:1},stripe:{j:2},albjungle:{a:2,j:1},albstripe:{a:2,j:2},snowjungle:{s:1,j:1},tangstripe:{j:2,oc:45},redstripe:{j:2,oc:80},blknight:{n:2},carrot:{c:2,oc:45}};
 const QT={hc:{50:44,85:76},oc:{45:41,80:72}};
 function recTarget(){const B=S.B;return Object.keys(MREQ).filter(k=>!B.dex.includes(k)).sort((x,y)=>MO[x].r-MO[y].r)[0]||null}
-function recGecko(k){const q=MREQ[k],g=G0(),kn=[];let vis=0;Object.keys(q).forEach(l=>{if(l==='oc'||l==='hc'){g[l]=QT[l][q[l]]}else if(l==='s'){g.s=1}else{if(!vis&&Object.keys(q).length>1){g[l]=2;vis=1}else{g[l]=1;kn.push(l)}}});
-if(Object.keys(q).length===1&&'abpe'.includes(Object.keys(q)[0])){const l=Object.keys(q)[0];g[l]=1;kn.push(l)}
+function recGecko(k){const q=MREQ[k],g=G0(),kn=[];let vis=0;Object.keys(q).forEach(l=>{if(l==='oc'||l==='hc'){g[l]=QT[l][q[l]]}else if(l==='s'||l==='j'){g[l]=1}else{if(!vis&&Object.keys(q).length>1){g[l]=2;vis=1}else{g[l]=1;kn.push(l)}}});
+if(Object.keys(q).length===1&&HETL.includes(Object.keys(q)[0])){const l=Object.keys(q)[0];g[l]=1;kn.push(l)}
 g.oc=g.oc||Math.round(Math.random()*25);g.hc=g.hc||Math.round(Math.random()*25);let guard=0;while(pheno(g)===k&&guard++<4){const l=Object.keys(q).find(l=>g[l]===2);if(l){g[l]=1;kn.push(l)}else break}return{g,kn}}
 function recAdd(list){const B=S.B,k=recTarget();if(!k||list.some(o=>o.rec))return list;const r=recGecko(k),F=B.geckos.filter(x=>x.sex==='f').length,M=B.geckos.filter(x=>x.sex==='m').length;list.push({g:r.g,kn:r.kn,sex:F<=M?'f':'m',price:PRICE[rk(r.g)]*2+20,sold:0,rec:k});return list}
 /* 분양 경고: 이 게코가 마지막(또는 거의 마지막) 운반자인지 */
@@ -1098,6 +1107,15 @@ totalecl:['★는 이클립스이면서 맥스노우 유전자가 2개예요.','
 diablo:['★는 알비노 + 블리자드 + 이클립스, 세 가지가 모두 2개예요.','1단계: 블레이징 블리자드 × 랩터 → 아기는 모두 <b>알비노 + 블리자드 헷 + 이클립스 헷</b>','2단계: 그 아기끼리 → <b>약 6%</b> (16마리 중 1마리)','더 빠른 길: 블레이징 블리자드이면서 이클립스 헷인 게코끼리 → <b>25%</b>'],
 ember:['★는 알비노 + 패턴리스 + 이클립스, 세 가지가 모두 2개예요.','1단계: 패턴리스 알비노 × 랩터 → 아기는 모두 <b>알비노 + 패턴리스 헷 + 이클립스 헷</b>','2단계: 그 아기끼리 → <b>약 6%</b> (16마리 중 1마리)','더 빠른 길: 랩터이면서 패턴리스 헷인 게코끼리 → <b>25%</b>'],
 sraptor:['★는 알비노 + 이클립스이면서 맥스노우 유전자가 2개예요.','1단계: 슈퍼 스노우 알비노 × 랩터 → 아기는 모두 <b>스노우 알비노 + 이클립스 헷</b>','2단계: 그 아기끼리 → <b>약 6%</b> (16마리 중 1마리)','더 빠른 길: 랩터이면서 맥스노우인 게코끼리 → <b>25%</b>'],
+jungle:['정글 유전자는 <b>1개만</b> 있어도 보여요.','정글 × 아무 게코 → <b>50%</b>','정글 × 정글 → 정글 50% + 스트라이프 25%','스트라이프 × 아무 게코 → <b>100%</b> 정글','처음엔 입양 센터에서 <b>정글</b> 게코를 데려와요.'],
+stripe:['★는 정글 유전자가 <b>2개</b>예요.','정글 × 정글 → <b>25%</b>','★ × 정글 → <b>50%</b>','★ × ★ → <b>100%</b>'],
+albjungle:['★는 알비노이면서 정글 유전자가 1개예요.','1단계: 알비노 × 정글 → 아기 절반이 <b>정글 + 알비노 헷</b>','2단계: 그 아기 × 알비노 → <b>25%</b>','★ × 알비노 → <b>50%</b>'],
+albstripe:['★는 알비노이면서 정글 유전자가 2개예요.','먼저 알비노 정글을 만들어요 (알비노 정글 칸을 봐요).','알비노 정글 × 알비노 정글 → <b>25%</b>','★ × 알비노 정글 → <b>50%</b>'],
+snowjungle:['★는 맥스노우이면서 정글이에요.','맥스노우 × 정글 → <b>25%</b>','★ × 정글 → <b>약 38%</b>','★ × ★ → <b>약 56%</b>'],
+tangstripe:['★는 스트라이프이면서 주황 발색 45점 이상이에요.','1단계: 스트라이프 × 주황 높은 탠저린 → 아기는 모두 정글, 주황은 두 부모의 중간쯤','2단계: 주황 높은 정글끼리 → 스트라이프 25%, 그중 주황 45점 넘는 아기가 ★','주황 높은 스트라이프끼리 → 대부분 ★'],
+redstripe:['★는 스트라이프이면서 주황 발색 80점 이상이에요.','먼저 탠저린 스트라이프를 만들어요 (탠저린 스트라이프 칸을 봐요).','주황 점수 높은 탠저린 스트라이프끼리 계속 짝지어요. 아기 점수는 부모 중간쯤이라 점점 올라가요.','주황 80점 넘는 스트라이프끼리 → 대부분 ★'],
+blknight:RX('블랙 나이트','알비노·맥스노우 유전자가 같이 있으면 까맣게 안 보여요.'),
+carrot:['★는 숨은 캐럿테일 유전자 2개 + 주황 발색 45점 이상이에요.','캐럿테일 × 캐럿테일 → <b>100%</b>','캐럿테일 × 캐럿테일 헷 → <b>50%</b>','캐럿테일 헷끼리 → <b>25%</b>','주황 점수가 45점보다 낮으면 유전자가 있어도 꼬리가 당근색이 안 돼요.','처음엔 입양 센터에서 <b>캐럿테일 헷</b> 게코를 데려와요.'],
 sunglow:['★는 알비노 + 점 줄어듦 85점 이상 + 주황 발색 45점 이상이에요.','1단계: 슈퍼 하이포 × 탠젤로 → 아기는 모두 알비노 헷, 점수는 두 부모의 중간쯤','2단계: 그중 점 줄어듦 점수 높은 아기 × 탠젤로 → 알비노 50%','3단계: 점 줄어듦 85점·주황 45점 넘는 알비노끼리 → 대부분 ★']};
 function rcpHTML(k,known){const mo=MO[k],nm=known?mo.n:'이 모프';if(mo.fan)return'<p class="dxhow"><b>만드는 방법</b> · '+mo.how.replace(/^상상 모프예요\. [^.]*\. /,'')+'</p>';const L=RCP[k];if(!L)return'<p class="dxhow"><b>만드는 방법</b> · '+mo.how+'</p>';
 return'<div class="dxhow"><b>만드는 방법</b><ol class="rcp">'+L.map(x=>'<li>'+x.replace(/★/g,nm)+'</li>').join('')+'</ol><small>헷(숨은 유전자)은 짝을 지어 아기를 보거나, 입양 센터에서 확인된 게코이거나, 🧬 유전자 검사를 하면 알 수 있어요.</small></div>'}
@@ -1135,9 +1153,9 @@ document.addEventListener('keydown',e=>{if(bView&&e.key==='Escape')viewOff()});
    two: 먼저 한 번 짝지어 중간 아기를 만들고, 그 아기가 자라서 짝지으면 가능 (다음 한 단계만 보여 줌)
    확인된 유전자만 써요(숨은 유전자는 모름). 확률이 DGMIN(5%, 20마리 중 1마리)보다 낮으면 안내하지 않아요. */
 const DGMIN=.05,DGQ=.1;let dgMemo={k:'',v:{}};
-const dgAll=['a','b','p','e'];
+const dgAll=HETL;
 /* 유전자마다 '아기에게 물려줄 확률'로 바꿔서 계산해요. 확인된 헷 .5, '헷일 수도'(g.mh) q면 q/2 */
-const dgGam=g=>{const v=vis(g.g,g.kn),m=g.mh||{},o={oc:v.oc,hc:v.hc};LOCI.forEach(l=>{o[l]=v[l]===2?1:v[l]===1?.5:(l!=='s'&&m[l]?m[l]*.5:0)});return o};
+const dgGam=g=>{const v=vis(g.g,g.kn),m=g.mh||{},o={oc:v.oc,hc:v.hc};LOCI.forEach(l=>{o[l]=v[l]===2?1:v[l]===1?.5:(HETL.includes(l)&&m[l]?m[l]*.5:0)});return o};
 const dgKey=g=>LOCI.map(l=>Math.round(g[l]*1e4)).join(',')+'.'+g.oc+'.'+g.hc;
 function dgPred(F,M){const D={};LOCI.forEach(l=>{const a=F[l],b=M[l];D[l]=[[0,(1-a)*(1-b)],[1,a*(1-b)+b*(1-a)],[2,a*b]]});D.oc=qD(F.oc,M.oc,45,80,[60,90]);D.hc=qD(F.hc,M.hc,50,85,[70,90]);
 let st=[[{},1]];for(const k of [...LOCI,'oc','hc']){const n=[];for(const [g,p] of st)D[k].forEach(([v,q])=>{if(q>1e-6)n.push([{...g,[k]:v},p*q])});st=n}
@@ -1227,7 +1245,7 @@ function feedLine(all,t){const G=GEOS[GTAG],sm=GTAG==='s',L=sm?11.5:4.5,R=sm?89:
 /* 코인 쓸 곳: 유전자 검사 · 게코 품평회 · 기념관(트로피·동상) */
 const DNA_P=30;
 function dnaTest(id){const B=S.B,g=GB(id);if(!g||g.dna)return;if(B.coins<DNA_P){bmsg='유전자 검사는 '+DNA_P+'코인이 들어요.';return}
-B.coins-=DNA_P;g.dna=1;g.kn=g.kn||[];const mh=g.mh||{},nw=[],old=[],no=[];['a','b','p','e'].forEach(l=>{if(g.g[l]===1){if(g.kn.includes(l))old.push(HETN[l]+' 헷');else{g.kn.push(l);nw.push(HETN[l]+' 헷')}}else if(mh[l]&&g.g[l]!==2)no.push(HETN[l])});delete g.mh;save();
+B.coins-=DNA_P;g.dna=1;g.kn=g.kn||[];const mh=g.mh||{},nw=[],old=[],no=[];HETL.forEach(l=>{if(g.g[l]===1){if(g.kn.includes(l))old.push(HETN[l]+' 헷');else{g.kn.push(l);nw.push(HETN[l]+' 헷')}}else if(mh[l]&&g.g[l]!==2)no.push(HETN[l])});delete g.mh;save();
 const res=!nw.length&&!old.length?'<p><b>'+esc(g.name)+'</b>에게는 숨은 유전자가 없어요.<br>겉모습 그대로인 게코예요.</p>':'<p><b>'+esc(g.name)+'</b>의 검사 결과예요.</p><p class="dnag"><span>🔎 새로 찾았어요</span>'+(nw.length?'<b class="dnaok">'+nw.join(', ')+'</b>':'<b class="dnano">알던 것 말고는 없어요</b>')+'</p>'+(old.length?'<p class="dnag"><span>📒 이미 알던 헷</span><b class="dnaold">'+old.join(', ')+'</b></p>':'');
 ovMake();mgBox('<h3>🧬 유전자 검사 결과</h3><div class="dnar">'+mimg(pheno(g.g),'',stage(g)==='baby')+'<div>'+res+(no.length?'<p class="dnag"><span>🤔 헷일 수도 있었는데</span><b class="dnano">'+no.join(', ')+' 헷은 아니었어요</b></p>':'')+'</div></div><p class="mgnote">이제 짝짓기 예상과 도감 만드는 방법에 이 결과가 쓰여요. 코인 −'+DNA_P+'</p><button class="main" data-m="close">알겠어요</button>');try{sfx('dex')}catch(e){}}
 function dnaBox(g){return g.dna?'<p class="dnab done">🧬 유전자 검사 완료</p>':'<p class="dnab"><button data-b="dna" data-v="'+g.id+'"'+(S.B.coins<DNA_P?' disabled':'')+'>🧬 유전자 검사 · '+DNA_P+'코인</button><small>이미 아는 헷 말고 다른 숨은 유전자를 찾아요.</small></p>'}
@@ -2231,7 +2249,7 @@ const GKB=/*GKB-START*/{
 ]
 }/*GKB-END*/;
 /* boosters & mini games */
-const BMAX=10,HUNG=['hypo','superhypo','supertang','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','patalb','snowecl','blazing','raptor','ssalb','totalecl','diablo','sunglow','ember','sraptor','star','rainbow','cloud','heart','rudolph','santa','xtree','candy'];let bMG=null,fedFx=null,poopFx=null;
+const BMAX=10,HUNG=['hypo','superhypo','supertang','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','patalb','snowecl','blazing','raptor','ssalb','totalecl','diablo','sunglow','ember','sraptor','jungle','stripe','albjungle','albstripe','snowjungle','tangstripe','redstripe','blknight','carrot','star','rainbow','cloud','heart','rudolph','santa','xtree','candy'];let bMG=null,fedFx=null,poopFx=null;
 function bstNow(){const B=S.B;if(!B.bst||B.bst.day!==rday())B.bst={day:rday(),n:0};return B.bst}
 const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function gname(){const g=S.B.geckos;return g.length?esc(g[RI(0,g.length-1)].name):'콩이'}
@@ -2318,11 +2336,11 @@ pair:()=>{const B=S.B,f=GB(B.selF),m=GB(B.selM);if(!f||!m)return;sfx('heart');f.
 temp:v=>{const B=S.B,f=B.geckos.find(g=>gstat(g)==='lay');if(!f)return;const T=TEMPS[v],mt=f.mate||{g:G0(),kn:[]};
 const fv=vis(f.g,f.kn),mv=vis(mt.g,mt.kn);
 const FC=fanC(f,GB(mt.id)||{g:mt.g});for(let i=0;i<2;i++){const g=cross(f.g,mt.g);for(const [k,p] of FC){if(Math.random()<p){if(k==='star')g.st=1;else g.fan=k;break}}const r=rk(g),kn=[];
-['a','b','p','e'].forEach(k=>{if(g[k]===1&&(fv[k]===2||mv[k]===2))kn.push(k)});const mh=mhCalc(f,fv,{mh:mt.mh||(GB(mt.id)||{}).mh},mv,g);
+HETL.forEach(k=>{if(g[k]===1&&(fv[k]===2||mv[k]===2))kn.push(k)});const mh=mhCalc(f,fv,{mh:mt.mh||(GB(mt.id)||{}).mh},mv,g);
 B.eggs.push({id:B.seq++,g,kn,mh,pf:f.id,pm:mt.id,pfN:f.name,pmN:mt.name,pfK:pheno(f.g),pmK:mt.k,gen:Math.max(f.gen||1,mt.gen||1)+1,sex:Math.random()<T.fem?'f':'m',temp:+v,readyAt:now()+RT[r]*T.f*MIN})}
 f.gravidUntil=0;f.restUntil=now()+3*MIN;f.proven=1;{const mm=GB(mt.id);if(mm)mm.proven=1}bmsg='알 2개를 '+v+'℃ 인큐베이터에 넣었어요. 희귀한 아기일수록 오래 걸려요.';give('tsd')},
 hatch:v=>{const B=S.B,e=B.eggs.find(x=>x.id===+v);if(!e)return;if(free()<1){sfx('no');bmsg='사육장에 빈자리가 없어서 아기가 부화기에서 기다리고 있어요. 분양을 보내거나 가게에서 새 사육장을 사 주세요.';return}const g=fix(e.g),k=pheno(g),r=MO[k].r,n=nextName(),t=now();
-const rv=[];['a','b','p','e'].forEach(x=>{if(g[x]!==2)return;[e.pf,e.pm].forEach(pid=>{const p=GB(pid);if(p&&p.g[x]===1&&!(p.kn||[]).includes(x)){(p.kn=p.kn||[]).push(x);if(p.mh)delete p.mh[x];rv.push(esc(p.name)+'는 '+HETN[x]+' 헷')}})});
+const rv=[];HETL.forEach(x=>{if(g[x]!==2)return;[e.pf,e.pm].forEach(pid=>{const p=GB(pid);if(p&&p.g[x]===1&&!(p.kn||[]).includes(x)){(p.kn=p.kn||[]).push(x);if(p.mh)delete p.mh[x];rv.push(esc(p.name)+'는 '+HETN[x]+' 헷')}})});
 B.eggs=B.eggs.filter(x=>x!==e);const id=B.seq++;B.geckos.push(newG({id,name:n,g,kn:e.kn||[],mh:e.mh,sex:e.sex,bornAt:t,adultAt:t+RT[r]*2*MIN,pf:e.pf,pm:e.pm,pfN:e.pfN,pmN:e.pmN,pfK:e.pfK,pmK:e.pmK,gen:e.gen||2}));const rwd=addDex(k);
 bmsg='<b>'+n+'</b> 탄생! '+MO[k].n+' '+GR[r][0]+' '+(e.sex==='f'?'암컷':'수컷')+' · 주황 '+g.oc+'점'+(rwd?' · 도감에 새 모프 등록! +'+rwd+'코인':'')+((e.kn||[]).length?'<br>'+e.kn.map(x=>HETN[x]).join(', ')+' 유전자를 하나 몰래 갖고 있어요(100% 헷). 겉으론 안 보여도 아기에게 물려줄 수 있어요.':'')+
 (mayh({g,kn:e.kn||[],mh:e.mh}).length?'<br>'+mayh({g,kn:e.kn||[],mh:e.mh}).join(', ')+'. 유전자 검사를 하면 확실히 알 수 있어요.':'')+(rv.length?'<br>깜짝! 알고 보니 '+rv.join(', ')+'이었어요. 겉으로는 안 보이는 유전자를 몰래 갖고 있는 걸 "헷(het)"이라고 해요.':'');
@@ -2522,7 +2540,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.21 13:41';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.22 00:02';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
