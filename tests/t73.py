@@ -10,7 +10,7 @@ async def main():
     noon=await pg.evaluate("new Date(2026,11,12,12,30,0).getTime()");await pg.evaluate("v=>localStorage.setItem('__base',String(v))",noon)
     await pg.evaluate("localStorage.setItem('geckohouse.v2',JSON.stringify({at:'breed',step:'done',cards:[],album:[],journal:[]}))");await pg.reload();await pg.wait_for_timeout(300)
     await pg.click('[data-b=pickM][data-v="0"]');await pg.wait_for_timeout(300)
-    await pg.evaluate("""()=>{const S=__gh.S(),B=S.B;const all=['normal','hypo','tang','snow','superhypo','supertang','albino','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','snowecl','blazing','raptor','ssalb','totalecl','diablo'];B.dex=all.slice();B.coins=500;B.shop=null;
+    await pg.evaluate("""()=>{const S=__gh.S(),B=S.B;const all=['normal','hypo','tang','snow','superhypo','supertang','albino','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','snowecl','blazing','raptor','ssalb','totalecl','diablo','jungle','stripe','albjungle','albstripe','snowjungle','tangstripe','redstripe','blknight','carrot'];B.dex=all.slice();B.coins=500;B.shop=null;
       B.geckos.push({id:777,name:'무늬',g:{a:0,b:0,p:1,e:0,s:0,oc:5,hc:5},kn:['p'],sex:'m',bornAt:0,adultAt:0,fedG:0,tank:0});__gh.save()}""")
     await pg.reload();await pg.wait_for_timeout(400)
     await pg.evaluate("[...document.querySelectorAll('[data-b=tab]')].find(b=>b.textContent.includes('입양')).click()");await pg.wait_for_timeout(300)

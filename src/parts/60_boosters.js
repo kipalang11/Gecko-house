@@ -1,5 +1,5 @@
 /* boosters & mini games */
-const BMAX=10,HUNG=['hypo','superhypo','supertang','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','patalb','snowecl','blazing','raptor','ssalb','totalecl','diablo','sunglow','ember','sraptor','star','rainbow','cloud','heart','rudolph','santa','xtree','candy'];let bMG=null,fedFx=null,poopFx=null;
+const BMAX=10,HUNG=['hypo','superhypo','supertang','blizzard','pattern','eclipse','supersnow','snowalb','tangelo','patalb','snowecl','blazing','raptor','ssalb','totalecl','diablo','sunglow','ember','sraptor','jungle','stripe','albjungle','albstripe','snowjungle','tangstripe','redstripe','blknight','carrot','star','rainbow','cloud','heart','rudolph','santa','xtree','candy'];let bMG=null,fedFx=null,poopFx=null;
 function bstNow(){const B=S.B;if(!B.bst||B.bst.day!==rday())B.bst={day:rday(),n:0};return B.bst}
 const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function gname(){const g=S.B.geckos;return g.length?esc(g[RI(0,g.length-1)].name):'콩이'}
@@ -86,11 +86,11 @@ pair:()=>{const B=S.B,f=GB(B.selF),m=GB(B.selM);if(!f||!m)return;sfx('heart');f.
 temp:v=>{const B=S.B,f=B.geckos.find(g=>gstat(g)==='lay');if(!f)return;const T=TEMPS[v],mt=f.mate||{g:G0(),kn:[]};
 const fv=vis(f.g,f.kn),mv=vis(mt.g,mt.kn);
 const FC=fanC(f,GB(mt.id)||{g:mt.g});for(let i=0;i<2;i++){const g=cross(f.g,mt.g);for(const [k,p] of FC){if(Math.random()<p){if(k==='star')g.st=1;else g.fan=k;break}}const r=rk(g),kn=[];
-['a','b','p','e'].forEach(k=>{if(g[k]===1&&(fv[k]===2||mv[k]===2))kn.push(k)});const mh=mhCalc(f,fv,{mh:mt.mh||(GB(mt.id)||{}).mh},mv,g);
+HETL.forEach(k=>{if(g[k]===1&&(fv[k]===2||mv[k]===2))kn.push(k)});const mh=mhCalc(f,fv,{mh:mt.mh||(GB(mt.id)||{}).mh},mv,g);
 B.eggs.push({id:B.seq++,g,kn,mh,pf:f.id,pm:mt.id,pfN:f.name,pmN:mt.name,pfK:pheno(f.g),pmK:mt.k,gen:Math.max(f.gen||1,mt.gen||1)+1,sex:Math.random()<T.fem?'f':'m',temp:+v,readyAt:now()+RT[r]*T.f*MIN})}
 f.gravidUntil=0;f.restUntil=now()+3*MIN;f.proven=1;{const mm=GB(mt.id);if(mm)mm.proven=1}bmsg='알 2개를 '+v+'℃ 인큐베이터에 넣었어요. 희귀한 아기일수록 오래 걸려요.';give('tsd')},
 hatch:v=>{const B=S.B,e=B.eggs.find(x=>x.id===+v);if(!e)return;if(free()<1){sfx('no');bmsg='사육장에 빈자리가 없어서 아기가 부화기에서 기다리고 있어요. 분양을 보내거나 가게에서 새 사육장을 사 주세요.';return}const g=fix(e.g),k=pheno(g),r=MO[k].r,n=nextName(),t=now();
-const rv=[];['a','b','p','e'].forEach(x=>{if(g[x]!==2)return;[e.pf,e.pm].forEach(pid=>{const p=GB(pid);if(p&&p.g[x]===1&&!(p.kn||[]).includes(x)){(p.kn=p.kn||[]).push(x);if(p.mh)delete p.mh[x];rv.push(esc(p.name)+'는 '+HETN[x]+' 헷')}})});
+const rv=[];HETL.forEach(x=>{if(g[x]!==2)return;[e.pf,e.pm].forEach(pid=>{const p=GB(pid);if(p&&p.g[x]===1&&!(p.kn||[]).includes(x)){(p.kn=p.kn||[]).push(x);if(p.mh)delete p.mh[x];rv.push(esc(p.name)+'는 '+HETN[x]+' 헷')}})});
 B.eggs=B.eggs.filter(x=>x!==e);const id=B.seq++;B.geckos.push(newG({id,name:n,g,kn:e.kn||[],mh:e.mh,sex:e.sex,bornAt:t,adultAt:t+RT[r]*2*MIN,pf:e.pf,pm:e.pm,pfN:e.pfN,pmN:e.pmN,pfK:e.pfK,pmK:e.pmK,gen:e.gen||2}));const rwd=addDex(k);
 bmsg='<b>'+n+'</b> 탄생! '+MO[k].n+' '+GR[r][0]+' '+(e.sex==='f'?'암컷':'수컷')+' · 주황 '+g.oc+'점'+(rwd?' · 도감에 새 모프 등록! +'+rwd+'코인':'')+((e.kn||[]).length?'<br>'+e.kn.map(x=>HETN[x]).join(', ')+' 유전자를 하나 몰래 갖고 있어요(100% 헷). 겉으론 안 보여도 아기에게 물려줄 수 있어요.':'')+
 (mayh({g,kn:e.kn||[],mh:e.mh}).length?'<br>'+mayh({g,kn:e.kn||[],mh:e.mh}).join(', ')+'. 유전자 검사를 하면 확실히 알 수 있어요.':'')+(rv.length?'<br>깜짝! 알고 보니 '+rv.join(', ')+'이었어요. 겉으로는 안 보이는 유전자를 몰래 갖고 있는 걸 "헷(het)"이라고 해요.':'');

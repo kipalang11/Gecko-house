@@ -24,7 +24,7 @@ async def main():
     imgs=await pg.evaluate("[...document.querySelectorAll('#breedBody .bsc img')].map(i=>i.src.split('/').pop())")
     check('scene shows sraptor + baby sunglow images',any('sraptor' in i for i in imgs) and any('gecko_baby_sunglow' in i for i in imgs))
     await pg.evaluate("[...document.querySelectorAll('[data-b=tab]')].find(b=>b.textContent.includes('도감')).click()");await pg.wait_for_timeout(500)
-    n=await pg.evaluate("document.querySelectorAll('#breedBody .dex .dx').length");check(f'도감 칸 {n}개',n==31)
+    n=await pg.evaluate("document.querySelectorAll('#breedBody .dex .dx').length");check(f'도감 칸 {n}개',n==40)
     await pg.locator('#breedBody .dex').screenshot(path='/home/claude/quiz/dex31.png')
     # night: hungry images exist for new morphs
     for k in ['sunglow','ember','sraptor']:

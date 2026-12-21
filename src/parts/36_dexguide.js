@@ -3,9 +3,9 @@
    two: 먼저 한 번 짝지어 중간 아기를 만들고, 그 아기가 자라서 짝지으면 가능 (다음 한 단계만 보여 줌)
    확인된 유전자만 써요(숨은 유전자는 모름). 확률이 DGMIN(5%, 20마리 중 1마리)보다 낮으면 안내하지 않아요. */
 const DGMIN=.05,DGQ=.1;let dgMemo={k:'',v:{}};
-const dgAll=['a','b','p','e'];
+const dgAll=HETL;
 /* 유전자마다 '아기에게 물려줄 확률'로 바꿔서 계산해요. 확인된 헷 .5, '헷일 수도'(g.mh) q면 q/2 */
-const dgGam=g=>{const v=vis(g.g,g.kn),m=g.mh||{},o={oc:v.oc,hc:v.hc};LOCI.forEach(l=>{o[l]=v[l]===2?1:v[l]===1?.5:(l!=='s'&&m[l]?m[l]*.5:0)});return o};
+const dgGam=g=>{const v=vis(g.g,g.kn),m=g.mh||{},o={oc:v.oc,hc:v.hc};LOCI.forEach(l=>{o[l]=v[l]===2?1:v[l]===1?.5:(HETL.includes(l)&&m[l]?m[l]*.5:0)});return o};
 const dgKey=g=>LOCI.map(l=>Math.round(g[l]*1e4)).join(',')+'.'+g.oc+'.'+g.hc;
 function dgPred(F,M){const D={};LOCI.forEach(l=>{const a=F[l],b=M[l];D[l]=[[0,(1-a)*(1-b)],[1,a*(1-b)+b*(1-a)],[2,a*b]]});D.oc=qD(F.oc,M.oc,45,80,[60,90]);D.hc=qD(F.hc,M.hc,50,85,[70,90]);
 let st=[[{},1]];for(const k of [...LOCI,'oc','hc']){const n=[];for(const [g,p] of st)D[k].forEach(([v,q])=>{if(q>1e-6)n.push([{...g,[k]:v},p*q])});st=n}
