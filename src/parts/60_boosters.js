@@ -47,7 +47,7 @@ useVit:v=>{const B=S.B,it=B.items||{},g=GB(+v);if(!g||!(it.vit>0)||stage(g)==='a
 mgo:v=>mgOpen(v),
 bfeedG:v=>{const r=feedG(v);if(r==='no')setTimeout(()=>{const nb=document.querySelector('#breedBody .bgk[data-v="'+v+'"]');if(nb)nb.classList.add('nope')},0)},
 bhstop:()=>{bHunt=null;bmsg='먹이 주기를 멈췄어요.'},
-buyT:()=>{const B=S.B,p=tprice();if(B.coins<p)return;B.coins-=p;B.tankN++;B.cap=capAll();bTk=B.tankN-1;bTab='room';openId=0;bmsg='새 사육장이 생겼어요! '+B.tankN+'번 사육장이에요. 게코를 옮기거나 새 수컷을 데려올 수 있어요.';toast('새 사육장을 샀어요!')},
+buyT:()=>{const B=S.B,p=tprice();if(B.tankN>=TMAX||B.coins<p)return;B.coins-=p;B.tankN++;B.cap=capAll();bTk=B.tankN-1;bTab='room';openId=0;bmsg='새 사육장이 생겼어요! '+B.tankN+'번 사육장이에요. 게코를 옮기거나 새 수컷을 데려올 수 있어요.';toast('새 사육장을 샀어요!')},
 pickM:v=>{const B=S.B,mm=MALES[+v];B.geckos.push(newG({id:B.seq++,name:mm.n,g:mm.g,sex:'m'}));addDex(pheno(fix(mm.g)));B.intro=0;bmsg=mm.n+'가 왔어요! 둘 다 어른이니 짝을 지어 볼까요?'},
 care:v=>{const g=GB(+v);g.fedAt=now();bmsg=esc(g.name)+'에게 깨끗한 물과 칼슘 묻힌 귀뚜라미를 줬어요.'},
 clean:v=>{const g=GB(+v);g.cleanAt=now();bmsg=esc(g.name)+'의 사육장을 깨끗이 청소했어요. 기분이 좋아졌어요!'},
