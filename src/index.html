@@ -767,7 +767,7 @@ const GR={1:['커먼','#7C7C72'],2:['레어','#2F6FC4'],3:['에픽','#7E44AE'],4
 const TEMPS={27:{f:1.4,fem:.9,d:'느리게 깨어나요 · 암컷이 많이'},29:{f:1,fem:.5,d:'보통 속도 · 암수 반반'},31:{f:.8,fem:.15,d:'빨리 깨어나요 · 수컷이 많이'}};
 const NAMES=['콩이','별이','꼬미','망고','두부','보리','호두','감자','단추','초코','모찌','뭉치','구름','방울','쿠키','젤리','도토리','버터','솜이','마루','꿀떡','찹쌀','인절미','송편','꿀벌','나비','토리','밤톨','땅콩','호박','고구마','옥수수','자몽','레몬','체리','딸기','포도','사과','복숭아','키위','메론','수박','바나나','라임','유자','앵두','머루','푸딩','마카롱','와플','도넛','슈크림','카라멜','라떼','모카','크림','바닐라','시나몬','누룽지','경단','초롱','다롱','누리','하늘','바다','산들','소라','미르','가람','노을','새벽','이슬','해님','달님','은하','꽃님','솔이','다솜','아롱','로미','루비','코코','토토','나나','비비','키키','몽이','뽀미','똘이','깜이','복실','동동','퐁퐁','쫑이','탱이','꾸미','두리','방글','생글','몽글'];
 const MALES=[{n:'귤이',g:{oc:52,b:1}},{n:'설탕',g:{a:2,e:1}},{n:'눈송이',g:{s:1,p:1}}];
-let lSort='v',lMo='',bEdit=0,bView=0,vFill=1,vAuto=1,vTimer=null,vHide=null,floorFx=null,bmsg='',lastSig='',layShown=0,openId=0,bTab='room',bTk=0,hatchShow=null,bHunt=null,bFeed=0,sellSure=0,bSeek=null,bQuiz=0;
+let lFrom=null,lSort='v',lMo='',bEdit=0,bView=0,vFill=1,vAuto=1,vTimer=null,vHide=null,floorFx=null,bmsg='',lastSig='',layShown=0,openId=0,bTab='room',bTk=0,hatchShow=null,bHunt=null,bFeed=0,sellSure=0,bSeek=null,bQuiz=0;
 const now=()=>Date.now();
 const G0=()=>({a:0,b:0,p:0,e:0,s:0,j:0,n:0,c:0,oc:0,hc:0});
 const fix=g=>Object.assign(G0(),g||{});
@@ -2302,7 +2302,7 @@ buyT:()=>{const B=S.B,p=tprice();if(B.tankN>=TMAX||B.coins<p)return;B.coins-=p;B
 pickM:v=>{const B=S.B,mm=MALES[+v];B.geckos.push(newG({id:B.seq++,name:mm.n,g:mm.g,sex:'m'}));addDex(pheno(fix(mm.g)));B.intro=0;bmsg=mm.n+'가 왔어요! 둘 다 어른이니 짝을 지어 볼까요?'},
 care:v=>{const g=GB(+v);g.fedAt=now();bmsg=esc(g.name)+'에게 깨끗한 물과 칼슘 묻힌 귀뚜라미를 줬어요.'},
 clean:v=>{const g=GB(+v);g.cleanAt=now();bmsg=esc(g.name)+'의 사육장을 깨끗이 청소했어요. 기분이 좋아졌어요!'},
-tab:v=>{bTab=v;openId=0;window.scrollTo({top:0})},
+tab:v=>{bTab=v;openId=0;lFrom=null;window.scrollTo({top:0})},
 tsel:v=>{bTk=+v;openId=0;bSeek=null},
 bfood:v=>{S.B.food=v},
 buyI:v=>{const B=S.B,x=ITEMS[v];if(!x||B.coins<x.p)return;const it=B.items||(B.items={});if(x.t==='food'){it[v]=(it[v]||0)+x.q}else if(x.t==='perm'){if(it[v])return;it[v]=1}else{const T=TS(bTk);T.eq=T.eq||{};if(T.eq[v])return;T.eq[v]=1}B.coins-=x.p;bmsg=jos(x.n,'을','를')+' 샀어요! 코인 −'+x.p+(x.t==='deco2'?' · ✥ 버튼으로 옮길 수 있어요':'')+(v==='big'?' · 이제 '+tname(bTk)+'에 어른 수컷 2마리까지 살 수 있어요':'')},
@@ -2327,10 +2327,10 @@ hname:v=>{const g=GB(+v),n=($('hnm').value||'').trim().slice(0,10);if(g&&n){g.na
 hclose:()=>{hatchShow=null},
 tk:v=>{const T=Math.max(1,S.B.tankN||1);bTk=(bTk+(+v)+T)%T;openId=0},
 mv:v=>{const[a,t]=v.split(':'),g=GB(+a);if(!g)return;const w=tankOK(g,+t);if(w){bmsg=tname(+t)+'는 '+w+'.';return}g.tank=+t;bTk=+t;bmsg=esc(g.name)+'를 옮겼어요.'},
-open:v=>{bTab='room';const og2=GB(+v);if(og2&&og2.tank!=null)bTk=og2.tank;openId=openId===+v?0:+v;setTimeout(()=>{const e=$('detBox');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},30)},
+open:v=>{/* 12.23: 현황에서 연 게코는 분양 뒤 현황으로 돌아가요 (스크롤·품종 필터 그대로) */const _nb=document.querySelector('#breedBody .br');lFrom=bTab==='list'?{id:+v,y:scrollY,bs:_nb?_nb.scrollTop:0}:null;bTab='room';const og2=GB(+v);if(og2&&og2.tank!=null)bTk=og2.tank;openId=openId===+v?0:+v;setTimeout(()=>{const e=$('detBox');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},30)},
 close:()=>{openId=0},
 rename:v=>{const g=GB(+v),n=($('rnm').value||'').trim().slice(0,10);if(!n)return;g.name=n;bmsg='이름을 '+esc(n)+'(으)로 바꿨어요.'},
-sell:v=>{const B=S.B,g=GB(+v);if(!g||g.pet||g.first)return;if(sellSure!==g.id){sellSure=g.id;const wn=sellWarn(g);bmsg=(wn.length?'⚠️ '+esc(g.name)+'는 아직 못 모은 <b>'+wn.map(k=>MO[k].n).join(', ')+'</b>를 만드는 데 필요한 유전자를 갖고 있어요. 보내면 다시 구하기 어려울 수 있어요. ':'')+'정말 '+esc(g.name)+'를 분양 보낼까요? 보낸 게코는 돌아오지 않아요. 5초 안에 한 번 더 누르면 보내요.';clearTimeout(BA.sellT);BA.sellT=setTimeout(()=>{if(sellSure===g.id){sellSure=0;bmsg='분양을 그만뒀어요.';if(S.at==='breed'&&!bMG)renderBreed()}},5000);return}sellSure=0;sfx('coin');const pr=value(g);B.geckos=B.geckos.filter(x=>x!==g);B.coins+=pr;if(openId===g.id)openId=0;bmsg=esc(g.name)+'가 좋은 주인을 만나러 갔어요. 코인 +'+pr;give('rehome');toast(g.name+'가 좋은 주인을 만나러 갔어요. 코인 +'+pr)},
+sell:v=>{const B=S.B,g=GB(+v);if(!g||g.pet||g.first)return;if(sellSure!==g.id){sellSure=g.id;const wn=sellWarn(g);bmsg=(wn.length?'⚠️ '+esc(g.name)+'는 아직 못 모은 <b>'+wn.map(k=>MO[k].n).join(', ')+'</b>를 만드는 데 필요한 유전자를 갖고 있어요. 보내면 다시 구하기 어려울 수 있어요. ':'')+'정말 '+esc(g.name)+'를 분양 보낼까요? 보낸 게코는 돌아오지 않아요. 5초 안에 한 번 더 누르면 보내요.';clearTimeout(BA.sellT);BA.sellT=setTimeout(()=>{if(sellSure===g.id){sellSure=0;bmsg='분양을 그만뒀어요.';if(S.at==='breed'&&!bMG)renderBreed()}},5000);return}sellSure=0;sfx('coin');const pr=value(g);B.geckos=B.geckos.filter(x=>x!==g);B.coins+=pr;if(lFrom&&lFrom.id===g.id&&openId===g.id&&bTab==='room'){const f=lFrom;bTab='list';setTimeout(()=>{const nb=document.querySelector('#breedBody .br');if(nb)nb.scrollTop=f.bs;scrollTo(0,f.y)},0)}lFrom=null;if(openId===g.id)openId=0;bmsg=esc(g.name)+'가 좋은 주인을 만나러 갔어요. 코인 +'+pr;give('rehome');toast(g.name+'가 좋은 주인을 만나러 갔어요. 코인 +'+pr)},
 buy:()=>{const B=S.B;if(B.coins<50)return;B.coins-=50;B.cap+=2;bmsg='사육장을 늘렸어요! 자리가 2개 생겼어요.'},
 adopt:v=>{const B=S.B,o=shop()[+v];if(!o||o.sold||B.coins<o.price||free()<1)return;if(!canHouse(o.sex==='m')){const w=o.sex==='m'?maleWhy():'빈자리가 있는 사육장이 없어요';bmsg=w+'.';toast(w);return}B.coins-=o.price;o.sold=1;const n=nextName();B.geckos.push(newG({id:B.seq++,name:n,g:o.g,kn:o.kn,sex:o.sex}));const k=pheno(o.g),r=addDex(k);bmsg=n+'가 새 식구가 됐어요! '+MO[k].n+' '+(o.sex==='f'?'암컷':'수컷')+(r?' · 도감 등록 +'+r+'코인':'')},
 pair:()=>{const B=S.B,f=GB(B.selF),m=GB(B.selM);if(!f||!m)return;sfx('heart');f.gravidUntil=now()+MIN;f.mate={id:m.id,name:m.name,k:pheno(m.g),gen:m.gen||1,g:{...m.g},kn:(m.kn||[]).slice(),mh:m.mh?{...m.mh}:undefined};bmsg='짝짓기 성공! '+esc(f.name)+'가 곧 알을 낳아요.'},
