@@ -409,6 +409,6 @@ if(x&&x.t==='food'){it[k]=(it[k]||0)+x.q;msg=x.n+' 먹이 '+x.q+'번이 생겼�
 else if(x){const s=B.gstash||(B.gstash={});let need=0;for(let i=0;i<(B.tankN||1);i++)if(!ieq(i,k))need++;if(need<=(s[k]||0))coin=p;else{s[k]=(s[k]||0)+1;msg='아직 '+jos(x.n,'이','가')+' 없는 사육장을 골라 가게에서 [🎁 받은 것 설치]를 눌러요.'}}
 else if(k==='tank'){if(B.tankN>=TMAX)coin=p;else{B.tankN++;B.cap=capAll();msg='사육장이 '+B.tankN+'개가 됐어요.'}}else if(k==='inc'){if((B.incUp||0)>=3)coin=p;else{B.incUp=(B.incUp||0)+1;msg='부화기에 알을 '+incCap()+'개까지 넣을 수 있어요.'}}else return null;
 if(coin){coin=Math.max(0,+coin||0);B.coins+=coin;msg=(x&&x.t!=='perm'&&x.t!=='food'?'모든 사육장에 이미 있어서 ':'이미 갖고 있어서 ')+coin+'코인으로 바꿔 줬어요.'}save();view();return{msg,coin}},
-remove:id=>{const B=S.B;if(!B)return;B.geckos=B.geckos.filter(x=>x.id!==id);if(openId===id)openId=0;bmsg='';save();view()},
+remove:id=>{const B=S.B;if(!B)return;B.geckos=B.geckos.filter(x=>x.id!==id);lBack(id);if(openId===id)openId=0;bmsg='';save();view()},
 add:(gj,from)=>{const B=S.B;if(!B||free()<1)return null;const o=Object.assign({},gj);['tank','mate','gravidUntil','shedG','glow','wG','sprays','hDay','hN','snDay','pet','first'].forEach(k=>delete o[k]);
 const g=newG(Object.assign(o,{id:B.seq++,from:from||''}));g.fedG=gnow();g.fedAt=now();B.geckos.push(g);const k=pheno(g.g),r=addDex(k);save();view();return{name:g.name,k,r}}};
