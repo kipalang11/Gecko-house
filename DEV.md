@@ -144,3 +144,10 @@
 - 저장: S.B.vault 배열 = 게코 객체 그대로 + vAt(now)·vG(gnow)·vV(맡길 때 가치). 옛 저장은 vault 없음.
 - 시간 멈춤: vThaw()가 맡긴 시간만큼 fedAt·cleanAt·bornAt·adultAt·gravidUntil·restUntil(실제 시간, 0은 그대로)과 fedG·shedG·glow·wG(게코 시간)를 밀어요. 보관소 화면도 vThaw한 복사본으로 나이·헷을 보여 줌.
 - 현황 탭: 위에 '🏦 보관소에 맡긴 게코 N마리 보기'(vgo, 아래 상자로 스크롤), 목록 아래 VAULTB() 상자(#vaultBox). 데려오기(vtake)는 보던 사육장 먼저, 안 되면 bestTank. 자리·수컷 자리 없으면 버튼 끄고 이유(vTakeWhy).
+
+## 12.24 산타 양말 (12월 25일 하루, 웹판 반영됨)
+- 한국 시간 12월 25일 하루, 브리더 위쪽에 '🧦 산타 양말' 버튼(sockLeft), 처음 그릴 때 창 한 번 자동으로 열림(sockAuto). 튜토리얼 중엔 안 나옴.
+- 창(sockOv): 크리스마스 게코 4종(XMK) 중 암컷 하나·수컷 하나를 골라(sockSel) '받기'(sockGet). 어른 게코로 바로 옴, 도감 등록. 자리가 없으면 보관소에 바로 넣음(무료로 데려오기).
+- 기록 S.B['sk'+KST연도]={f,m}. 기존 12월 선물 알(B.xm연도)과 따로.
+- 시험: window.__sock=1, 또는 작업용 주소 /preview/#sock (기록은 'sk연도t'로 따로, 받은 게코는 진짜로 들어감).
+- 그림 img/santa_sock.webp (창 위쪽 .sksock).
