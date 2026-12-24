@@ -35,15 +35,15 @@ function crkHit(c){if(!bMG||c.dataset.got||bMG.left<=0)return;c.dataset.got=1;c.
 function memStart(){const B=S.B,m=bMG;let ks=B.dex.filter(k=>MO[k]).sort(()=>Math.random()-.5).slice(0,8);const pool=MK.filter(k=>!MO[k].fan&&!ks.includes(k)).sort(()=>Math.random()-.5);while(ks.length<8)ks.push(pool.shift());m.cards=[...ks,...ks].sort(()=>Math.random()-.5).map(k=>({k,open:0,done:0}));m.sel=[];m.mv=0;memDraw()}
 function memDraw(){const m=bMG;mgBox('<h3>모프 짝 맞추기 <small>'+m.mv+'번 뒤집음</small></h3><p>카드를 두 장씩 뒤집어서 같은 게코를 찾아요.</p><div class="mgmem">'+m.cards.map((c,i)=>'<button class="mcard'+(c.open||c.done?' on':'')+(c.done?' done':'')+'" data-m="card" data-v="'+i+'" aria-label="카드 '+(i+1)+'">'+(c.open||c.done?mimg(c.k)+'<span>'+MO[c.k].n+'</span>':'<b>?</b>')+'</button>').join('')+'</div>')}
 function memFlip(i){const m=bMG,c=m.cards[i];if(!c||c.open||c.done||m.sel.length>=2)return;c.open=1;m.sel.push(i);if(m.sel.length===2){m.mv++;const[a,b]=m.sel.map(x=>m.cards[x]);if(a.k===b.k){a.done=b.done=1;a.open=b.open=0;m.sel=[];memDraw();if(m.cards.every(x=>x.done))setTimeout(()=>mgWin('짝을 다 찾았어요!'),400);return}memDraw();m.ts=[setTimeout(()=>{a.open=b.open=0;m.sel=[];memDraw()},900)];return}memDraw()}
-/* 12.23: 현황에서 연 게코로 무언가를 하면(분양·검사·이름·돌보기·옮기기·반려·선물·닫기) 현황으로 돌아가요. 스크롤·품종 필터 그대로. 사육장에서 연 게코는 그대로 */
+/* 12.23: 현황에서 연 게코로 무언가를 하면(분양·검사·이름·옮기기·반려·선물·닫기) 현황으로 돌아가요. 스크롤·품종 필터 그대로. 사육장에서 연 게코는 그대로 */
 function lBack(id,any){if(lFrom&&lFrom.id===id&&(any||openId===id)&&bTab==='room'){const f=lFrom;bTab='list';openId=0;setTimeout(()=>{const nb=document.querySelector('#breedBody .br');if(nb)nb.scrollTop=f.bs;scrollTo(0,f.y)},0)}lFrom=null}
 /* 누른 버튼이 현황에서 연 그 게코의 일이면, 일이 끝났는지 확인하는 함수를 돌려줘요 (분양은 sell 안에서 따로) */
 function lBackOK(k,v,id){if(k==='close')return openId===id?()=>1:null;const a=String(v).split(':');if(+a[0]!==id)return null;const G=()=>GB(id);
 if(k==='rename'){const s=($('rnm')||{}).value;return s&&s.trim()?()=>1:null}
-if(k==='bspray')return()=>{const g=G();return g&&!g.sprays};/* 분무는 허물을 다 벗긴 뒤에 */
+/* 12.24: 돌보기(손 산책·몸무게·분무·밀웜·사진)는 이어서 하니까 상세에 머물고, ✕를 누르면 현황으로 */
 if(k==='mv')return()=>{const g=G();return g&&g.tank===+a[1]};
 if(k==='dna')return()=>{const g=G();return g&&g.dna};
-return['bhand','bweigh','bsnack','bphoto','useVit','petT','care','clean'].includes(k)?()=>1:null}
+return['useVit','petT','care','clean'].includes(k)?()=>1:null}
 const BA={
 dexI:v=>dexOpen(v), lsort:v=>{lSort=v}, lmo:v=>{lMo=v||''}, dna:v=>dnaTest(+v), conGo:v=>conEnter(v), conSee:v=>conShow(v,0), stBuy:v=>stBuy(v), giftI:v=>{if(window.__giftItem)window.__giftItem(v)}, useStash:v=>{const B=S.B,s=B.gstash||{},T=TS(bTk);if(!s[v]||!ITEMS[v])return;T.eq=T.eq||{};if(T.eq[v]){bmsg='이 사육장엔 이미 '+jos(ITEMS[v].n,'이','가')+' 있어요. 다른 사육장에서 설치해요.';return}T.eq[v]=1;s[v]--;if(!s[v])delete s[v];bmsg='선물 받은 '+jos(ITEMS[v].n,'을','를')+' 이 사육장에 설치했어요!'+(ITEMS[v].t==='deco2'?' ✥ 버튼으로 옮길 수 있어요':'');sfx&&sfx('pop')}, bview:()=>{bEdit=0;setTimeout(viewOn,0)}, bedit:()=>{bEdit=bEdit?0:1;if(bEdit){bHunt=null;bSeek=null;openId=0;bmsg='용품 옮기기! 꾹 눌러서 원하는 곳으로 끌어 놓아요.'}else bmsg='새 자리로 꾸몄어요!'}, bedreset:()=>{delete TS(bTk).pos;bmsg='용품을 처음 자리로 돌려놨어요.'}, btemp:()=>{bTab='room';bmsg='온도계가 '+TS(bTk).temp+'℃예요. 할 일에서 − + 로 맞춰 줘요.';setTimeout(()=>{const c=document.querySelector('#breedBody .chores');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},60)}, buyInc:()=>{const B=S.B,u=B.incUp||0,p=INCP[u];if(u>=3||B.coins<p)return;B.coins-=p;B.incUp=u+1;sfx('coin');bmsg='부화기가 넓어졌어요! 이제 알을 '+incCap()+'개까지 넣을 수 있어요.';toast('부화기 알 '+incCap()+'개')},
 tren:()=>{const i=bTk,T=TS(i),def=(()=>{const n=T.name;T.name='';const d=tname(i);T.name=n;return d})();ovMake().classList.remove('big');bMG={type:'ren'};
