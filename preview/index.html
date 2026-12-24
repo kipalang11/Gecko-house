@@ -332,7 +332,7 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.24 17:43</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.24 18:48</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -363,7 +363,7 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 .hatchov{position:fixed;inset:0;z-index:200;background:rgba(40,28,18,.55);display:grid;place-items:center;padding:16px}
 .skbar{display:block;width:100%;margin:0 0 8px;padding:10px 14px;border:3px solid #C0392B;border-radius:16px;background:linear-gradient(90deg,#FFF3E8,#FDE7E7);color:#8E2A20;font:18px Jua;text-align:left;cursor:pointer;animation:skwig 2.4s ease-in-out infinite}
 @keyframes skwig{0%,100%{transform:rotate(0)}4%{transform:rotate(-1.2deg)}8%{transform:rotate(1.2deg)}12%{transform:rotate(0)}}
-.skbox{max-height:calc(100dvh - 32px);overflow:auto}.sksock{font-size:54px;line-height:1;animation:skwig 1.8s ease-in-out infinite}
+.skbox{max-height:calc(100dvh - 32px);overflow:auto}.sksock{display:block;width:min(62%,230px);height:auto;margin:-4px auto -2px;animation:skwig 3s ease-in-out infinite}
 .skpart{display:grid;gap:6px;border:2px dashed var(--line);border-radius:16px;padding:8px}.skpart h4{margin:0;font:18px Jua}
 .skrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .skc{display:grid;gap:2px;justify-items:center;padding:4px 2px;border:3px solid var(--line);border-radius:14px;background:var(--bg);font:inherit;color:inherit;cursor:pointer;min-height:0}
@@ -887,7 +887,7 @@ const sockRec=()=>{const B=S.B;return B[skKey()]||(B[skKey()]={})},sockLeft=()=>
 function sockGive(sx,k){const B=S.B,r=sockRec();if(r[sx]||!XMK.includes(k))return null;const g=newG({id:B.seq++,name:nextName(),g:Object.assign(G0(),{fan:k,oc:Math.round(Math.random()*40),hc:Math.round(Math.random()*40)}),kn:[],sex:sx});r[sx]=k;let vt=0;if(canHouse(sx==='m')){const t=bestTank(g);g.tank=t<0?0:t;B.geckos.push(g)}else{B.vault=B.vault||[];g.vAt=now();g.vG=gnow();g.vV=value(g);B.vault.push(g);vt=1}const rw=addDex(k);return{g,vt,rw}}
 function sockOv(){if(!sockOpen||hatchShow||!sockOn()||!S.B||S.B.intro)return'';const r=sockRec(),left=(r.f?0:1)+(r.m?0:1);
 const part=(sx,lb)=>{if(r[sx])return'<div class="skdone">'+sxl(sx)+' '+MO[r[sx]].n+' '+lb+'을 받았어요!</div>';return'<div class="skpart"><h4>'+sxl(sx)+' '+lb+' 하나 고르기</h4><div class="skrow">'+XMK.map(k=>'<button class="skc'+(sockSel[sx]===k?' on':'')+'" data-b="sockSel" data-v="'+sx+':'+k+'" aria-pressed="'+(sockSel[sx]===k)+'">'+mimg(k)+'<b>'+MO[k].n.replace(' 게코','')+'</b></button>').join('')+'</div><button class="main" data-b="sockGet" data-v="'+sx+'"'+(sockSel[sx]?'':' disabled')+'>'+(sockSel[sx]?MO[sockSel[sx]].n+' '+lb+' 받기':'위에서 하나 골라요')+'</button></div>'};
-return'<div class="hatchov" role="dialog" aria-modal="true" aria-label="산타 양말 선물"><div class="hbox skbox"><div class="sksock" aria-hidden="true">🧦</div><h3>메리 크리스마스! 산타 양말 선물</h3>'+(left?'<p>크리스마스 게코 중에서 암컷 하나, 수컷 하나를 골라 받아요. 오늘(12월 25일)만 열 수 있어요.</p>':'<p>두 마리 모두 받았어요. 사이좋게 키워 줘요!</p>')+part('f','암컷')+part('m','수컷')+'<button'+(left?'':' class="main"')+' data-b="sockClose">'+(left?'나중에 고를게요':'고마워요, 산타 할아버지!')+'</button></div></div>'}
+return'<div class="hatchov" role="dialog" aria-modal="true" aria-label="산타 양말 선물"><div class="hbox skbox"><img class="sksock" src="'+I('santa_sock')+'" alt="크리스마스 게코 4마리가 든 양말을 든 산타 할아버지"><h3>메리 크리스마스! 산타 양말 선물</h3>'+(left?'<p>크리스마스 게코 중에서 암컷 하나, 수컷 하나를 골라 받아요. 오늘(12월 25일)만 열 수 있어요.</p>':'<p>두 마리 모두 받았어요. 사이좋게 키워 줘요!</p>')+part('f','암컷')+part('m','수컷')+'<button'+(left?'':' class="main"')+' data-b="sockClose">'+(left?'나중에 고를게요':'고마워요, 산타 할아버지!')+'</button></div></div>'}
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const SHOPP=[{g:{hc:62}},{g:{oc:52}},{g:{s:1}},{g:{b:2}},{g:{p:2}},{g:{e:2}},{g:{a:2}},{g:{a:1},kn:['a']},{g:{e:1},kn:['e']},{g:{b:1},kn:['b']},{g:{p:1},kn:['p']},{g:{hc:88}},{g:{oc:70}},{g:{oc:35}},{g:{a:2,b:1},kn:['b']},{g:{a:2,e:1},kn:['e']},{g:{a:2,p:1},kn:['p']},{g:{b:2,a:1},kn:['a']},{g:{e:2,a:1},kn:['a']},{g:{e:2,b:1},kn:['b']},{g:{s:1,a:1},kn:['a']},{g:{s:1,e:1},kn:['e']},{g:{j:1}},{g:{j:1,oc:55}},{g:{j:1,a:1},kn:['a']},{g:{n:1},kn:['n']},{g:{c:1,oc:55},kn:['c']},{g:{c:2},kn:['c']}];
 /* 막힘 방지: 아직 못 모은 진짜 모프에 필요한 유전자 */
@@ -2586,7 +2586,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.24 17:43';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.24 18:48';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);
