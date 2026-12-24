@@ -332,7 +332,7 @@ header .tr{flex-wrap:wrap;justify-content:flex-end;gap:6px 8px}header .tr button
 <div class="savebox" id="saveBox"><h3>저장 · 다른 기기로 옮기기</h3><p id="cloudSt"></p>
 <div class="row"><button class="main" id="mkCode">저장 코드 만들기</button><button id="cpCode" disabled>복사하기</button></div>
 <textarea id="codeBox" rows="4" aria-label="저장 코드" placeholder="여기에 저장 코드가 나와요. 다른 기기에서 받은 코드를 붙여 넣어도 돼요."></textarea>
-<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.24 17:38</p></div>
+<div class="row"><button id="ldCode">이 코드로 불러오기</button></div><p class="cmsg" id="codeMsg"></p><div class="row"><button id="gsBtn">🎁 선물 현황</button><button id="pwBtn">⚙️ 이름·비밀번호 바꾸기</button><button id="lgOut">나가기 (다른 사람으로 입장)</button></div><p style="font-size:12px;opacity:.6">버전 12.24 17:43</p></div>
 <p style="margin-top:28px"><button id="resetBtn">내 게코 처음부터 다시 하기</button></p>
 </section>
 
@@ -880,8 +880,8 @@ function nextName(){const B=S.B,n=NAMES[B.nameI%NAMES.length]+(B.nameI>=NAMES.le
 function addDex(k){const B=S.B;if(B.dex.includes(k))return 0;B.dex.push(k);{const rn=B.dex.filter(x=>!MO[x].fan).length;if(!B.starGift&&rn>=10){B.starGift=1;B.starPend=1}if(!B.rbGift&&rn>=15){B.rbGift=1;B.rbPend=1}}const r=MO[k].r*10;B.coins+=r;if(B.dex.length>=8)give('ethics');return r}
 const INCP=[60,100,150],incCap=()=>4+2*Math.min(3,(S.B&&S.B.incUp)||0),free=()=>capAll()-S.B.geckos.length,incFree=()=>incCap()-S.B.eggs.length;
 const GB=id=>S.B.geckos.find(g=>g.id===id); const xmasOn=()=>window.__xmas!=null?!!window.__xmas:new Date().getMonth()===11;
-/* 12.24: 12월 25일(한국 시간) 하루 '산타 양말'. 크리스마스 게코 4종 중 암컷 하나·수컷 하나를 골라 받아요. 기록 B['sk'+연도]={f:모프,m:모프}. 시험: window.__sock=1 */
-const XMK=['rudolph','santa','xtree','candy'],kst=()=>new Date(Date.now()+9*3600e3),skKey=()=>'sk'+kst().getUTCFullYear(),sockOn=()=>window.__sock!=null?!!window.__sock:(kst().getUTCMonth()===11&&kst().getUTCDate()===25);
+/* 12.24: 12월 25일(한국 시간) 하루 '산타 양말'. 크리스마스 게코 4종 중 암컷 하나·수컷 하나를 골라 받아요. 기록 B['sk'+연도]={f:모프,m:모프}. 시험: window.__sock=1, 또는 작업용 주소 끝 #sock (기록은 sk연도t로 따로) */
+const XMK=['rudolph','santa','xtree','candy'],kst=()=>new Date(Date.now()+9*3600e3),sockT=()=>/\/preview\//.test(location.pathname)&&/sock/.test(location.hash),skKey=()=>'sk'+kst().getUTCFullYear()+(sockT()?'t':''),sockOn=()=>window.__sock!=null?!!window.__sock:sockT()||(kst().getUTCMonth()===11&&kst().getUTCDate()===25);
 let sockOpen=0,sockAuto=0,sockSel={f:'',m:''};
 const sockRec=()=>{const B=S.B;return B[skKey()]||(B[skKey()]={})},sockLeft=()=>{const B=S.B;if(!B||B.intro||!sockOn())return 0;const r=B[skKey()]||{};return (r.f?0:1)+(r.m?0:1)};
 function sockGive(sx,k){const B=S.B,r=sockRec();if(r[sx]||!XMK.includes(k))return null;const g=newG({id:B.seq++,name:nextName(),g:Object.assign(G0(),{fan:k,oc:Math.round(Math.random()*40),hc:Math.round(Math.random()*40)}),kn:[],sex:sx});r[sx]=k;let vt=0;if(canHouse(sx==='m')){const t=bestTank(g);g.tank=t<0?0:t;B.geckos.push(g)}else{B.vault=B.vault||[];g.vAt=now();g.vG=gnow();g.vV=value(g);B.vault.push(g);vt=1}const rw=addDex(k);return{g,vt,rw}}
@@ -2586,7 +2586,7 @@ if(snap.exists){const r=snap.data();if(r&&r.s&&(r.t||0)>(S.savedAt||0)&&!busy&&!
 else if(S.savedAt){CL.ready=1;cloudWrite()}
 CL.ready=1;CL.status='cloud';if(inBook)cloudSt();return 'ok'}
 
-const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.24 17:38';
+const FB={apiKey:'AIzaSyADUxvvYQz5kIIi65wmOBPQJbUuh54XpEo',projectId:'gecko-house-a59b6'},LK='geckohouse.login',BUILD='12.24 17:43';
 let verShown=0;async function verCheck(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;
 const go=()=>{location.replace(location.pathname+'?v='+encodeURIComponent(j.v))};if(boot&&!sessionStorage.getItem('gh.vtry.'+j.v)){sessionStorage.setItem('gh.vtry.'+j.v,1);go();return}
 if(verShown)return;verShown=1;const d=document.createElement('div');d.className='verbar';d.innerHTML='<span>새 버전이 나왔어요!</span><button class="main">지금 바꾸기</button>';document.body.appendChild(d);

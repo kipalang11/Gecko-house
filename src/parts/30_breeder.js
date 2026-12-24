@@ -143,8 +143,8 @@ function nextName(){const B=S.B,n=NAMES[B.nameI%NAMES.length]+(B.nameI>=NAMES.le
 function addDex(k){const B=S.B;if(B.dex.includes(k))return 0;B.dex.push(k);{const rn=B.dex.filter(x=>!MO[x].fan).length;if(!B.starGift&&rn>=10){B.starGift=1;B.starPend=1}if(!B.rbGift&&rn>=15){B.rbGift=1;B.rbPend=1}}const r=MO[k].r*10;B.coins+=r;if(B.dex.length>=8)give('ethics');return r}
 const INCP=[60,100,150],incCap=()=>4+2*Math.min(3,(S.B&&S.B.incUp)||0),free=()=>capAll()-S.B.geckos.length,incFree=()=>incCap()-S.B.eggs.length;
 const GB=id=>S.B.geckos.find(g=>g.id===id); const xmasOn=()=>window.__xmas!=null?!!window.__xmas:new Date().getMonth()===11;
-/* 12.24: 12월 25일(한국 시간) 하루 '산타 양말'. 크리스마스 게코 4종 중 암컷 하나·수컷 하나를 골라 받아요. 기록 B['sk'+연도]={f:모프,m:모프}. 시험: window.__sock=1 */
-const XMK=['rudolph','santa','xtree','candy'],kst=()=>new Date(Date.now()+9*3600e3),skKey=()=>'sk'+kst().getUTCFullYear(),sockOn=()=>window.__sock!=null?!!window.__sock:(kst().getUTCMonth()===11&&kst().getUTCDate()===25);
+/* 12.24: 12월 25일(한국 시간) 하루 '산타 양말'. 크리스마스 게코 4종 중 암컷 하나·수컷 하나를 골라 받아요. 기록 B['sk'+연도]={f:모프,m:모프}. 시험: window.__sock=1, 또는 작업용 주소 끝 #sock (기록은 sk연도t로 따로) */
+const XMK=['rudolph','santa','xtree','candy'],kst=()=>new Date(Date.now()+9*3600e3),sockT=()=>/\/preview\//.test(location.pathname)&&/sock/.test(location.hash),skKey=()=>'sk'+kst().getUTCFullYear()+(sockT()?'t':''),sockOn=()=>window.__sock!=null?!!window.__sock:sockT()||(kst().getUTCMonth()===11&&kst().getUTCDate()===25);
 let sockOpen=0,sockAuto=0,sockSel={f:'',m:''};
 const sockRec=()=>{const B=S.B;return B[skKey()]||(B[skKey()]={})},sockLeft=()=>{const B=S.B;if(!B||B.intro||!sockOn())return 0;const r=B[skKey()]||{};return (r.f?0:1)+(r.m?0:1)};
 function sockGive(sx,k){const B=S.B,r=sockRec();if(r[sx]||!XMK.includes(k))return null;const g=newG({id:B.seq++,name:nextName(),g:Object.assign(G0(),{fan:k,oc:Math.round(Math.random()*40),hc:Math.round(Math.random()*40)}),kn:[],sex:sx});r[sx]=k;let vt=0;if(canHouse(sx==='m')){const t=bestTank(g);g.tank=t<0?0:t;B.geckos.push(g)}else{B.vault=B.vault||[];g.vAt=now();g.vG=gnow();g.vV=value(g);B.vault.push(g);vt=1}const rw=addDex(k);return{g,vt,rw}}
