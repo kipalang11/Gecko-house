@@ -52,7 +52,7 @@ mgBox('<h3>✏️ 사육장 이름 바꾸기</h3><p>'+(i+1)+'번 사육장의 �
 setTimeout(()=>{const e=$('renIn');if(e){e.focus();e.onkeydown=ev=>{if(ev.key==='Enter')MG.renOk()}}},80)}, slvC:()=>{ovMake().classList.remove('big');bMG={type:'lv'};mgBox('<h3>단계 고르기</h3><p>지금: '+(LVN[S.lv]||'아직 안 골랐어요')+'</p><div class="mgpick">'+LVO.map(k=>'<button class="'+(S.lv===k?'main':'')+'" data-m="slv" data-v="'+k+'">'+LVN[k]+'</button>').join('')+'</div>')}, gift:v=>{const g=GB(+v);if(!g||g.pet||g.first||['gravid','lay'].includes(gstat(g))||!window.__gift)return;window.__gift(g)},
 shopRef:()=>{const B=S.B;if(!B.shopR||B.shopR.day!==ymd())B.shopR={day:ymd(),n:0};if(B.shopR.n>=3)return;B.shopR.n++;B.shop=null;shop();bmsg='입양 센터에 새 게코들이 왔어요!'},
 useLamp:v=>{const B=S.B,it=B.items||{},e=B.eggs.find(x=>x.id===+v);if(!e||!(it.lamp>0)||e.readyAt<=now())return;it.lamp--;e.readyAt=now()+Math.round((e.readyAt-now())/2);bmsg='따뜻한 램프를 비췄어요. 알이 더 빨리 깨어나요!'},
-useVit:v=>{const B=S.B,it=B.items||{},g=GB(+v);if(!g||!(it.vit>0)||stage(g)==='adult')return;it.vit--;g.adultAt=now()+Math.round((g.adultAt-now())/2);bmsg=esc(g.name)+'가 성장 영양제를 먹었어요. 쑥쑥 자라요!'},
+useVit:v=>{const B=S.B,it=B.items||{},g=GB(+v);if(!g||!(it.vit>0)||stage(g)==='adult')return;it.vit--;const b4=g.adultAt-now();g.adultAt=now()+Math.round(b4/2);const af=mmss(g.adultAt-now());bmsg=esc(g.name)+'가 성장 영양제를 먹었어요. 쑥쑥 자라요! 어른까지 <b>'+mmss(b4)+'</b> 남았던 게 <b>'+af+'</b>'+(/분$/.test(af)?'으로':'로')+' 줄었어요.'},
 mgo:v=>mgOpen(v),
 bfeedG:v=>{const r=feedG(v);if(r==='no')setTimeout(()=>{const nb=document.querySelector('#breedBody .bgk[data-v="'+v+'"]');if(nb)nb.classList.add('nope')},0)},
 bhstop:()=>{bHunt=null;bmsg='먹이 주기를 멈췄어요.'},
