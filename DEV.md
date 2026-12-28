@@ -162,3 +162,4 @@
 - dexGuide: 진짜 모프 전부에 바로(now)·키우기(grow) 계산(이미 만난 모프 포함), 한 걸음씩(two)은 못 만난 모프만.
 - dgNext(): 못 만난 모프 중 다음 도전 하나(now 확률 높은 순·등급 낮은 순 → grow → two). 도감 맨 위 '🎯 다음 도전' 칸(dgNextHTML, '짝짓기 하러 가기' = BA.dgGo). 부화로 새 모프를 만나면 bmsg에 '다음 도전이 기다려요' 한 줄.
 - 칸 표시: 못 만난 now 🎯 지금 도전!, 못 만난 grow·two 🌱 다음 단계(.dx.soon), 만난 모프 now 🔁 또 만들기(.dga, 노멀 제외). 만난 모프 팝업에 '🔁 또 만들기' 안내(dexGuideHTML(k,1)).
+- 12.28 수정(진국님): 🎯·🌱·🔁 표시는 칸 아래쪽(.dgb/.dga margin-top:auto), 칸 그림은 같은 비율 상자(aspect-ratio 705/480, contain, 아래 맞춤). 알 품은·낳고 쉬는 엄마(dgBusy: gravid·lay·rest)는 뒤로 — 지금 짝지을 수 있는 짝이 먼저, 그 짝뿐이면 '알을 품고 있어요… 기다렸다가' 안내(dgBzN).
