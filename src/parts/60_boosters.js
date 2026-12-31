@@ -44,6 +44,32 @@ if(k==='rename'){const s=($('rnm')||{}).value;return s&&s.trim()?()=>1:null}
 if(k==='mv')return()=>{const g=G();return g&&g.tank===+a[1]};
 if(k==='dna')return()=>{const g=G();return g&&g.dna};
 return['useVit','petT','care','clean'].includes(k)?()=>1:null}
+/* 12.31: 현황 정리하기 (진국님). 품종마다 어른 암컷 2·수컷 1만 남기고, 나머지는 체크된 채 목록에 나와요. 체크 푼 게코는 남고, 두 번 눌러 한 번에 분양해요.
+   늘 남김: 반려·첫 게코·알 품은 게코·아기·어린이(자라면 가치가 바뀌어서), 남는 게코에 없는 헷을 가진 게코. 반려·알 품은 어른도 그 품종 자리에 셈. 고르는 기준은 분양 가치. 보관소는 건드리지 않음 */
+const tdyFix=g=>g.pet||g.first||['gravid','lay'].includes(gstat(g)),tdyHk=g=>HETL.filter(l=>(g.kn||[]).includes(l)&&(g.g[l]===1||h2(g.g,l)));
+function tidyPlan(){const B=S.B,keep=new Set(),by={},cand=[];
+B.geckos.forEach(g=>{if(stage(g)!=='adult'){keep.add(g);return}const k=pheno(g.g);(by[k]=by[k]||[]).push(g)});
+Object.values(by).forEach(L=>{const n={f:0,m:0},cap={f:2,m:1},sx=g=>g.sex==='f'?'f':'m';L.filter(tdyFix).forEach(g=>{keep.add(g);n[sx(g)]++});
+L.filter(g=>!tdyFix(g)).sort((a,b)=>value(b)-value(a)).forEach(g=>{const s=sx(g);if(n[s]<cap[s]){n[s]++;keep.add(g)}else cand.push(g)})});
+const cov=new Set();keep.forEach(g=>{const v=vis(g.g,g.kn);HETL.forEach(l=>{if(v[l]>0)cov.add(l)})});
+cand.sort((a,b)=>value(b)-value(a));const sell=[];cand.forEach(g=>{if(tdyHk(g).some(l=>!cov.has(l))){keep.add(g);const v=vis(g.g,g.kn);HETL.forEach(l=>{if(v[l]>0)cov.add(l)})}else sell.push(g)});
+return{sell,keep:keep.size}}
+function tidyOpen(){const P=tidyPlan();ovMake().classList.remove('big');bMG={type:'tidy',ids:P.sell.map(g=>g.id),off:new Set(),keep:P.keep,sure:0,ts:[]};tidyDraw()}
+function tidyDraw(){const m=bMG;if(!m||m.type!=='tidy')return;const SN={baby:'아기',juv:'어린이',adult:'어른'};
+const L=m.ids.map(GB).filter(g=>g&&!tdyFix(g)),on=L.filter(g=>!m.off.has(g.id)),sum=on.reduce((a,g)=>a+value(g),0);
+const help='<p class="mgnote">품종마다 어른 <b>암컷 2마리·수컷 1마리</b>만 남겨요. 분양 가치가 높은 게코가 남아요. 반려 ♥·첫 게코·알 품은 게코·아기·어린이, 그리고 남는 게코에 없는 헷을 가진 게코는 늘 집에 있어요.</p>';
+if(!L.length){mgBox('<h3>🧹 정리하기</h3><p>지금은 정리할 게코가 없어요. 품종마다 암컷 2마리·수컷 1마리 이하로 살고 있어요.</p>'+help+'<button class="main" data-m="close">닫기</button>');return}
+const G={};L.forEach(g=>{const k=pheno(g.g);(G[k]=G[k]||[]).push(g)});const KS=Object.keys(G).sort((a,b)=>(MO[b].r-MO[a].r)||MO[a].n.localeCompare(MO[b].n,'ko'));
+mgBox('<h3>🧹 정리하기 <small>남는 게코 '+m.keep+'마리 · 분양 후보 '+L.length+'마리</small></h3><p>체크된 게코를 한 번에 분양 보내요. 남기고 싶은 게코는 눌러서 체크를 풀어요.</p>'
++'<div class="tdyl">'+KS.map(k=>'<div class="tdyg">'+MO[k].n+' '+badge(MO[k].r)+'</div>'+G[k].map(g=>{const c=!m.off.has(g.id),wn=sellWarn(g);return'<button class="tdyr'+(c?' on':'')+'" data-m="tdyT" data-v="'+g.id+'" role="checkbox" aria-checked="'+c+'"><span class="tdyc">'+(c?'✓':'')+'</span>'+mimg(k)+'<span class="lnm"><b>'+esc(g.name)+' <i class="'+(g.sex==='f'?'sf':'sm')+'">'+(g.sex==='f'?'♀':'♂')+'</i></b><small>주황 '+g.g.oc+' · 점 '+g.g.hc+(tdyHk(g).length?' · 🧬 '+tdyHk(g).map(l=>HETN[l]).join(', '):'')+'</small>'+(wn.length?'<small class="tdyw">⚠️ 아직 못 모은 '+wn.map(x=>MO[x].n).join(', ')+'에 필요한 유전자가 있어요</small>':'')+'</span><span class="lv">'+won(value(g))+'<small>코인</small></span></button>'}).join('')).join('')+'</div>'
++'<div class="tdyf"><b>체크한 '+on.length+'마리 · 받을 코인 '+won(sum)+'</b><button data-m="tdyAll">'+(on.length?'체크 모두 풀기':'모두 체크하기')+'</button></div>'+help
++'<div class="row"><button class="main" data-m="tdyGo"'+(on.length?'':' disabled')+'>'+(m.sure?'정말 보낼까요? 한 번 더 누르세요':on.length+'마리 분양 보내기 +'+won(sum)+'코인')+'</button><button data-m="close">그만두기</button></div>')}
+MG.tdyT=v=>{const m=bMG;if(!m||m.type!=='tidy')return;const id=+v;m.off.has(id)?m.off.delete(id):m.off.add(id);m.sure=0;tidyDraw()};
+MG.tdyAll=()=>{const m=bMG;if(!m||m.type!=='tidy')return;const L=m.ids.filter(id=>GB(id));if(L.some(id=>!m.off.has(id)))L.forEach(id=>m.off.add(id));else m.off.clear();m.sure=0;tidyDraw()};
+MG.tdyGo=()=>{const m=bMG,B=S.B;if(!m||m.type!=='tidy')return;const L=m.ids.map(GB).filter(g=>g&&!tdyFix(g)&&!m.off.has(g.id));if(!L.length)return;
+if(!m.sure){m.sure=1;m.ts.forEach(clearTimeout);m.ts=[setTimeout(()=>{if(bMG===m){m.sure=0;tidyDraw()}},5000)];tidyDraw();return}
+m.ts.forEach(clearTimeout);m.ts=[];let tot=0;L.forEach(g=>{tot+=value(g);B.geckos=B.geckos.filter(x=>x!==g);if(openId===g.id)openId=0});B.coins+=tot;sfx('coin');bmsg='🧹 '+L.length+'마리가 좋은 주인을 만나러 갔어요. 코인 +'+won(tot);give('rehome');save();
+bMG={type:'tidy',ids:[],off:new Set(),keep:0,ts:[]};mgBox('<h3>🧹 정리 끝!</h3><p><b>'+L.length+'마리</b>가 좋은 주인을 만나러 갔어요.</p><p>코인 <b>+'+won(tot)+'</b> · 이제 게코 '+B.geckos.length+'마리, 빈자리 '+free()+'칸</p><button class="main" data-m="close">닫기</button>');toast(L.length+'마리 분양 · 코인 +'+won(tot))};
 const BA={
 dexI:v=>dexOpen(v), dgGo:v=>{const [f,m]=String(v).split('|').map(Number),B=S.B;if(GB(f))B.selF=f;if(GB(m))B.selM=m;bTab='pair';openId=0;window.scrollTo({top:0})}, lsort:v=>{lSort=v}, lmo:v=>{lMo=v||''}, lht:v=>{lHt=v||''}, dna:v=>dnaTest(+v), conGo:v=>conEnter(v), conSee:v=>conShow(v,0), stBuy:v=>stBuy(v), giftI:v=>{if(window.__giftItem)window.__giftItem(v)}, useStash:v=>{const B=S.B,s=B.gstash||{},T=TS(bTk);if(!s[v]||!ITEMS[v])return;T.eq=T.eq||{};if(T.eq[v]){bmsg='이 사육장엔 이미 '+jos(ITEMS[v].n,'이','가')+' 있어요. 다른 사육장에서 설치해요.';return}T.eq[v]=1;s[v]--;if(!s[v])delete s[v];bmsg='선물 받은 '+jos(ITEMS[v].n,'을','를')+' 이 사육장에 설치했어요!'+(ITEMS[v].t==='deco2'?' ✥ 버튼으로 옮길 수 있어요':'');sfx&&sfx('pop')}, bview:()=>{bEdit=0;setTimeout(viewOn,0)}, bedit:()=>{bEdit=bEdit?0:1;if(bEdit){bHunt=null;bSeek=null;openId=0;bmsg='용품 옮기기! 꾹 눌러서 원하는 곳으로 끌어 놓아요.'}else bmsg='새 자리로 꾸몄어요!'}, bedreset:()=>{delete TS(bTk).pos;bmsg='용품을 처음 자리로 돌려놨어요.'}, btemp:()=>{bTab='room';bmsg='온도계가 '+TS(bTk).temp+'℃예요. 할 일에서 − + 로 맞춰 줘요.';setTimeout(()=>{const c=document.querySelector('#breedBody .chores');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},60)}, buyInc:()=>{const B=S.B,u=B.incUp||0,p=INCP[u];if(u>=3||B.coins<p)return;B.coins-=p;B.incUp=u+1;sfx('coin');bmsg='부화기가 넓어졌어요! 이제 알을 '+incCap()+'개까지 넣을 수 있어요.';toast('부화기 알 '+incCap()+'개')},
 tren:()=>{const i=bTk,T=TS(i),def=(()=>{const n=T.name;T.name='';const d=tname(i);T.name=n;return d})();ovMake().classList.remove('big');bMG={type:'ren'};
@@ -94,6 +120,7 @@ close:()=>{openId=0},
 rename:v=>{const g=GB(+v),n=($('rnm').value||'').trim().slice(0,10);if(!n)return;g.name=n;bmsg='이름을 '+esc(n)+'(으)로 바꿨어요.'},
 vput:v=>{const B=S.B,g=GB(+v);if(!g)return;const w=vPutWhy(g);if(w){bmsg=w+'.';vSure=0;return}if(vSure!==g.id){vSure=g.id;bmsg='🏦 '+esc(g.name)+'를 보관소에 맡길까요? '+VPRICE+'코인이 들어요. 맡긴 동안은 나이를 안 먹고 배도 안 고파요. 5초 안에 한 번 더 누르면 맡겨요.';clearTimeout(BA.vT);BA.vT=setTimeout(()=>{if(vSure===g.id){vSure=0;bmsg='맡기기를 그만뒀어요.';if(S.at==='breed'&&!bMG)renderBreed()}},5000);return}vSure=0;clearTimeout(BA.vT);vaultPut(g);sfx('coin');lBack(g.id);if(openId===g.id)openId=0;bmsg='🏦 '+esc(g.name)+'를 보관소에 맡겼어요. 코인 −'+VPRICE+'. 현황 탭 아래 보관소에서 언제든 데려올 수 있어요.';toast(g.name+'를 보관소에 맡겼어요')},
 vtake:v=>{const g=vaultTake(+v);if(!g){bmsg='지금은 데려올 자리가 없어요. 사육장에 빈자리를 만들어 주세요.';return}sfx('pop');bmsg='🏦 '+esc(g.name)+'가 보관소에서 돌아왔어요! '+tname(g.tank)+'에 있어요.';toast(g.name+'가 돌아왔어요')},
+tidy:()=>tidyOpen(),
 vgo:()=>{setTimeout(()=>{const b=document.getElementById('vaultBox');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})},60)},
 sell:v=>{const B=S.B,g=GB(+v);if(!g||g.pet||g.first)return;if(sellSure!==g.id){sellSure=g.id;const wn=sellWarn(g);bmsg=(wn.length?'⚠️ '+esc(g.name)+'는 아직 못 모은 <b>'+wn.map(k=>MO[k].n).join(', ')+'</b>를 만드는 데 필요한 유전자를 갖고 있어요. 보내면 다시 구하기 어려울 수 있어요. ':'')+'정말 '+esc(g.name)+'를 분양 보낼까요? 보낸 게코는 돌아오지 않아요. 5초 안에 한 번 더 누르면 보내요.';clearTimeout(BA.sellT);BA.sellT=setTimeout(()=>{if(sellSure===g.id){sellSure=0;bmsg='분양을 그만뒀어요.';if(S.at==='breed'&&!bMG)renderBreed()}},5000);return}sellSure=0;sfx('coin');const pr=value(g);B.geckos=B.geckos.filter(x=>x!==g);B.coins+=pr;lBack(g.id);if(openId===g.id)openId=0;bmsg=esc(g.name)+'가 좋은 주인을 만나러 갔어요. 코인 +'+pr;give('rehome');toast(g.name+'가 좋은 주인을 만나러 갔어요. 코인 +'+pr)},
 buy:()=>{const B=S.B;if(B.coins<50)return;B.coins-=50;B.cap+=2;bmsg='사육장을 늘렸어요! 자리가 2개 생겼어요.'},
