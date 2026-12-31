@@ -1,0 +1,21 @@
+/* 12.31: 현황 정리 돕기 (진국님)
+   1) 여러 마리 골라서 분양: 현황에서 직접 체크해 두 번 눌러 한 번에 분양. 반려·첫 게코·알 품은 게코는 체크 안 됨.
+   2) 품종을 고르면 그 품종 어른 중 유전자가 가장 좋은 암컷 1·수컷 1에 ⭐ 추천, 나머지 어른엔 분양 / 🔍 검사 먼저 표시 (보기만, 자동 분양 없음).
+      유전자 순서: 의미 있는 헷 개수(검사로 밝혀진 것, 그 품종이 이미 가진 유전자는 안 셈) → 주황+점 합 → 더 어린 게코 */
+let lPick=0,lPk=new Set(),lpSure=0,lpT=null;
+const lpFix=g=>g.pet?'반려 게코':g.first?'첫 게코':['gravid','lay'].includes(gstat(g))?'알 품는 중':'';
+const lrHk=g=>HETL.filter(l=>(g.kn||[]).includes(l)&&(g.g[l]===1||h2(g.g,l)));
+/* 품종 k 안의 표시: {id: 'rec'|'sell'|'dna'} */
+function lrTags(k){const T={};if(!k)return T;const A=S.B.geckos.filter(g=>pheno(g.g)===k&&stage(g)==='adult');
+const by=(a,b)=>(lrHk(b).length-lrHk(a).length)||((b.g.oc+b.g.hc)-(a.g.oc+a.g.hc))||((b.bornAt||0)-(a.bornAt||0));
+['f','m'].forEach(sx=>{const L=A.filter(g=>(g.sex==='f'?'f':'m')===sx).sort(by);L.forEach((g,i)=>{T[g.id]=i===0?'rec':lpFix(g)?'':g.dna?'sell':'dna'})});return T}
+const lrTagH=t=>t==='rec'?'<small class="ltg rec">⭐ 추천</small>':t==='sell'?'<small class="ltg sell">분양</small>':t==='dna'?'<small class="ltg dna">🔍 검사 먼저</small>':'';
+BA.lpick=()=>{lPick=lPick?0:1;lPk.clear();lpSure=0;openId=0};
+BA.lpk=v=>{const id=+v,g=GB(id);if(!g||lpFix(g))return;lPk.has(id)?lPk.delete(id):lPk.add(id);lpSure=0};
+BA.lpAll=v=>{const ids=String(v).split(',').filter(Boolean).map(Number).filter(id=>{const g=GB(id);return g&&!lpFix(g)});if(ids.length&&ids.every(id=>lPk.has(id)))ids.forEach(id=>lPk.delete(id));else ids.forEach(id=>lPk.add(id));lpSure=0};
+BA.lpGo=()=>{const B=S.B,L=[...lPk].map(GB).filter(g=>g&&!lpFix(g));if(!L.length)return;
+if(!lpSure){lpSure=1;clearTimeout(lpT);lpT=setTimeout(()=>{if(lpSure){lpSure=0;if(S.at==='breed'&&!bMG)renderBreed()}},5000);bmsg='정말 '+L.length+'마리를 분양 보낼까요? 보낸 게코는 돌아오지 않아요. 5초 안에 한 번 더 누르면 보내요.';return}
+lpSure=0;clearTimeout(lpT);let tot=0;L.forEach(g=>{tot+=value(g);B.geckos=B.geckos.filter(x=>x!==g);if(openId===g.id)openId=0});
+B.coins+=tot;lPk.clear();lPick=0;sfx('coin');give('rehome');bmsg=L.length+'마리가 좋은 주인을 만나러 갔어요. 코인 +'+won(tot);toast(L.length+'마리 분양 · 코인 +'+won(tot));save()};
+function lpBar(L,T){const on=[...lPk].map(GB).filter(g=>g&&!lpFix(g)),sum=on.reduce((a,g)=>a+value(g),0),vis=L.filter(x=>!lpFix(x.g)).map(x=>x.g.id),sl=L.filter(x=>T[x.g.id]==='sell').map(x=>x.g.id);
+return'<div class="lpbar"><div class="lpb1"><b>체크 '+on.length+'마리 · +'+won(sum)+'코인</b><span>'+(sl.length?'<button data-b="lpAll" data-v="'+sl.join(',')+'">'+(sl.every(id=>lPk.has(id))?'분양 표시 풀기':'분양 표시 모두 체크')+'</button>':'')+'<button data-b="lpAll" data-v="'+vis.join(',')+'">'+(vis.length&&vis.every(id=>lPk.has(id))?'보이는 것 모두 풀기':'보이는 것 모두 체크')+'</button></span></div><div class="row"><button class="main" data-b="lpGo"'+(on.length?'':' disabled')+'>'+(lpSure?'정말 보낼까요? 한 번 더 누르세요':on.length+'마리 분양 보내기 +'+won(sum)+'코인')+'</button><button data-b="lpick">그만 고르기</button></div></div>'}
