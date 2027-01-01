@@ -2448,7 +2448,7 @@ const by=(a,b)=>(lrHk(b).length-lrHk(a).length)||(sc(b)-sc(a))||((b.bornAt||0)-(
 /* 1.1: 아직 못 만든 모프에 필요한 게코는 분양 표시 대신 🎯 (도감 '지금 도전'이 고른 짝·중간 아기 짝, 분양 경고가 뜨는 마지막 운반자). 1.1: 표시마다 짧은 이유 */
 const N=lrNeed(),hn=g=>{const h=lrHk(g);return h.map(l=>HETN[l]).join('·')};
 ['f','m'].forEach(sx=>{const L=A.filter(g=>(g.sex==='f'?'f':'m')===sx).sort(by),sn=sx==='f'?'암컷':'수컷';L.forEach((g,i)=>{const t=i===0?'rec':lpFix(g)?'':N.has(g.id)?'need':lrRisk(g)?'dna':'sell';T[g.id]=t;
-if(t==='rec')R[g.id]=L[1]?'최고 가치':'하나뿐';
+if(t==='rec'){const b=L[1];R[g.id]=!b?'하나뿐':lrHk(g).length>lrHk(b).length?'헷 최다':sc(g)>sc(b)?'점수 최고':(g.bornAt||0)>(b.bornAt||0)?'가장 어림':'같은 유전자'}
 else if(t==='need'){const M=N.get(g.id);R[g.id]=M.length>1?'모프 만들기':MO[M[0]].n+' 만들기'}
 else if(t==='sell'){const r=L[0];R[g.id]=lrHk(g).length===lrHk(r).length&&sc(g)===sc(r)?'같은 유전자':'추천보다 낮음'}
 else if(t==='dna')R[g.id]='숨은 헷 가능'})});return T}
