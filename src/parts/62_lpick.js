@@ -8,8 +8,10 @@ const lrHk=g=>HETL.filter(l=>(g.kn||[]).includes(l)&&(g.g[l]===1||h2(g.g,l)));
 /* 품종 k 안의 표시: {id: 'rec'|'sell'|'dna'} */
 function lrTags(k){const T={};if(!k)return T;const A=S.B.geckos.filter(g=>pheno(g.g)===k&&stage(g)==='adult');
 const by=(a,b)=>(lrHk(b).length-lrHk(a).length)||((b.g.oc+b.g.hc)-(a.g.oc+a.g.hc))||((b.bornAt||0)-(a.bornAt||0));
-['f','m'].forEach(sx=>{const L=A.filter(g=>(g.sex==='f'?'f':'m')===sx).sort(by);L.forEach((g,i)=>{T[g.id]=i===0?'rec':lpFix(g)?'':g.dna?'sell':'dna'})});return T}
-const lrTagH=t=>t==='rec'?'<small class="ltg rec">⭐ 추천</small>':t==='sell'?'<small class="ltg sell">분양</small>':t==='dna'?'<small class="ltg dna">🔍 검사 먼저</small>':'';
+/* 1.1: 아직 못 만든 모프에 필요한 게코는 분양 표시 대신 🎯 (도감 '지금 도전'이 고른 짝·중간 아기 짝, 분양 경고가 뜨는 마지막 운반자) */
+const N=lrNeed();['f','m'].forEach(sx=>{const L=A.filter(g=>(g.sex==='f'?'f':'m')===sx).sort(by);L.forEach((g,i)=>{T[g.id]=i===0?'rec':lpFix(g)?'':N.has(g.id)?'need':g.dna?'sell':'dna'})});return T}
+function lrNeed(){const B=S.B,N=new Set();let D={};try{D=dexGuide()}catch(e){}Object.keys(D).forEach(k=>{if(B.dex.includes(k))return;const o=D[k];[o.f,o.m,o.with].forEach(id=>{if(id)N.add(id)})});B.geckos.forEach(g=>{if(!N.has(g.id)&&stage(g)==='adult'&&sellWarn(g).length)N.add(g.id)});return N}
+const lrTagH=t=>t==='rec'?'<small class="ltg rec">⭐ 추천</small>':t==='sell'?'<small class="ltg sell">분양</small>':t==='dna'?'<small class="ltg dna">🔍 검사 먼저</small>':t==='need'?'<small class="ltg need">🎯 새 모프에 필요</small>':'';
 BA.lpick=()=>{lPick=lPick?0:1;lPk.clear();lpSure=0;openId=0};
 BA.lpk=v=>{const id=+v,g=GB(id);if(!g||lpFix(g))return;lPk.has(id)?lPk.delete(id):lPk.add(id);lpSure=0};
 BA.lpAll=v=>{const ids=String(v).split(',').filter(Boolean).map(Number).filter(id=>{const g=GB(id);return g&&!lpFix(g)});if(ids.length&&ids.every(id=>lPk.has(id)))ids.forEach(id=>lPk.delete(id));else ids.forEach(id=>lPk.add(id));lpSure=0};
