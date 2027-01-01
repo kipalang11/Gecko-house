@@ -1,9 +1,9 @@
 /* 12.31: 현황 정리 돕기 (진국님)
-   1) 여러 마리 골라서 분양: 현황에서 직접 체크해 두 번 눌러 한 번에 분양. 반려·첫 게코·알 품은 게코는 체크 안 됨.
+   1) 여러 마리 골라서 분양: 현황에서 직접 체크해 두 번 눌러 한 번에 분양. 반려·알 품은 게코는 체크 안 됨(1.1부터 첫 게코도 됨). 집 게코를 전부 보내는 건 막음.
    2) 품종을 고르면 그 품종 어른 중 유전자가 가장 좋은 암컷 1·수컷 1에 ⭐ 추천, 나머지 어른엔 분양 / 🔍 검사 먼저 표시 (보기만, 자동 분양 없음).
       유전자 순서: 의미 있는 헷 개수(검사로 밝혀진 것, 그 품종이 이미 가진 유전자는 안 셈) → 주황+점 합 → 더 어린 게코 */
 let lPick=0,lPk=new Set(),lpSure=0,lpT=null;
-const lpFix=g=>g.pet?'반려 게코':g.first?'첫 게코':['gravid','lay'].includes(gstat(g))?'알 품는 중':'';
+const lpFix=g=>g.pet?'반려 게코':['gravid','lay'].includes(gstat(g))?'알 품는 중':'';
 const lrHk=g=>HETL.filter(l=>(g.kn||[]).includes(l)&&(g.g[l]===1||h2(g.g,l)));
 /* 품종 k 안의 표시: {id: 'rec'|'sell'|'dna'} */
 function lrTags(k){const T={};if(!k)return T;const A=S.B.geckos.filter(g=>pheno(g.g)===k&&stage(g)==='adult');
@@ -13,7 +13,7 @@ const lrTagH=t=>t==='rec'?'<small class="ltg rec">⭐ 추천</small>':t==='sell'
 BA.lpick=()=>{lPick=lPick?0:1;lPk.clear();lpSure=0;openId=0};
 BA.lpk=v=>{const id=+v,g=GB(id);if(!g||lpFix(g))return;lPk.has(id)?lPk.delete(id):lPk.add(id);lpSure=0};
 BA.lpAll=v=>{const ids=String(v).split(',').filter(Boolean).map(Number).filter(id=>{const g=GB(id);return g&&!lpFix(g)});if(ids.length&&ids.every(id=>lPk.has(id)))ids.forEach(id=>lPk.delete(id));else ids.forEach(id=>lPk.add(id));lpSure=0};
-BA.lpGo=()=>{const B=S.B,L=[...lPk].map(GB).filter(g=>g&&!lpFix(g));if(!L.length)return;
+BA.lpGo=()=>{const B=S.B,L=[...lPk].map(GB).filter(g=>g&&!lpFix(g));if(!L.length)return;if(L.length>=B.geckos.length){bmsg='집에 게코가 한 마리는 남아야 해요. 한 마리는 체크를 풀어 주세요.';lpSure=0;return}
 if(!lpSure){lpSure=1;clearTimeout(lpT);lpT=setTimeout(()=>{if(lpSure){lpSure=0;if(S.at==='breed'&&!bMG)renderBreed()}},5000);bmsg='정말 '+L.length+'마리를 분양 보낼까요? 보낸 게코는 돌아오지 않아요. 5초 안에 한 번 더 누르면 보내요.';return}
 lpSure=0;clearTimeout(lpT);let tot=0;L.forEach(g=>{tot+=value(g);B.geckos=B.geckos.filter(x=>x!==g);if(openId===g.id)openId=0});
 B.coins+=tot;lPk.clear();lPick=0;sfx('coin');give('rehome');bmsg=L.length+'마리가 좋은 주인을 만나러 갔어요. 코인 +'+won(tot);toast(L.length+'마리 분양 · 코인 +'+won(tot));save()};
