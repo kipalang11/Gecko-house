@@ -18,7 +18,7 @@ else if(t==='dna')R[g.id]='숨은 헷 가능'})});return T}
 /* 1.1: 아기·어린이도 표시(진국님: 필요 없는 아기는 굳이 키울 필요 없음). 검사 안 했어도 숨은 헷이 있을 수 없는 게코(헷일 수도 없음 + 부모 둘 다 검사함)는 분양 표시 */
 const lrRisk=g=>!g.dna&&(mayh(g).length>0||![g.pf,g.pm].every(id=>{const p=id&&GB(id);return p&&p.dna}));
 function lrNeed(){const B=S.B,N=new Map(),add=(id,k)=>{if(!id)return;const a=N.get(id)||[];if(!a.includes(k))a.push(k);N.set(id,a)};let D={};try{D=dexGuide()}catch(e){}Object.keys(D).forEach(k=>{if(B.dex.includes(k))return;const o=D[k];[o.f,o.m,o.with].forEach(id=>add(id,k))});B.geckos.forEach(g=>sellWarn(g).forEach(k=>add(g.id,k)));return N}
-const lrTagH=(t,r)=>{const m={rec:['rec','⭐ 추천'],sell:['sell','분양'],dna:['dna','🔍 검사 먼저'],need:['need','🎯 새 모프에 필요']}[t];return m?'<small class="ltg '+m[0]+'">'+m[1]+'</small>'+(r?'<small class="ltr">'+r+'</small>':''):''};
+const lrTagH=(t,r)=>{const m={rec:['rec','⭐ 추천'],sell:['sell','분양'],dna:['dna','🔍 검사 먼저'],need:['need','🎯 새 모프에 필요']}[t];return m?'<span class="ltg '+m[0]+'">'+m[1]+'</span>'+(r?'<span class="ltr">'+r+'</span>':''):''};
 BA.lpick=()=>{lPick=lPick?0:1;lPk.clear();lpSure=0;openId=0};
 BA.lpk=v=>{const id=+v,g=GB(id);if(!g||lpFix(g))return;lPk.has(id)?lPk.delete(id):lPk.add(id);lpSure=0};
 BA.lpAll=v=>{const ids=String(v).split(',').filter(Boolean).map(Number).filter(id=>{const g=GB(id);return g&&!lpFix(g)});if(ids.length&&ids.every(id=>lPk.has(id)))ids.forEach(id=>lPk.delete(id));else ids.forEach(id=>lPk.add(id));lpSure=0};
